@@ -8,6 +8,15 @@
   "workflow": "Preserve user-provided text-free backgrounds, add editable HTML lettering, validate and assemble the complete 17-page PDF.",
   "generation_mode": "user_provided_backgrounds_with_html_lettering",
   "completion_status": "all_17_pages_typeset_exported_and_validated",
+  "latest_revision": {
+    "date": "2026-10-26",
+    "pages": [14, 15],
+    "scope": "Optical caption alignment, consistent tracking, premium navy-and-gold typography and subtle edge highlights; original backgrounds preserved.",
+    "overview": "previews/p14-p15-polished.png",
+    "pdf_overview": "previews/p14-p15-polished-pdf.png",
+    "detail": "previews/p14-p15-after-detail.png",
+    "archive": "archive/before-p14-p15-polish-20261026/"
+  },
   "next_page": null,
   "next_new_page": null,
   "prepared_prompt": null,
@@ -675,7 +684,7 @@
     {
       "page": 14,
       "status": "html_typeset_exported_validated",
-      "revision": "html-v01",
+      "revision": "html-v02-optical-typography-polish",
       "theme": "产品竞争力：一个入口，贯通完整办事链",
       "local_file": "assets/p14-background.png",
       "provided_source": "/home/lhx/Downloads/playground-batch-a956ca21-bf95-47e7-a918-f5365a10a7aa-1.png",
@@ -689,6 +698,8 @@
       "sources": ["docs/architecture.md", "docs/aic-2026/deck-image-v2/prompts/后九页-生图提示词.md"],
       "validation": {
         "report": "previews/p14-validation.json",
+        "caption_anchor_count": 4,
+        "optical_caption_alignment": "passed",
         "artifacts_report": "previews/full-deck-artifacts.json",
         "responsive_viewports_checked": 5,
         "original_background_unchanged": true,
@@ -702,7 +713,7 @@
     {
       "page": 15,
       "status": "html_typeset_exported_validated",
-      "revision": "html-v01",
+      "revision": "html-v02-optical-typography-polish",
       "theme": "应用价值：把技术能力，变成长者的从容",
       "local_file": "assets/p15-background.png",
       "provided_source": "/home/lhx/Downloads/playground-batch-7f61ef52-776f-4f76-9b98-b87c411cc9d8-1.png",
@@ -716,6 +727,8 @@
       "scene_type": "Application value and future service replication direction",
       "validation": {
         "report": "previews/p15-validation.json",
+        "caption_anchor_count": 3,
+        "optical_caption_alignment": "passed",
         "artifacts_report": "previews/full-deck-artifacts.json",
         "responsive_viewports_checked": 5,
         "original_background_unchanged": true,
@@ -783,7 +796,7 @@
       }
     }
   ],
-  "updated": "2026-10-24",
+  "updated": "2026-10-26",
   "deliverables": {
     "overview": "previews/full-deck-review.png",
     "pdf_overview": "previews/full-deck-pdf-review.png",

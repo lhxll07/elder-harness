@@ -1,4 +1,4 @@
-%%{init: {"theme":"neutral","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#102a43","primaryBorderColor":"#1766ad","lineColor":"#49667d","secondaryColor":"#eaf2fa","secondaryBorderColor":"#1766ad","tertiaryColor":"#f5f9fd","tertiaryBorderColor":"#a77d41","clusterBkg":"#f7fbfe","clusterBorder":"#9fc0dd","edgeLabelBackground":"#ffffff","titleColor":"#102a43"}}}%%
 flowchart LR
   C["执行判据<br/>动作会产生什么业务后果？"]
   C --> L1["屏幕动作<br/>校验控件、版本与风险标签"]
@@ -8,9 +8,9 @@ flowchart LR
   F4["F4 隐蔽风险实验"] -.->|扩展风险词族| L2
   F3["F3 目标跳转实验"] -.->|新增应用确认| L3
 
-  classDef core fill:#0f7b6c,color:#fff,stroke:#0b5a4f,stroke-width:1.5px;
-  classDef layer fill:#eef4f3,stroke:#0f7b6c,stroke-width:1px;
-  classDef disc fill:#fdf3e3,stroke:#c9a227,stroke-width:1px;
+  classDef core fill:#1766ad,color:#fff,stroke:#102a43,stroke-width:1.5px;
+  classDef layer fill:#eaf2fa,stroke:#1766ad,stroke-width:1px;
+  classDef disc fill:#fbf3e6,stroke:#a77d41,stroke-width:1px;
   class C core;
   class L1,L2,L3 layer;
   class F3,F4 disc;

@@ -261,7 +261,7 @@ class ServerClient(private val app: HotlineApp) {
      * once the circle is bigger than the household.
      */
     suspend fun invite(role: String): String = withContext(Dispatchers.IO) {
-        if (!isConfigured()) throw ServerError("请先连接守护圈服务")
+        if (!isConfigured()) throw ServerError("请先连接家人圈服务")
         if (role !in ROLE_NAMES) throw ServerError("请选择有效的邀请身份")
         val body = JSONObject().put("role", role).toString()
         val json = request("POST", "/api/device/invite", body, token)

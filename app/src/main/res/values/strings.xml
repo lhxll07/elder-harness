@@ -1,3 +1,4 @@
 <resources>
+    <string name="app_name">银龄智办</string>
     <string name="access_description">在您同意后读取当前页面文字，帮助寻找下一步操作。不会读取密码输入框。</string>
 </resources>

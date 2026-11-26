@@ -127,7 +127,7 @@ try {
           perception: [...slide.querySelectorAll('.perception-label')].map(element => element.textContent),
           experience: [...slide.querySelectorAll('.experience-stage')].map(element => element.textContent),
           family: [...slide.querySelectorAll('.family-request,.family-claim,.family-delivery,.family-read')].map(element => element.textContent),
-          engineering: Object.fromEntries([...slide.querySelectorAll('[data-metric]')].map(element => [element.dataset.metric, Number(element.dataset.value)])),
+          engineering: [...slide.querySelectorAll('[data-component]')].map(element => ({ component: element.dataset.component, title: element.querySelector('h2').textContent.trim() })),
           productStages: slide.querySelectorAll('.product-stage').length,
           values: slide.querySelectorAll('.value-stage').length,
           roadmap: slide.querySelectorAll('.roadmap-stage').length,
@@ -136,6 +136,17 @@ try {
         const normal = text => text.replace(/\\s+/g, '');
         const titleBounds = blocks.find(block => block.element.tagName === 'H1');
         const zoneIssues = [];
+        const captionTargets = {
+          14: { '.product-understand': [282, 958], '.product-execute': [752, 960], '.product-verify': [1222, 963], '.product-deliver': [1720, 967] },
+          15: { '.value-personal h2': [366, 896], '.value-family h2': [1040, 844], '.value-community h2': [1785, 860] },
+        };
+        const captionAnchors = [];
+        for (const [selector, target] of Object.entries(captionTargets[${page}] || {})) {
+          const block = blocks.find(candidate => candidate.element.matches(selector));
+          const center = [(block.left + block.right - 2 * slideBounds.left) / (2 * scale), (block.top + block.bottom - 2 * slideBounds.top) / (2 * scale)];
+          captionAnchors.push({ selector, target, actual: center });
+          if (center.some((position, index) => Math.abs(position - target[index]) > 3)) zoneIssues.push({ reason: 'caption not optically centered in background label', selector, target, actual: center });
+        }
         if (${page} === 9 && (titleBounds.bottom - slideBounds.top) / scale > 170) zoneIssues.push('p09 title overlaps upper structure illustration');
         if (${page} === 17 && blocks.filter(block => !block.element.matches('.page-number')).some(block => (block.right - slideBounds.left) / scale > 1010)) zoneIssues.push('closing text encroaches on product illustration');
         return {
@@ -143,7 +154,7 @@ try {
           fontsReady: document.fonts.status === 'loaded', usedFonts,
           background: { loaded: background.complete && background.naturalWidth > 0, size: [background.naturalWidth, background.naturalHeight] },
           slideFitsViewport: slideBounds.left >= -tolerance && slideBounds.top >= -tolerance && slideBounds.right <= innerWidth + tolerance && slideBounds.bottom <= innerHeight + tolerance,
-          textIssues, textOverlaps, unframedLabelIssues, zoneIssues,
+          textIssues, textOverlaps, unframedLabelIssues, zoneIssues, captionAnchors,
           panelCount: slide.querySelectorAll('.soft-panel').length,
           charts, facts,
           visibleCopy: normal(textElements.filter(element => !element.matches('.page-number,.footer-note,.source')).map(element => element.textContent).join('')).length,
@@ -163,13 +174,13 @@ try {
         10: facts.experience.length === 5 && facts.experience[2].includes('独立验证') && facts.experience[3].includes('人工采用'),
         11: facts.family.length === 4 && facts.family.some(text => text.includes('长者已读')),
         12: result.charts.map(chart => chart.columns.map(column => column.count).join(',')).join(';') === '6,15;0,12,22' && result.charts.every(chart => chart.columns.every(column => Math.abs(column.actualRatio - column.expectedRatio) < 0.001 && Math.abs(column.bottom - chart.baseline) < 0.1)) && Math.abs(result.charts[0].baseline - result.charts[1].baseline) < 0.1,
-        13: JSON.stringify(facts.engineering) === JSON.stringify({ core: 233, chain: 209, server: 58, apps: 8, runs: 31 }),
+        13: JSON.stringify(facts.engineering) === JSON.stringify([{ component: 'phone', title: '手机老人端' }, { component: 'loop', title: 'Kotlin 执行内核' }, { component: 'web', title: '亲友网页' }]),
         14: facts.productStages === 4,
         15: facts.values === 3,
         16: facts.roadmap === 3,
         17: facts.closing === '银龄智办',
       };
-      return semanticChecks[page] && result.fontsReady && result.usedFonts.length === 2 && result.usedFonts.every(font => font.status === 'loaded') && result.background.loaded && result.background.size[0] * 9 === result.background.size[1] * 16 && result.slideFitsViewport && result.textIssues.length === 0 && result.textOverlaps.length === 0 && result.unframedLabelIssues.length === 0 && result.zoneIssues.length === 0 && result.panelCount === (page === 13 ? 1 : 0);
+      return semanticChecks[page] && result.fontsReady && result.usedFonts.length === 2 && result.usedFonts.every(font => font.status === 'loaded') && result.background.loaded && result.background.size[0] * 9 === result.background.size[1] * 16 && result.slideFitsViewport && result.textIssues.length === 0 && result.textOverlaps.length === 0 && result.unframedLabelIssues.length === 0 && result.zoneIssues.length === 0 && result.panelCount === 0;
     });
     await writeFile(path.join(directory, `previews/${pageName(page)}-validation.json`), JSON.stringify(report, null, 2) + '\n');
     reports.push(report);

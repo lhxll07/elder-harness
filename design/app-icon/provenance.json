@@ -1,0 +1,12 @@
+{
+  "source": "User-approved image generated in this conversation",
+  "master": "yinling-app-icon-v1.png",
+  "master_size": [
+    1254,
+    1254
+  ],
+  "background_color": "#074F43",
+  "launcher_safe_area": "Foreground symbol kept within the central Android adaptive-icon safe area",
+  "generation_mode": "built-in image generation",
+  "prompt": "Minimal premium Android app icon for 银龄智办; original ivory-silver ribbon and check gesture on a deep jade background; no text; central safe area; square full-bleed canvas."
+}

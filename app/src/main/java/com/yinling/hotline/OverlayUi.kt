@@ -29,6 +29,9 @@ import com.yinling.core.MarkdownLite
  */
 object OverlayUi {
 
+    /** The action band of the floating panel: a hair cooler than white, so it reads as a footer. */
+    val footerTint = 0xFFF6FAF8.toInt()
+
     /** A line of text with the panel's type scale. */
     fun text(
         context: Context,
@@ -49,13 +52,6 @@ object OverlayUi {
     fun card(context: Context): LinearLayout = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
     }
-
-    /** A tinted, rounded block used for the part of the message that matters. */
-    fun tinted(context: Context, value: String, tint: Int, textColor: Int = Elder.ink.toArgb()): TextView =
-        markdown(context, value, Elder.body.value, textColor).apply {
-            setPadding(dp(context, 14), dp(context, 12), dp(context, 14), dp(context, 12))
-            background = rounded(tint, dp(context, 12).toFloat())
-        }
 
     /**
      * 结论文本的排版。
@@ -101,12 +97,36 @@ object OverlayUi {
         )
     }
 
-    private fun dot(context: Context, color: Int): View = View(context).apply {
+    /** A plain filled dot, the shared "state" mark of the home screen and the panel. */
+    fun dot(context: Context, color: Int, sizeDp: Int = 16): View = View(context).apply {
         background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
             setColor(color)
         }
-        layoutParams = LinearLayout.LayoutParams(dp(context, 16), dp(context, 16))
+        layoutParams = LinearLayout.LayoutParams(dp(context, sizeDp), dp(context, sizeDp))
+    }
+
+    /**
+     * A quiet text button: the second-tier actions (暂停、结束、找家人) that must be reachable but
+     * should not compete with the one obvious action.
+     */
+    fun quiet(context: Context, label: String, onClick: () -> Unit): Button = Button(context).apply {
+        text = label
+        textSize = Elder.hint.value
+        isAllCaps = false
+        background = null
+        backgroundTintList = null
+        stateListAnimator = null
+        elevation = 0f
+        setTextColor(brandDeep)
+        minHeight = dp(context, 44)
+        setPadding(dp(context, 8), 0, dp(context, 8), 0)
+        foreground = android.graphics.drawable.RippleDrawable(
+            android.content.res.ColorStateList.valueOf(0x1F087E75),
+            null,
+            null,
+        )
+        setOnClickListener { onClick() }
     }
 
     /**
@@ -146,14 +166,24 @@ object OverlayUi {
         stateListAnimator = null
         elevation = 0f
         val radius = dp(context, Elder.radius.value).toFloat()
+        // Keep the shape flat (no Material tint/elevation) but give it a real pressed state: without
+        // the ripple the custom background swallowed every touch cue.
+        val shape = if (primary) {
+            rounded(brand, radius)
+        } else {
+            rounded(android.graphics.Color.WHITE, radius).apply {
+                setStroke(dp(context, 1), line)
+            }
+        }
+        background = android.graphics.drawable.RippleDrawable(
+            android.content.res.ColorStateList.valueOf(if (primary) 0x33FFFFFF.toInt() else 0x1F087E75),
+            shape,
+            null,
+        )
         if (primary) {
-            background = rounded(brand, radius)
             setTextColor(android.graphics.Color.WHITE)
             setTypeface(null, Typeface.BOLD)
         } else {
-            background = rounded(android.graphics.Color.WHITE, radius).apply {
-                setStroke(dp(context, 1), line)
-            }
             setTextColor(brandDeep)
         }
         setOnClickListener { onClick() }
@@ -181,7 +211,7 @@ object OverlayUi {
             minWidth = dp(context, 72)
             minHeight = dp(context, 38)
             setOnClickListener { onClick() }
-            contentDescription = "展开银龄专线接线台"
+            contentDescription = "展开银龄智办接线台"
         }
 
     /** The panel shell; its colour and radius are animated while it changes size. */

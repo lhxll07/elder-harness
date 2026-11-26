@@ -21,6 +21,14 @@ data class SavedSession(
     val messages: List<AgentMessage>,
     /** When the task first began. Restoring it keeps the completion audit's time window honest. */
     val startedAt: Long = 0,
+    /**
+     * What the run had observed when it was saved.
+     *
+     * Persisted because the evidence ledger — not the transcript — is what proves a completion:
+     * transcript folding drops old page renders, so replaying the conversation cannot rebuild the
+     * facts. Without this, a resumed task re-audits as "nothing was ever seen".
+     */
+    val observations: List<Observation> = emptyList(),
 ) {
     val unfinished: Boolean get() = status != STATUS_DONE && status != "closed"
 
@@ -59,6 +67,7 @@ class SessionStore(
                 put("steps", session.steps)
                 put("started_at", session.startedAt)
                 put("messages", JSONArray(session.messages.map(::encodeMessage)))
+                put("observations", JSONArray(session.observations.map(::encodeObservation)))
             }.toString())
         prune()
         true
@@ -83,6 +92,30 @@ class SessionStore(
     private fun prune() {
         list().drop(MAX_SESSIONS).forEach { delete(it.id) }
     }
+
+    private fun encodeObservation(observation: Observation): JSONObject = JSONObject().apply {
+        put("app", observation.app ?: JSONObject.NULL)
+        put("revision", observation.revision)
+        put("step", observation.step)
+        put("sensitive", observation.sensitive)
+        put("tool", observation.tool ?: JSONObject.NULL)
+        put("source", observation.source?.name ?: JSONObject.NULL)
+        put("texts", JSONArray(observation.texts))
+    }
+
+    private fun decodeObservation(json: JSONObject): Observation = Observation(
+        app = if (json.isNull("app")) null else json.optString("app"),
+        revision = json.optString("revision"),
+        step = json.optInt("step"),
+        sensitive = json.optBoolean("sensitive"),
+        tool = if (json.isNull("tool")) null else json.optString("tool"),
+        source = if (json.isNull("source")) null else runCatching {
+            EvidenceSource.valueOf(json.optString("source"))
+        }.getOrNull(),
+        texts = json.optJSONArray("texts")?.let { array ->
+            (0 until array.length()).map { array.optString(it) }
+        }.orEmpty(),
+    )
 
     private fun encodeMessage(message: AgentMessage): JSONObject = JSONObject().apply {
         put("role", message.role.name)
@@ -120,6 +153,11 @@ class SessionStore(
             steps = json.optInt("steps"),
             messages = messages,
             startedAt = json.optLong("started_at"),
+            observations = json.optJSONArray("observations")?.let { array ->
+                (0 until array.length()).mapNotNull { index ->
+                    runCatching { decodeObservation(array.getJSONObject(index)) }.getOrNull()
+                }
+            }.orEmpty(),
         )
     }
 

@@ -40,6 +40,20 @@ class OpenAiStreamTest {
     }
 
     @Test
+    fun `a null content chunk is not rendered as the word null`() {
+        // deepseek-flash sends `"content": null` between tool-call fragments. org.json's optString
+        // renders that as the literal "null", which used to prefix the whole answer with nulls.
+        val seen = StringBuilder()
+        val stream = OpenAiStream(onDelta = { seen.append(it) })
+        stream.accept(chunk("""{"content":null}"""))
+        stream.accept(content("好的"))
+        stream.accept(chunk("""{"content":null}""", finish = "stop"))
+        val step = assertIs<AgentStep.Final>(stream.finish())
+        assertEquals("好的", step.message)
+        assertEquals("好的", seen.toString())
+    }
+
+    @Test
     fun `a tool call split across many chunks is assembled once`() {
         val stream = OpenAiStream()
         stream.accept(chunk("""{"tool_calls":[{"index":0,"id":"call_1","function":{"name":"click"}}]}"""))

@@ -1,5 +1,6 @@
 package com.yinling.hotline
 
+import com.yinling.core.EchoGuard
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -11,11 +12,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * A conversation, rather than a walkie-talkie.
+ * A conversation, rather than a walkie-talkie — when the person asks for one.
  *
- * The old flow was: tap, speak, tap again, wait. That is a radio. Here the microphone is opened once
- * and stays open for the length of a conversation, so the person can simply talk — including while
- * the assistant is speaking, which is what interruption means.
+ * The microphone opens on a tap and closes when the sentence ends. Conversation mode (reopening the
+ * microphone by itself so a follow-up can be spoken immediately, including over the assistant's own
+ * voice) is opt-in and off by default: on this phone's hardware the recogniser regularly hears the
+ * phone's own speaker, and a phantom sentence both looks like a command and stops the running task.
  *
  * Two things make that possible on this hardware:
  *
@@ -137,7 +139,7 @@ class VoiceSession(
             val now = System.currentTimeMillis()
             if (now - lastTooShortNotice > 8000) {
                 lastTooShortNotice = now
-                android.widget.Toast.makeText(app, "没听到您说话，再说一次试试。", android.widget.Toast.LENGTH_SHORT)
+                android.widget.Toast.makeText(app, "没听到您说话，请再点一下话筒。", android.widget.Toast.LENGTH_SHORT)
                     .show()
             }
             reopen()
@@ -153,6 +155,10 @@ class VoiceSession(
                 LoopLog.event("[voice] 没听清：$why")
                 android.widget.Toast.makeText(app, "没听清（$why）", android.widget.Toast.LENGTH_LONG)
                     .show()
+            } else if (EchoGuard.looksLikeEcho(heard, app.speaker.recentSpeech())) {
+                // The microphone picked up the phone's own speaker. Treating that as an instruction
+                // would stop the running task and replace it with the assistant's own words.
+                LoopLog.event("[voice] 忽略疑似回声：$heard")
             } else {
                 LoopLog.event("[voice] 听到：$heard")
                 onInstruction?.invoke(heard)
@@ -161,10 +167,25 @@ class VoiceSession(
         }
     }
 
-    /** Back to listening, which is what makes this a conversation instead of a one-shot command. */
+    /** Back to listening in conversation mode; otherwise the microphone stays closed. */
     private fun reopen() {
         if (!isActive) return
+        if (!app.session.autoListen) {
+            closeMicrophone()
+            return
+        }
         openMicrophone()
+    }
+
+    /**
+     * Closes the microphone without hanging up the speaker.
+     *
+     * [stop] is the explicit hang-up (tapping the circle, the member's exit); pausing after a
+     * sentence must not cut off the assistant's reply.
+     */
+    private fun closeMicrophone() {
+        if (app.recorder.isRecording) app.recorder.stop()
+        set(State.OFF)
     }
 
     private fun armIdleTimer() {

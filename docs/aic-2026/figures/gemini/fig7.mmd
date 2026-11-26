@@ -1,20 +1,12 @@
-%%{init: {"theme":"neutral","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#102a43","primaryBorderColor":"#1766ad","lineColor":"#49667d","secondaryColor":"#eaf2fa","secondaryBorderColor":"#1766ad","tertiaryColor":"#f5f9fd","tertiaryBorderColor":"#a77d41","clusterBkg":"#f7fbfe","clusterBorder":"#9fc0dd","edgeLabelBackground":"#ffffff","titleColor":"#102a43"}}}%%
 flowchart TD
-  A[老人发起任务] --> B[页面观察<br/>控件树与截图]
-  B --> C[模型规划<br/>返回工具调用]
-  C -->|请求调用| G{本地安全闸门}
-  G -->|参数无效| H[返回模型修正]
-  G -->|需要确认| I[大字确认卡]
-  I -->|拒绝| J[暂停任务]
-  I -->|同意| K[校验目标后执行]
-  G -->|通过检查| K
-  K --> M[执行结果与页面观察]
-  G -->|风险命中| Q[本人操作]
-  H --> M
-  M --> N{动作停滞与振荡研判}
-  N -->|正常推进| B
-  N -->|无进展| O[停止执行。转入人工处理]
-  C -->|返回声明| D{完成核验}
-  D -->|本地与模型核验通过| E[展示与播报结果]
-  D -->|证据不足| F[展示待核对原因]
-  C -->|请求交接| P[澄清、本人操作或亲友协作]
+  A[老人发起任务] --> B[观察当前页面<br/>控件树与截图]
+  B --> C[模型规划下一步]
+  C -->|候选动作| G{本地执行校验}
+  G -->|通过| K[手机执行<br/>记录动作与效果]
+  K --> B
+  G -->|需要本人| P[大字提示与本人接手]
+  C -->|澄清或求助| P
+  P -->|继续办理| B
+  C -->|完成声明| D[动作与证据核验<br/>本地检查后模型复核]
+  D --> E[结果卡与语音<br/>办理结果及下一步]

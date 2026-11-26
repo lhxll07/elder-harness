@@ -406,6 +406,7 @@ def test_frame_shapes_for_both_protocol_styles():
 
     new = json.loads(speech.frame_for(speech.STYLE_NEW, "appid", b"\x01\x02", 2, 9))
     assert new["header"]["app_id"] == "appid" and new["header"]["status"] == 2
+    assert new["parameter"]["iat"]["domain"] == "spark_asr_v2"
     assert new["payload"]["audio"]["sample_rate"] == 16000
     assert new["payload"]["audio"]["seq"] == 9
 

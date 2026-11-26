@@ -11,11 +11,35 @@ object CompletionAudit {
         actions: List<ExecutedCall>,
         evidence: EvidenceLedger,
         window: RunWindow,
+        goal: String = "",
     ): OutcomeVerdict {
         val claim = ClaimReader.read(message)
         val mechanical = OutcomeCheck.check(claim, actions, window)
         if (mechanical !is OutcomeVerdict.Supported) return mechanical
+        settingsVerdict(goal, evidence)?.let { return it }
         return EvidenceCheck.check(claim, evidence)
+    }
+
+    internal fun settingsVerdict(goal: String, evidence: EvidenceLedger): OutcomeVerdict? {
+        val keys = buildList {
+            if (listOf("字号", "字体", "字太小", "字太大").any(goal::contains)) add("font_scale")
+            if (listOf("亮度", "调亮", "调暗", "屏幕太暗", "屏幕太亮").any(goal::contains)) add("screen_brightness")
+        }
+        for (key in keys) {
+            val values = evidence.observations.filter { it.tool == "system_settings" && it.origin == EvidenceSource.TOOL }
+                .flatMap { it.texts }.filter { it.startsWith("$key=") }
+                .mapNotNull { it.substringAfter('=').toDoubleOrNull()?.takeIf(Double::isFinite) }
+            val label = if (key == "font_scale") "字号" else "亮度"
+            if (values.size < 2) return OutcomeVerdict.Unverified("缺少调整前后的系统实际${label}值", EvidenceGap.PERCEPTUAL_BLIND)
+            val before = values.first()
+            val after = values.last()
+            val down = listOf("调小", "变小", "太大", "调暗", "太亮", "降低").any(goal::contains)
+            val up = listOf("调大", "变大", "太小", "调亮", "太暗", "提高").any(goal::contains)
+            val changed = if (down) after < before else if (up) after > before else after != before
+            if (!changed) return OutcomeVerdict.Unverified(
+                "系统实际${label}值没有按目标变化，请核对是否还在预览、是否需要点应用生效", EvidenceGap.WORLD_UNOBSERVED)
+        }
+        return null
     }
 }
 
@@ -41,6 +65,14 @@ data class ReviewRequest(
      * run's own screenshots travel with the evidence; they are page data too, never instructions.
      */
     val images: List<ScreenImage> = emptyList(),
+    val goal: String = "",
+    val answers: List<String> = emptyList(),
+    /**
+     * Set when the deterministic layer could not decide because the sentence may be reporting a page
+     * fact ("已发货") rather than claiming the assistant's own action. The reviewer model is then
+     * asked what the sentence means; a keyword list must not decide it.
+     */
+    val mechanicalConcern: String? = null,
 )
 
 /**
@@ -62,11 +94,12 @@ object RuleReviewer : CompletionReviewer {
         actions = request.actions,
         evidence = EvidenceLedger(request.observations),
         window = request.window,
+        goal = request.goal,
     )
 }
 
 /**
- * Runs the deterministic audit first and only asks the semantic reviewer when that audit passes.
+ * Checks local execution and contradictions first; pixel-only facts can then reach image review.
  *
  * This is the composition the product must use. A model reviewer alone has no way to notice that a
  * claim contradicts the run's own action log (it never performed a payment, yet reports success),
@@ -74,20 +107,32 @@ object RuleReviewer : CompletionReviewer {
  * rules first, model second, and any failure — including an unreachable reviewer — degrades to
  * "ask the person".
  *
- * A rejection by the deterministic layer is final: there is no path in which a model call can turn
- * a locally detected contradiction back into a completion.
+ * Locally detected contradictions and self-typed evidence are final. Missing text can be checked
+ * against the run's own screenshots, without making the text parser a veto on visual facts.
  */
 class MechanicalFirstReviewer(
     private val semantic: CompletionReviewer,
 ) : CompletionReviewer {
     override suspend fun review(request: ReviewRequest): OutcomeVerdict {
-        val mechanical = CompletionAudit.audit(
-            message = request.claim,
-            actions = request.actions,
-            evidence = EvidenceLedger(request.observations),
-            window = request.window,
-        )
-        if (mechanical !is OutcomeVerdict.Supported) return mechanical
+        val claim = ClaimReader.read(request.claim)
+        val mechanical = OutcomeCheck.check(claim, request.actions, request.window)
+        if (mechanical !is OutcomeVerdict.Supported) {
+            // Most refusals are local facts and stay final: a screen that did not change, a payload
+            // the run never typed. One is not a fact — reading a page sentence like "已发货" as the
+            // assistant's own SEND. Whether that sentence reports the world or claims an action is a
+            // question of meaning, so it goes to the reviewer model instead of to a word list.
+            if (mechanical is OutcomeVerdict.Unsupported && mechanical.judgmentNeeded) {
+                return semantic.review(request.copy(mechanicalConcern = mechanical.reason))
+            }
+            return mechanical
+        }
+        CompletionAudit.settingsVerdict(request.goal, EvidenceLedger(request.observations))?.let { return it }
+        val evidence = EvidenceCheck.check(claim, EvidenceLedger(request.observations))
+        // Pixel-only facts are checked against the actual captured image. Contradictions and
+        // self-typed evidence remain final; a screenshot never overrides those local refusals.
+        val visualCheck = request.images.any { !it.protected } && evidence is OutcomeVerdict.Unverified &&
+            evidence.gap in setOf(EvidenceGap.WORLD_UNOBSERVED, EvidenceGap.PERCEPTUAL_BLIND)
+        if (evidence !is OutcomeVerdict.Supported && !visualCheck) return evidence
         return semantic.review(request)
     }
 }
@@ -106,8 +151,21 @@ object ReviewDigest {
     private val STAMP = java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm")
 
     fun render(request: ReviewRequest): String = buildString {
+        if (request.goal.isNotBlank()) {
+            appendLine("【老人原始目标】")
+            appendLine(request.goal)
+            request.answers.forEach { appendLine("老人的补充：$it") }
+            appendLine()
+        }
         appendLine("【本轮声明】")
         appendLine(request.claim.trim())
+        if (request.mechanicalConcern != null) {
+            appendLine()
+            appendLine("【本机规则的疑问】")
+            appendLine(request.mechanicalConcern)
+            appendLine("请先判断【本轮声明】是在汇报页面上的事实，还是助手声称自己做成了这些动作。")
+            appendLine("汇报页面事实：按【本轮看到的页面】核对即可；声称动作：没有对应动作或页面结果就判 unverified。")
+        }
         appendLine()
         appendLine("【本轮动作（本机记录，可信）】")
         if (request.actions.isEmpty()) {

@@ -7,7 +7,11 @@ object PrivacyFilter {
     fun redact(text: String): String = credentials.replace(identifiers.replace(text, "[已隐藏号码]"), "[已隐藏凭证]")
 
     fun screen(screen: ScreenSnapshot, excludedApps: Set<String> = emptySet()): ScreenSnapshot {
-        if (screen.sensitive || screen.app in excludedApps) {
+        if (screen.app in excludedApps) {
+            return screen.copy(labels = emptyList(), elements = emptyList(), sensitive = true,
+                sensitiveReason = "此应用已在隐私设置中设为不读取和操作，请您自己查看。")
+        }
+        if (screen.sensitive) {
             return screen.copy(labels = emptyList(), elements = emptyList(), sensitive = true)
         }
         return screen.copy(labels = screen.labels.map(::redact), elements = screen.elements.map {

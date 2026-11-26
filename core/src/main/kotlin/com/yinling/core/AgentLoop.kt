@@ -43,6 +43,11 @@ class AgentLoop(
     private val logger: (String) -> Unit = {},
     private val maxStaleRefreshes: Int = 3,
     /**
+     * When an accessibility click is accepted but the page does not move, press the same control
+     * with a real touch once. Custom/WebView controls often accept ACTION_CLICK and ignore it.
+     */
+    private val fallbackTapOnNoEffect: Boolean = false,
+    /**
      * Decides whether a completion claim is supported. The product passes a model reviewer; the
      * default is the deterministic one, which keeps the loop offline-testable and gives the
      * evaluation a rule-based baseline to compare the model against.
@@ -160,6 +165,7 @@ class AgentLoop(
 
     /** Apps the person already agreed to open in this task, so the question is asked once each. */
     private val approvedNewApps = mutableSetOf<String>()
+    private var appBudgetStart = 0
 
     /**
      * Call ids the person has already been asked about for the batch in flight.
@@ -205,8 +211,15 @@ class AgentLoop(
      */
     suspend fun answer(text: String): AgentOutcome {
         if (transcript.isEmpty()) return AgentOutcome.PAUSED("没有可以继续的事，请重新说出目标。")
+        appBudgetStart = approvedNewApps.size
         if (text.isNotBlank()) {
             transcript += AgentMessage(AgentMessage.Role.USER, content = "老人的回答：${text.trim()}")
+        }
+        if (text.trim().trimEnd('。', '！', '!', '，', ',') in
+            setOf("先不查了", "先不查", "不查了", "不用了", "算了", "先不办了", "不办了", "先停下", "停止")) {
+            val message = "好的，已经停止，这件事没有继续办理。"
+            transcript += assistant(message)
+            return AgentOutcome.PAUSED(message, reason = PauseReason.OUTCOME_NOT_DONE)
         }
         // A question/answer is a conversation boundary: reset the action-cycle window so an old
         // repeated pattern from before the pause cannot make the resumed work look like a loop.
@@ -219,6 +232,14 @@ class AgentLoop(
 
     val conversation: List<AgentMessage> get() = transcript.toList()
     val stepCount: Int get() = step
+
+    /**
+     * What this run has observed, including observations restored from a saved session.
+     *
+     * The transcript is what the model saw; the ledger is what the verifier trusts. It has to
+     * outlive the process, or a resumed run re-audits as "nothing was ever observed".
+     */
+    val evidence: EvidenceLedger get() = ledger
 
     /** When this task began, so a caller can persist it and restore the same window later. */
     val startedAt: Long get() = taskStartedAt
@@ -242,14 +263,36 @@ class AgentLoop(
      * @param startedAt when the task originally began, when the caller persisted it. Keeping the
      *   original start is what stops a resumed task from treating its own earlier work as history.
      */
-    fun restore(conversation: List<AgentMessage>, atStep: Int, startedAt: Long = taskStartedAt): Boolean {
+    fun restore(
+        conversation: List<AgentMessage>,
+        atStep: Int,
+        startedAt: Long = taskStartedAt,
+        evidence: EvidenceLedger = EvidenceLedger.EMPTY,
+    ): Boolean {
         if (conversation.isEmpty()) return false
         transcript.clear()
         transcript += conversation
         taskStartedAt = startedAt
         reset()
+        // reset() clears the ledger and the self-typed set; both are context the saved session must
+        // carry across a restart. Losing the ledger made a resumed run re-audit as "nothing was ever
+        // observed"; losing writtenText let text typed earlier come back as page evidence, i.e. the
+        // run could prove its own claim with its own input.
+        ledger = evidence
+        restoreWrittenText()
         step = atStep.coerceAtLeast(0)
         return true
+    }
+
+    /** Re-marks text this run typed before it was saved, so the page echoing it is not evidence. */
+    private fun restoreWrittenText() {
+        for (message in transcript) {
+            if (message.role != AgentMessage.Role.ASSISTANT) continue
+            for (call in message.toolCalls) {
+                if (call.tool !in TEXT_WRITING_TOOLS) continue
+                call.arguments["text"]?.takeIf { it.isNotBlank() }?.let(writtenText::add)
+            }
+        }
     }
 
     private fun reset() {
@@ -268,6 +311,7 @@ class AgentLoop(
         writtenText.clear()
         visitedApps.clear()
         approvedNewApps.clear()
+        appBudgetStart = 0
         fetched.clear()
         blindNoticeGiven = false
         screenshotFailures = 0
@@ -292,6 +336,7 @@ class AgentLoop(
         // The step budget is a safety stop, not a permanent death sentence. A person explicitly
         // choosing "continue" grants one more bounded budget; it does not make the budget infinite.
         if (step - budgetStart >= maxSteps) budgetStart = step
+        appBudgetStart = approvedNewApps.size
         recentStale.clear()
         recentProgress.clear()
         recentPages.clear()
@@ -343,6 +388,9 @@ class AgentLoop(
                     observations = ledger.observations,
                     images = recentShots.toList(),
                     window = RunWindow(taskStartedAt, System.currentTimeMillis()),
+                    goal = transcript.firstOrNull { it.role == AgentMessage.Role.USER }?.content.orEmpty(),
+                    answers = transcript.filter { it.role == AgentMessage.Role.USER && it.content.startsWith("老人的回答：") }
+                        .map { it.content.removePrefix("老人的回答：") },
                 )
                 // A reviewer that throws must degrade to "ask the person", never to a silent "done".
                 val reviewed = try {
@@ -576,6 +624,10 @@ class AgentLoop(
         if (!lastScreenUnresolved) unresolvedNoticeGiven = false
         if (waited > 0) logger("window unresolved, waited ${waited}x")
         plannedScreen = screen
+        if (screen.systemValues.isNotEmpty()) {
+            ledger = ledger.plus(Observation(tool = "system_settings", step = step,
+                texts = screen.systemValues.map { (key, value) -> "$key=$value" }))
+        }
         recordPage(screen)
         if (screen.sensitive) clearImages()
         // Facts this run produced itself are not observations about the world: an input box shows
@@ -587,13 +639,20 @@ class AgentLoop(
         // result "待核对", while a self-supplied fact makes a false "办好了" possible.
         val selfTyped = writtenText.filter { it.length >= 2 }
         val ours: (String) -> Boolean = { text -> selfTyped.any(text::contains) }
+        // IME candidates are what the keyboard suggests, not what the page says. They live in the
+        // keyboard window and in the rendered "输入法键盘" line; neither may substantiate a claim.
+        val keyboardText = screen.elements
+            .filter { it.role == PhoneToolCatalog.KEYBOARD_ROLE }
+            .flatMap { listOf(it.text, it.description) }
+            .map(String::trim).filter { it.length >= 2 }.distinct()
+        val isKeyboardText: (String) -> Boolean = { text -> keyboardText.any(text::contains) }
         val read = if (screen.sensitive) {
             emptyList()
         } else {
             val nodes = if (screen.elements.isEmpty()) screen.labels else screen.elements
                 .filter { it.role != PhoneToolCatalog.KEYBOARD_ROLE }
                 .flatMap { listOf(it.text, it.description) }
-            nodes.map(String::trim).filter(String::isNotEmpty).distinct()
+            nodes.map(String::trim).filter(String::isNotEmpty).filterNot(isKeyboardText).distinct()
         }
         val observed = read.filterNot(ours)
         val rendered = if (screen.sensitive) PhoneToolCatalog.render(screen) else renderScreen(screen)
@@ -602,7 +661,9 @@ class AgentLoop(
         val evidence = if (screen.sensitive) {
             emptyList()
         } else {
-            val kept = rendered.lineSequence().filterNot(ours).joinToString("\n").trim()
+            // Skill hints and keyboard instructions are guidance, never facts read from the app.
+            val kept = PhoneToolCatalog.render(screen.copy(launchableApps = emptyList()))
+                .lineSequence().filterNot(ours).filterNot(isKeyboardText).joinToString("\n").trim()
             (observed + listOfNotNull(kept.takeIf { it.isNotBlank() })).distinct()
         }
         ledger = ledger.plus(
@@ -787,6 +848,11 @@ class AgentLoop(
         for (opening in invocations.filter { it.tool == OPEN_APP_TOOL || it.tool == "open_settings" }) {
             val app = if (opening.tool == "open_settings") "设置" else opening.arguments["argument"].orEmpty()
             if (app.isNotBlank() && app !in visitedApps && app !in approvedNewApps) {
+                if (approvedNewApps.size - appBudgetStart >= 4) {
+                    val message = "已经尝试了多个应用，还没有找到办理路径，先停下。请补充要用的应用或设备信息，或请家人帮忙。"
+                    appendResults(invocations, invocations.map { ToolResult(false, message, "app_limit") })
+                    return AgentOutcome.PAUSED(message)
+                }
                 hook.onApprovalRequest("要打开「$app」吗？它不在这件事已经用到的应用里。")
                 if (approval.confirmNewApp(app, opening)) {
                     approvedNewApps += app
@@ -1137,7 +1203,15 @@ class AgentLoop(
         // id on the new page could authorize or block a different control.
         val dispatchScreen = tools.observe()
         return ManualActionPolicy.checkSensitiveScreen(invocation.tool, dispatchScreen) ?: run {
-            when (val resolved = resolveCoordinates(invocation, plannedScreen ?: safetyScreen)) {
+            // Snap a coordinate against the page it will actually be pressed on. Resolving it
+            // against the planning screen produced an id from a revision that had already moved
+            // (animation, keyboard or search window), and that id was then refused as stale.
+            val resolveScreen = if (invocation.tool == "tap_xy") {
+                dispatchScreen
+            } else {
+                plannedScreen ?: safetyScreen
+            }
+            when (val resolved = resolveCoordinates(invocation, resolveScreen)) {
                 is Resolved.Refused -> ToolResult(false, resolved.reason, resolved.code)
                 is Resolved.Call -> {
                     val call = ScreenActionGuard.rebind(resolved.call, dispatchScreen)
@@ -1145,10 +1219,17 @@ class AgentLoop(
                         ToolResult(false, "操作目标已变化，请重新观察后再选择。", "stale_screen")
                     } else {
                         val rebound = invocation.copy(arguments = invocation.arguments + ("target" to call.target))
-                        val result = ManualActionPolicy.checkScreen(rebound, dispatchScreen) ?: tools.execute(call).also {
-                            // Mechanism B's memory: a step that produced no page effect spends its
-                            // ladder rung on this anchor, so the same approach is refused next time.
-                            recordNoEffect(invocation, call, it)
+                        val result = ManualActionPolicy.checkScreen(rebound, dispatchScreen) ?: run {
+                            val executed = tools.execute(call).also {
+                                // Mechanism B's memory: a step that produced no page effect spends its
+                                // ladder rung on this anchor, so the same approach is refused next time.
+                                recordNoEffect(invocation, call, it)
+                            }
+                            if (fallbackTapOnNoEffect) {
+                                fallbackTapIfNoEffect(call, executed, dispatchScreen)
+                            } else {
+                                executed
+                            }
                         }
                         // Say plainly when a coordinate was not taken literally, so the model can learn
                         // which control it actually hit instead of believing its own estimate.
@@ -1182,6 +1263,34 @@ class AgentLoop(
             }
         }
         return null
+    }
+
+    /**
+     * Some custom and WebView controls accept `ACTION_CLICK` and then do nothing. When a click was
+     * accepted but the page did not change, press the same control's centre with a real touch once.
+     * The accessibility path stays first because it is precise and its target is policy-checkable;
+     * the touch is the fallback for controls that ignore it.
+     */
+    private suspend fun fallbackTapIfNoEffect(
+        call: ToolCall,
+        result: ToolResult,
+        screen: ScreenSnapshot,
+    ): ToolResult {
+        if (!result.success || result.screenChanged != false) return result
+        if (call.name !in setOf("click", "tap_text")) return result
+        val element = screen.elements.singleOrNull { it.id == call.target } ?: return result
+        if (element.bounds.size != 4) return result
+        val x = (element.bounds[0] + element.bounds[2]) / 2
+        val y = (element.bounds[1] + element.bounds[3]) / 2
+        val tap = call.copy(
+            name = "tap", target = "", x = x, y = y, endX = -1, endY = -1,
+            revision = screen.revision, observedScreen = screen,
+        )
+        val touched = tools.execute(tap)
+        return result.copy(
+            detail = result.detail + "。无障碍点击无效果，已补一次真实触摸：" + touched.detail,
+            screenChanged = touched.screenChanged ?: result.screenChanged,
+        )
     }
 
     /**
@@ -1359,8 +1468,9 @@ class AgentLoop(
             } else ""
             "[${element.id}]${if (label.isBlank()) "未命名控件" else label}$position"
         }
-        return "（系统提示：现在还不能收工：这一页还有本次没有试过的控件：$listed。" +
-            "先去试它们（能按编号就 click，读不到就 swipe 或 scroll）；" +
+        return "（系统提示：结论中有事实还缺少证据。请只补查这条事实，不要为了遍历控件而继续操作。" +
+            "这一页尚未试过的控件仅供定位参考：$listed。" +
+            "确实与缺失事实有关时才操作（能按编号就 click，读不到就 swipe 或 scroll）；" +
             "列表、课表、日历这类要翻页，可以试试横向 swipe。" +
             "试过之后再说结果；如果确实做不到，如实说明卡在哪一步。）"
     }

@@ -1,0 +1,1354 @@
+{
+  "input": "/tmp/aic-final/01-拟获奖名单通知.txt",
+  "file_stat": {
+    "lines": 3431,
+    "bytes": 232385,
+    "form_feeds": 159,
+    "pdf_pages": 159,
+    "attachment_pages": 158,
+    "aic_line_count": 2128
+  },
+  "sections_count": 13,
+  "totals": {
+    "count": 2128,
+    "promoted": 857,
+    "other": 1271,
+    "promote_ratio_pct": 40.27
+  },
+  "sections": [
+    {
+      "title": "算法创新赛-算法模型创新本专科组",
+      "first_title_line": 32,
+      "first_line": 36,
+      "last_line": 374,
+      "first_printed_page": 1,
+      "last_printed_page": 16,
+      "count": 217,
+      "promoted": 87,
+      "other": 130,
+      "promote_ratio_pct": 40.09,
+      "award_counts": {
+        "待总决赛评定": 87,
+        "国赛三等奖": 65,
+        "国赛优秀奖": 60,
+        "/": 5
+      },
+      "serial_min": 1,
+      "serial_max": 217,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 87
+    },
+    {
+      "title": "算法创新赛-算法模型创新研究生组",
+      "first_title_line": 382,
+      "first_line": 386,
+      "last_line": 505,
+      "first_printed_page": 17,
+      "last_printed_page": 22,
+      "count": 80,
+      "promoted": 33,
+      "other": 47,
+      "promote_ratio_pct": 41.25,
+      "award_counts": {
+        "待总决赛评定": 33,
+        "国赛三等奖": 25,
+        "国赛优秀奖": 21,
+        "/": 1
+      },
+      "serial_min": 1,
+      "serial_max": 80,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 33
+    },
+    {
+      "title": "算法创新赛-AI+软件创新本专科组",
+      "first_title_line": 513,
+      "first_line": 517,
+      "last_line": 1208,
+      "first_printed_page": 23,
+      "last_printed_page": 54,
+      "count": 442,
+      "promoted": 178,
+      "other": 264,
+      "promote_ratio_pct": 40.27,
+      "award_counts": {
+        "待总决赛评定": 178,
+        "国赛三等奖": 131,
+        "国赛优秀奖": 130,
+        "/": 3
+      },
+      "serial_min": 1,
+      "serial_max": 442,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 178
+    },
+    {
+      "title": "算法创新赛-AI+软件创新研究生组",
+      "first_title_line": 1216,
+      "first_line": 1220,
+      "last_line": 1307,
+      "first_printed_page": 55,
+      "last_printed_page": 59,
+      "count": 56,
+      "promoted": 23,
+      "other": 33,
+      "promote_ratio_pct": 41.07,
+      "award_counts": {
+        "待总决赛评定": 23,
+        "国赛三等奖": 16,
+        "国赛优秀奖": 15,
+        "/": 2
+      },
+      "serial_min": 1,
+      "serial_max": 56,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 23
+    },
+    {
+      "title": "算法创新赛-AI+硬件创新本专科组",
+      "first_title_line": 1315,
+      "first_line": 1319,
+      "last_line": 1633,
+      "first_printed_page": 60,
+      "last_printed_page": 74,
+      "count": 203,
+      "promoted": 82,
+      "other": 121,
+      "promote_ratio_pct": 40.39,
+      "award_counts": {
+        "待总决赛评定": 82,
+        "国赛三等奖": 60,
+        "国赛优秀奖": 56,
+        "/": 5
+      },
+      "serial_min": 1,
+      "serial_max": 203,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 82
+    },
+    {
+      "title": "算法创新赛-AI+硬件创新研究生组",
+      "first_title_line": 1641,
+      "first_line": 1645,
+      "last_line": 1672,
+      "first_printed_page": 75,
+      "last_printed_page": 76,
+      "count": 20,
+      "promoted": 9,
+      "other": 11,
+      "promote_ratio_pct": 45.0,
+      "award_counts": {
+        "待总决赛评定": 9,
+        "国赛三等奖": 5,
+        "国赛优秀奖": 4,
+        "/": 2
+      },
+      "serial_min": 1,
+      "serial_max": 20,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 9
+    },
+    {
+      "title": "算法创新赛-AI+场景创新本专科组",
+      "first_title_line": 1680,
+      "first_line": 1684,
+      "last_line": 2421,
+      "first_printed_page": 77,
+      "last_printed_page": 112,
+      "count": 490,
+      "promoted": 197,
+      "other": 293,
+      "promote_ratio_pct": 40.2,
+      "award_counts": {
+        "待总决赛评定": 197,
+        "国赛三等奖": 146,
+        "国赛优秀奖": 140,
+        "/": 7
+      },
+      "serial_min": 1,
+      "serial_max": 490,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 197
+    },
+    {
+      "title": "算法创新赛-AI+场景创新研究生组",
+      "first_title_line": 2428,
+      "first_line": 2432,
+      "last_line": 2528,
+      "first_printed_page": 113,
+      "last_printed_page": 117,
+      "count": 69,
+      "promoted": 27,
+      "other": 42,
+      "promote_ratio_pct": 39.13,
+      "award_counts": {
+        "待总决赛评定": 27,
+        "国赛三等奖": 21,
+        "国赛优秀奖": 17,
+        "/": 4
+      },
+      "serial_min": 1,
+      "serial_max": 69,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 27
+    },
+    {
+      "title": "算法创新赛-AI+学科交叉本专科组",
+      "first_title_line": 2534,
+      "first_line": 2538,
+      "last_line": 2970,
+      "first_printed_page": 118,
+      "last_printed_page": 137,
+      "count": 278,
+      "promoted": 113,
+      "other": 165,
+      "promote_ratio_pct": 40.65,
+      "award_counts": {
+        "待总决赛评定": 113,
+        "国赛三等奖": 82,
+        "国赛优秀奖": 78,
+        "/": 5
+      },
+      "serial_min": 1,
+      "serial_max": 278,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 113
+    },
+    {
+      "title": "算法创新赛-AI+学科交叉研究生组",
+      "first_title_line": 2977,
+      "first_line": 2981,
+      "last_line": 3079,
+      "first_printed_page": 138,
+      "last_printed_page": 142,
+      "count": 67,
+      "promoted": 26,
+      "other": 41,
+      "promote_ratio_pct": 38.81,
+      "award_counts": {
+        "待总决赛评定": 26,
+        "国赛三等奖": 21,
+        "国赛优秀奖": 17,
+        "/": 3
+      },
+      "serial_min": 1,
+      "serial_max": 67,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 26
+    },
+    {
+      "title": "算法创新赛-AI+创新创业本专科组",
+      "first_title_line": 3087,
+      "first_line": 3091,
+      "last_line": 3345,
+      "first_printed_page": 143,
+      "last_printed_page": 154,
+      "count": 165,
+      "promoted": 67,
+      "other": 98,
+      "promote_ratio_pct": 40.61,
+      "award_counts": {
+        "待总决赛评定": 67,
+        "国赛三等奖": 49,
+        "国赛优秀奖": 45,
+        "/": 4
+      },
+      "serial_min": 1,
+      "serial_max": 165,
+      "serial_missing": [],
+      "serial_order_monotonic": false,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 67
+    },
+    {
+      "title": "算法创新赛-AI+创新创业研究生组",
+      "first_title_line": 3353,
+      "first_line": 3357,
+      "last_line": 3389,
+      "first_printed_page": 155,
+      "last_printed_page": 156,
+      "count": 25,
+      "promoted": 9,
+      "other": 16,
+      "promote_ratio_pct": 36.0,
+      "award_counts": {
+        "待总决赛评定": 9,
+        "国赛三等奖": 8,
+        "国赛优秀奖": 8,
+        "/": 0
+      },
+      "serial_min": 1,
+      "serial_max": 25,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 9
+    },
+    {
+      "title": "算法创新赛-AI+OPC创新创业",
+      "first_title_line": 3397,
+      "first_line": 3401,
+      "last_line": 3424,
+      "first_printed_page": 157,
+      "last_printed_page": 158,
+      "count": 16,
+      "promoted": 6,
+      "other": 10,
+      "promote_ratio_pct": 37.5,
+      "award_counts": {
+        "待总决赛评定": 6,
+        "国赛三等奖": 4,
+        "国赛优秀奖": 6,
+        "/": 0
+      },
+      "serial_min": 1,
+      "serial_max": 16,
+      "serial_missing": [],
+      "serial_order_monotonic": true,
+      "promoted_serial_min": 1,
+      "promoted_serial_max": 6
+    }
+  ],
+  "checks": {
+    "award_promote_violations": [],
+    "duplicate_ids": [],
+    "wrapped_name_fragments": [
+      {
+        "fragment_line": 176,
+        "fragment": "叶姝雅、张奥博、古丽亚斯曼·阿卜杜",
+        "record_line": 177,
+        "record_id": "AIC-2026-21036693"
+      },
+      {
+        "fragment_line": 178,
+        "fragment": "喀迪尔",
+        "record_line": 177,
+        "record_id": "AIC-2026-21036693"
+      },
+      {
+        "fragment_line": 221,
+        "fragment": "方泽斌、张子杭、胡尔西旦古丽·依克",
+        "record_line": 222,
+        "record_id": "AIC-2026-66251438"
+      },
+      {
+        "fragment_line": 223,
+        "fragment": "热木",
+        "record_line": 222,
+        "record_id": "AIC-2026-66251438"
+      },
+      {
+        "fragment_line": 1201,
+        "fragment": "穆拉迪力·吉力力、努尔兰·吐尔洪、",
+        "record_line": 1202,
+        "record_id": "AIC-2026-96609537"
+      },
+      {
+        "fragment_line": 1203,
+        "fragment": "郝以人",
+        "record_line": 1202,
+        "record_id": "AIC-2026-96609537"
+      },
+      {
+        "fragment_line": 2901,
+        "fragment": "杨烁、祖丽胡玛尔·阿合尼亚孜、韩天",
+        "record_line": 2902,
+        "record_id": "AIC-2026-62113697"
+      },
+      {
+        "fragment_line": 2903,
+        "fragment": "赐",
+        "record_line": 2902,
+        "record_id": "AIC-2026-62113697"
+      },
+      {
+        "fragment_line": 2960,
+        "fragment": "任津田、阿布都克热木江·阿布来提、",
+        "record_line": 2961,
+        "record_id": "AIC-2026-97748040"
+      },
+      {
+        "fragment_line": 2962,
+        "fragment": "刘丰源",
+        "record_line": 2961,
+        "record_id": "AIC-2026-97748040"
+      },
+      {
+        "fragment_line": 3214,
+        "fragment": "炯",
+        "record_line": 3213,
+        "record_id": "AIC-2026-38702801"
+      },
+      {
+        "fragment_line": 3298,
+        "fragment": "木耶塞尔·马木提、木哈麦提·伊敏江",
+        "record_line": 3299,
+        "record_id": "AIC-2026-55251349"
+      },
+      {
+        "fragment_line": 3300,
+        "fragment": "、徐艺菲",
+        "record_line": 3299,
+        "record_id": "AIC-2026-55251349"
+      }
+    ],
+    "wrapped_name_fragment_count": 13,
+    "wrapped_name_records": [
+      177,
+      222,
+      1202,
+      2902,
+      2961,
+      3213,
+      3299
+    ],
+    "wrapped_name_record_count": 7
+  },
+  "team_check": {
+    "id_occurrences_in_raw": 1,
+    "occurrences_in_records": 1,
+    "found": true,
+    "line": 741,
+    "printed_page": 33,
+    "pdf_page": 34,
+    "section": "算法创新赛-AI+软件创新本专科组",
+    "serial": 145,
+    "id": "AIC-2026-86471901",
+    "name": "刘昊鑫、李昱均、许宇杰",
+    "name_matches_expected": true,
+    "members": [
+      "刘昊鑫",
+      "李昱均",
+      "许宇杰"
+    ],
+    "member_count": 3,
+    "name_all_cjk_or_sep": true,
+    "name_anomaly_chars": [],
+    "award": "待总决赛评定",
+    "promote": "晋级总决赛",
+    "promoted_position_in_section": 145,
+    "section_promoted_count": 178,
+    "id_in_section_unique": true
+  },
+  "same_group": {
+    "section": "算法创新赛-AI+软件创新本专科组",
+    "promoted_count": 178,
+    "promoted_serial_min": 1,
+    "promoted_serial_max": 178,
+    "promoted_id_min": "AIC-2026-10042986",
+    "promoted_id_max": "AIC-2026-99383668",
+    "team_promoted_position": 145,
+    "promoted_list": [
+      {
+        "serial": 1,
+        "id": "AIC-2026-10042986",
+        "name": "杨静茹、谢厚锟、朱嘉欣"
+      },
+      {
+        "serial": 2,
+        "id": "AIC-2026-10071254",
+        "name": "刘在庆、凌刘欣、张成"
+      },
+      {
+        "serial": 3,
+        "id": "AIC-2026-10622546",
+        "name": "倪慧、赵嘉茂、苏珊"
+      },
+      {
+        "serial": 4,
+        "id": "AIC-2026-10741226",
+        "name": "冯轩旗、王浩、张申禹"
+      },
+      {
+        "serial": 5,
+        "id": "AIC-2026-10897706",
+        "name": "王俊儒、邰睿颖、温子珍"
+      },
+      {
+        "serial": 6,
+        "id": "AIC-2026-11555592",
+        "name": "孔祥涵、王兴雨、李家琦"
+      },
+      {
+        "serial": 7,
+        "id": "AIC-2026-11880094",
+        "name": "刘柏均、李定文、郭天泽"
+      },
+      {
+        "serial": 8,
+        "id": "AIC-2026-12066090",
+        "name": "金玮祎、韩彦超、何琦"
+      },
+      {
+        "serial": 9,
+        "id": "AIC-2026-12338896",
+        "name": "文渝博、林泓钦、闫艺馨"
+      },
+      {
+        "serial": 10,
+        "id": "AIC-2026-13425491",
+        "name": "邹亚兵、郭昊潼、牛一涵"
+      },
+      {
+        "serial": 11,
+        "id": "AIC-2026-14828591",
+        "name": "张悦言、童楚岚、许华瑞"
+      },
+      {
+        "serial": 12,
+        "id": "AIC-2026-16365554",
+        "name": "陈莹、杨天乐、马新越"
+      },
+      {
+        "serial": 13,
+        "id": "AIC-2026-16468705",
+        "name": "周萌萌、杨燕、龙虹锦"
+      },
+      {
+        "serial": 14,
+        "id": "AIC-2026-16482436",
+        "name": "唐楷淳"
+      },
+      {
+        "serial": 15,
+        "id": "AIC-2026-16934333",
+        "name": "刘铭浩、张含笑、张秉硕"
+      },
+      {
+        "serial": 16,
+        "id": "AIC-2026-17043773",
+        "name": "陈涵骋、陈创辉、江圣特"
+      },
+      {
+        "serial": 17,
+        "id": "AIC-2026-17070895",
+        "name": "黎蔚雯、杜鑫懋、黎思育"
+      },
+      {
+        "serial": 18,
+        "id": "AIC-2026-19918586",
+        "name": "李瑜繁、邵诗淇、孟玥"
+      },
+      {
+        "serial": 19,
+        "id": "AIC-2026-20546262",
+        "name": "武鸿儒、宋宜梦、张宇翔"
+      },
+      {
+        "serial": 20,
+        "id": "AIC-2026-20623701",
+        "name": "迟长硕、张家臣、杨世勰"
+      },
+      {
+        "serial": 21,
+        "id": "AIC-2026-21061360",
+        "name": "王关超、顾伊迪、陆沈欣"
+      },
+      {
+        "serial": 22,
+        "id": "AIC-2026-21591910",
+        "name": "龙鹏存、徐文珊、石慧琳"
+      },
+      {
+        "serial": 23,
+        "id": "AIC-2026-21809011",
+        "name": "贺紫煊、任俊赫、赵硕"
+      },
+      {
+        "serial": 24,
+        "id": "AIC-2026-22477297",
+        "name": "杨振远"
+      },
+      {
+        "serial": 25,
+        "id": "AIC-2026-22782843",
+        "name": "黄旭东、邓林洋、左雨峰"
+      },
+      {
+        "serial": 26,
+        "id": "AIC-2026-22888033",
+        "name": "翁福庭、张文兴、甘得玉"
+      },
+      {
+        "serial": 27,
+        "id": "AIC-2026-24685455",
+        "name": "李子东、陈启端、赖思睿"
+      },
+      {
+        "serial": 28,
+        "id": "AIC-2026-24789220",
+        "name": "王全亚、陈鑫宇、刘顺"
+      },
+      {
+        "serial": 29,
+        "id": "AIC-2026-25629365",
+        "name": "程怀越、徐玉凡、敖美琪"
+      },
+      {
+        "serial": 30,
+        "id": "AIC-2026-25685477",
+        "name": "黄淏、谢焕境、黄添"
+      },
+      {
+        "serial": 31,
+        "id": "AIC-2026-25979042",
+        "name": "谭霁祥、刘婉婷、梁力维"
+      },
+      {
+        "serial": 32,
+        "id": "AIC-2026-26045086",
+        "name": "陈嘉楠、魏佳玥、高义轩"
+      },
+      {
+        "serial": 33,
+        "id": "AIC-2026-26455196",
+        "name": "傅璟钰、朱绣杰、姜治州"
+      },
+      {
+        "serial": 34,
+        "id": "AIC-2026-26520234",
+        "name": "汪志杰、徐铭、沙宇菲"
+      },
+      {
+        "serial": 35,
+        "id": "AIC-2026-26773593",
+        "name": "刘心妍、黄慧诗、李凯南"
+      },
+      {
+        "serial": 36,
+        "id": "AIC-2026-26914928",
+        "name": "韩雪、张兴龙、陈磊"
+      },
+      {
+        "serial": 37,
+        "id": "AIC-2026-27338107",
+        "name": "杨宸旭、潘泽莹、俞玥"
+      },
+      {
+        "serial": 38,
+        "id": "AIC-2026-27922929",
+        "name": "李恒达、胡东阳、张维智"
+      },
+      {
+        "serial": 39,
+        "id": "AIC-2026-28483293",
+        "name": "唐佳硕、侯高翔"
+      },
+      {
+        "serial": 40,
+        "id": "AIC-2026-28528252",
+        "name": "杨子栩、李虎、张轩源"
+      },
+      {
+        "serial": 41,
+        "id": "AIC-2026-28696740",
+        "name": "马德铭、梁文畅、高蒙玲"
+      },
+      {
+        "serial": 42,
+        "id": "AIC-2026-29266168",
+        "name": "汪星宇、陈熙君"
+      },
+      {
+        "serial": 43,
+        "id": "AIC-2026-29619354",
+        "name": "易博灵、葛隆平、郭超"
+      },
+      {
+        "serial": 44,
+        "id": "AIC-2026-29637115",
+        "name": "张婷雅、廖睿娴、何荣炬"
+      },
+      {
+        "serial": 45,
+        "id": "AIC-2026-29901327",
+        "name": "曾颖、廖平智、胡文静"
+      },
+      {
+        "serial": 46,
+        "id": "AIC-2026-29956648",
+        "name": "郑轶凡、黄泰钦、郭奥翔"
+      },
+      {
+        "serial": 47,
+        "id": "AIC-2026-30241136",
+        "name": "张文健、夏艺情、陈九旭"
+      },
+      {
+        "serial": 48,
+        "id": "AIC-2026-30786088",
+        "name": "王余安、况涵宇、胡育铭"
+      },
+      {
+        "serial": 49,
+        "id": "AIC-2026-32888608",
+        "name": "史宸睿、梁文涛、阳锦程"
+      },
+      {
+        "serial": 50,
+        "id": "AIC-2026-34785233",
+        "name": "韩浩淼、丁思宇、张智佳"
+      },
+      {
+        "serial": 51,
+        "id": "AIC-2026-34948791",
+        "name": "邹芝兰、陈怡静"
+      },
+      {
+        "serial": 52,
+        "id": "AIC-2026-35431689",
+        "name": "金芮彤、王思璇、宋芊慧"
+      },
+      {
+        "serial": 53,
+        "id": "AIC-2026-35708474",
+        "name": "马玉婷、赵成龙、张翰林"
+      },
+      {
+        "serial": 54,
+        "id": "AIC-2026-36755844",
+        "name": "金慧颖、孙博奥、谢凡洋"
+      },
+      {
+        "serial": 55,
+        "id": "AIC-2026-36846129",
+        "name": "王嘉萌、葛清宇、鲍文凯"
+      },
+      {
+        "serial": 56,
+        "id": "AIC-2026-37248447",
+        "name": "张涵、于若萱、徐可"
+      },
+      {
+        "serial": 57,
+        "id": "AIC-2026-38582851",
+        "name": "陈俊豪、宗辰睿、游欣瑞"
+      },
+      {
+        "serial": 58,
+        "id": "AIC-2026-38888455",
+        "name": "胡启扬、张钰涵、田一希"
+      },
+      {
+        "serial": 59,
+        "id": "AIC-2026-38970303",
+        "name": "李孙国、张子烨、陈徐锐"
+      },
+      {
+        "serial": 60,
+        "id": "AIC-2026-38999797",
+        "name": "曾孝成、郭瑞涵、罗佳仪"
+      },
+      {
+        "serial": 61,
+        "id": "AIC-2026-39877097",
+        "name": "龙文凤、张淑雅、徐诚明"
+      },
+      {
+        "serial": 62,
+        "id": "AIC-2026-40081068",
+        "name": "陈锦坤、张博文、张宸赫"
+      },
+      {
+        "serial": 63,
+        "id": "AIC-2026-40642904",
+        "name": "刘鑫洋"
+      },
+      {
+        "serial": 64,
+        "id": "AIC-2026-41091675",
+        "name": "易嘉昕、宋祥伟、周思奕"
+      },
+      {
+        "serial": 65,
+        "id": "AIC-2026-41115166",
+        "name": "陈文韬、易李、刘乐璇"
+      },
+      {
+        "serial": 66,
+        "id": "AIC-2026-41232105",
+        "name": "宋依阳、刘思彤、刘田雨"
+      },
+      {
+        "serial": 67,
+        "id": "AIC-2026-41759510",
+        "name": "王浩然、宋佳俊、余子晗"
+      },
+      {
+        "serial": 68,
+        "id": "AIC-2026-41777002",
+        "name": "陈冉、刘忆轩、吴安然"
+      },
+      {
+        "serial": 69,
+        "id": "AIC-2026-41974052",
+        "name": "温嘉豪、魏家祥、黄子谦"
+      },
+      {
+        "serial": 70,
+        "id": "AIC-2026-42028128",
+        "name": "张馨瑶、李柯言、张天岩"
+      },
+      {
+        "serial": 71,
+        "id": "AIC-2026-43775997",
+        "name": "李林泽、谷悦增"
+      },
+      {
+        "serial": 72,
+        "id": "AIC-2026-43821967",
+        "name": "杨蕴禾、熊莹、江燕珂"
+      },
+      {
+        "serial": 73,
+        "id": "AIC-2026-43953432",
+        "name": "刘思宇、邱文婕、傅宇梵"
+      },
+      {
+        "serial": 74,
+        "id": "AIC-2026-44454474",
+        "name": "肖逸晨、李宇杰"
+      },
+      {
+        "serial": 75,
+        "id": "AIC-2026-44657726",
+        "name": "黄仁武、蔡嘉恒、李沐阳"
+      },
+      {
+        "serial": 76,
+        "id": "AIC-2026-44943669",
+        "name": "姚令坦、张景恺、郑毅"
+      },
+      {
+        "serial": 77,
+        "id": "AIC-2026-45132227",
+        "name": "李美妍、蒋欣玥、陈嘉钰"
+      },
+      {
+        "serial": 78,
+        "id": "AIC-2026-45499926",
+        "name": "顾伟玉、李明静、沙煜哲"
+      },
+      {
+        "serial": 79,
+        "id": "AIC-2026-45641411",
+        "name": "郑杨一、袁艺丹、范蕾宇"
+      },
+      {
+        "serial": 80,
+        "id": "AIC-2026-45784259",
+        "name": "黄子杰、王明昊、刘宸"
+      },
+      {
+        "serial": 81,
+        "id": "AIC-2026-46070205",
+        "name": "宋邦硕"
+      },
+      {
+        "serial": 82,
+        "id": "AIC-2026-46213938",
+        "name": "马欣宇、张瀚祺、马诗梦"
+      },
+      {
+        "serial": 83,
+        "id": "AIC-2026-46707308",
+        "name": "王潼、崔秋利、李佳音"
+      },
+      {
+        "serial": 84,
+        "id": "AIC-2026-47722480",
+        "name": "付钰成、麻永川、陈建名"
+      },
+      {
+        "serial": 85,
+        "id": "AIC-2026-48086480",
+        "name": "景逸、谢唐槿、何天元"
+      },
+      {
+        "serial": 86,
+        "id": "AIC-2026-48905315",
+        "name": "林瑞敏、苏展阅、童鼐"
+      },
+      {
+        "serial": 87,
+        "id": "AIC-2026-49165409",
+        "name": "何梓豪、任佳琳、朱显涛"
+      },
+      {
+        "serial": 88,
+        "id": "AIC-2026-49175447",
+        "name": "宋慈、严渤为、邓盈盈"
+      },
+      {
+        "serial": 89,
+        "id": "AIC-2026-49482852",
+        "name": "刘语涵、郭思懿、王龙"
+      },
+      {
+        "serial": 90,
+        "id": "AIC-2026-49539139",
+        "name": "朱昊轩、王于嘉、王梦楠"
+      },
+      {
+        "serial": 91,
+        "id": "AIC-2026-51284895",
+        "name": "付子悦、张益豪、刘新正"
+      },
+      {
+        "serial": 92,
+        "id": "AIC-2026-51514653",
+        "name": "张浩博、张朝南、张秀安"
+      },
+      {
+        "serial": 93,
+        "id": "AIC-2026-51701354",
+        "name": "陈佳豪、白家昕、谢宜鑫"
+      },
+      {
+        "serial": 94,
+        "id": "AIC-2026-51738731",
+        "name": "孙子悻、徐昕彤、李冰冰"
+      },
+      {
+        "serial": 95,
+        "id": "AIC-2026-53571508",
+        "name": "周子奇、吴怀月、杜伟亮"
+      },
+      {
+        "serial": 96,
+        "id": "AIC-2026-53629028",
+        "name": "孙景灏、韩晨曦、谢添煜"
+      },
+      {
+        "serial": 97,
+        "id": "AIC-2026-53637989",
+        "name": "常文杰、罗添宇、尹翔锐"
+      },
+      {
+        "serial": 98,
+        "id": "AIC-2026-54317473",
+        "name": "江山、王昕妍、吴邦未"
+      },
+      {
+        "serial": 99,
+        "id": "AIC-2026-55163395",
+        "name": "夏铭、赖宇、邵子芮"
+      },
+      {
+        "serial": 100,
+        "id": "AIC-2026-55904043",
+        "name": "谢荷、赵锦航、徐永鸿"
+      },
+      {
+        "serial": 101,
+        "id": "AIC-2026-55937621",
+        "name": "钟晔煜、张硕予、伍伟军"
+      },
+      {
+        "serial": 102,
+        "id": "AIC-2026-56329249",
+        "name": "李想、门安琪、韩梓峰"
+      },
+      {
+        "serial": 103,
+        "id": "AIC-2026-57673464",
+        "name": "张家荣、王翔、刘辉荣"
+      },
+      {
+        "serial": 104,
+        "id": "AIC-2026-58451859",
+        "name": "韦茹欣、谭成、杨若琳"
+      },
+      {
+        "serial": 105,
+        "id": "AIC-2026-59669873",
+        "name": "刘晓莹、柳林、刘柯雯"
+      },
+      {
+        "serial": 106,
+        "id": "AIC-2026-59793647",
+        "name": "江钒、陈雨欣、刘俊希"
+      },
+      {
+        "serial": 107,
+        "id": "AIC-2026-59888668",
+        "name": "沈小锦、胡艺馨、王源章"
+      },
+      {
+        "serial": 108,
+        "id": "AIC-2026-65465285",
+        "name": "谢浩、彭思源"
+      },
+      {
+        "serial": 109,
+        "id": "AIC-2026-65467576",
+        "name": "陈建铭、范家瑞、袁洪锦"
+      },
+      {
+        "serial": 110,
+        "id": "AIC-2026-66150264",
+        "name": "叶嘉雯、刘潇、尹嘉琳"
+      },
+      {
+        "serial": 111,
+        "id": "AIC-2026-66276453",
+        "name": "毛铧若、张泽祥、王子昊"
+      },
+      {
+        "serial": 112,
+        "id": "AIC-2026-66292662",
+        "name": "康嘉烨、刘昕、邹佳乐"
+      },
+      {
+        "serial": 113,
+        "id": "AIC-2026-68395001",
+        "name": "王珅世、殷家浩、王冰玥"
+      },
+      {
+        "serial": 114,
+        "id": "AIC-2026-68616222",
+        "name": "许文诚、胡益畅、罗林琛昊"
+      },
+      {
+        "serial": 115,
+        "id": "AIC-2026-68720498",
+        "name": "胡博、李泽渊、杨海函"
+      },
+      {
+        "serial": 116,
+        "id": "AIC-2026-69856058",
+        "name": "何林芳、齐玉香、王新豪"
+      },
+      {
+        "serial": 117,
+        "id": "AIC-2026-70033117",
+        "name": "冯浩、王佳卓、李想"
+      },
+      {
+        "serial": 118,
+        "id": "AIC-2026-70606253",
+        "name": "唐嘉谦、谢权霖"
+      },
+      {
+        "serial": 119,
+        "id": "AIC-2026-71011831",
+        "name": "王俣睿、成春辉、马秀宇"
+      },
+      {
+        "serial": 120,
+        "id": "AIC-2026-71271583",
+        "name": "张埕玮、叶铭、赵静怡"
+      },
+      {
+        "serial": 121,
+        "id": "AIC-2026-71281697",
+        "name": "邓彦佩、李家鑫、李梓瑜"
+      },
+      {
+        "serial": 122,
+        "id": "AIC-2026-71432549",
+        "name": "田馨予"
+      },
+      {
+        "serial": 123,
+        "id": "AIC-2026-71572259",
+        "name": "吕余娜、周凡舒、刘辰曦"
+      },
+      {
+        "serial": 124,
+        "id": "AIC-2026-71672561",
+        "name": "秦子昂、郭梓尧、马骁骜"
+      },
+      {
+        "serial": 125,
+        "id": "AIC-2026-72247952",
+        "name": "杜星昊"
+      },
+      {
+        "serial": 126,
+        "id": "AIC-2026-72351270",
+        "name": "程欣怡、何飞姚、苟祥茹"
+      },
+      {
+        "serial": 127,
+        "id": "AIC-2026-73152067",
+        "name": "王祥宇、吴彤"
+      },
+      {
+        "serial": 128,
+        "id": "AIC-2026-76547143",
+        "name": "陈天乐、刘俊辉、罗亦玮"
+      },
+      {
+        "serial": 129,
+        "id": "AIC-2026-77845449",
+        "name": "王警、王锦成、王星"
+      },
+      {
+        "serial": 130,
+        "id": "AIC-2026-78661133",
+        "name": "黄俊杰、陈高、梁徐"
+      },
+      {
+        "serial": 131,
+        "id": "AIC-2026-80263903",
+        "name": "陆沈骅、陆佑铭、吴宇涵"
+      },
+      {
+        "serial": 132,
+        "id": "AIC-2026-80314305",
+        "name": "武智健、李昀桦"
+      },
+      {
+        "serial": 133,
+        "id": "AIC-2026-80429638",
+        "name": "刘鹏程、王晓霖、张亚飞"
+      },
+      {
+        "serial": 134,
+        "id": "AIC-2026-81235271",
+        "name": "房虹匣、韩茹、刘治廷"
+      },
+      {
+        "serial": 135,
+        "id": "AIC-2026-81695653",
+        "name": "胡诗佳、刘新瀚、王若川"
+      },
+      {
+        "serial": 136,
+        "id": "AIC-2026-82244483",
+        "name": "许明胜、李志祥、张健元"
+      },
+      {
+        "serial": 137,
+        "id": "AIC-2026-82583116",
+        "name": "冯雪琪、罗珺琳、陈一帆"
+      },
+      {
+        "serial": 138,
+        "id": "AIC-2026-83150988",
+        "name": "付鸿祥、游俊熙、陈昕"
+      },
+      {
+        "serial": 139,
+        "id": "AIC-2026-83166000",
+        "name": "杨梦琪、何锦辉、贺芮莹"
+      },
+      {
+        "serial": 140,
+        "id": "AIC-2026-84207304",
+        "name": "汪建豪、张浩田、邹永锦"
+      },
+      {
+        "serial": 141,
+        "id": "AIC-2026-85052120",
+        "name": "唐嘉亮、梁馨月"
+      },
+      {
+        "serial": 142,
+        "id": "AIC-2026-85248061",
+        "name": "沃寅博、刘宇翔、张思琪"
+      },
+      {
+        "serial": 143,
+        "id": "AIC-2026-85481006",
+        "name": "万秋、王子豪、李杰民"
+      },
+      {
+        "serial": 144,
+        "id": "AIC-2026-85602337",
+        "name": "王健博、王程然、张冠海"
+      },
+      {
+        "serial": 145,
+        "id": "AIC-2026-86471901",
+        "name": "刘昊鑫、李昱均、许宇杰"
+      },
+      {
+        "serial": 146,
+        "id": "AIC-2026-87775132",
+        "name": "侯静欣、闭林彬、张孟宇"
+      },
+      {
+        "serial": 147,
+        "id": "AIC-2026-87978675",
+        "name": "白雪"
+      },
+      {
+        "serial": 148,
+        "id": "AIC-2026-88075816",
+        "name": "刘宇超、马瑞泽、杨子正"
+      },
+      {
+        "serial": 149,
+        "id": "AIC-2026-88327072",
+        "name": "赖奕文、林乐聪、陈少锋"
+      },
+      {
+        "serial": 150,
+        "id": "AIC-2026-88769336",
+        "name": "魏子康、辛中豪、曾炜琦"
+      },
+      {
+        "serial": 151,
+        "id": "AIC-2026-88841782",
+        "name": "张择一、陈宇城、占承昊"
+      },
+      {
+        "serial": 152,
+        "id": "AIC-2026-89344037",
+        "name": "曹银冰、董璐嘉、吕思棋"
+      },
+      {
+        "serial": 153,
+        "id": "AIC-2026-90012576",
+        "name": "薛涵文、阚晨曦、李锦坤"
+      },
+      {
+        "serial": 154,
+        "id": "AIC-2026-90026553",
+        "name": "吴华安、魏明涛、晏阳杰"
+      },
+      {
+        "serial": 155,
+        "id": "AIC-2026-90724074",
+        "name": "邓玲、何凯璇、简梦瑶"
+      },
+      {
+        "serial": 156,
+        "id": "AIC-2026-91050966",
+        "name": "郭家男、周渤淳、龙希桢"
+      },
+      {
+        "serial": 157,
+        "id": "AIC-2026-91440255",
+        "name": "余晨灿、张鑫桐、王铭雷"
+      },
+      {
+        "serial": 158,
+        "id": "AIC-2026-91536291",
+        "name": "钟玙良、莫朕国、刘鹏"
+      },
+      {
+        "serial": 159,
+        "id": "AIC-2026-92545801",
+        "name": "陈祖鹏、刘展、王硕"
+      },
+      {
+        "serial": 160,
+        "id": "AIC-2026-92652591",
+        "name": "彭鑫源、冼尚霖、郑伟"
+      },
+      {
+        "serial": 161,
+        "id": "AIC-2026-92766271",
+        "name": "杨冉、徐子豪"
+      },
+      {
+        "serial": 162,
+        "id": "AIC-2026-94073907",
+        "name": "李岚、刘君浩、丁小敏"
+      },
+      {
+        "serial": 163,
+        "id": "AIC-2026-94228150",
+        "name": "张铭霏、许宁铄、孙溢茁"
+      },
+      {
+        "serial": 164,
+        "id": "AIC-2026-94544871",
+        "name": "吕雪薇、汪子翔、李干"
+      },
+      {
+        "serial": 165,
+        "id": "AIC-2026-94618542",
+        "name": "钟煜明、梁敏禧、左爱琳"
+      },
+      {
+        "serial": 166,
+        "id": "AIC-2026-94868024",
+        "name": "蒋辰夕、王毅、古太涛"
+      },
+      {
+        "serial": 167,
+        "id": "AIC-2026-95071540",
+        "name": "陈嘉欣、张俊、张锐"
+      },
+      {
+        "serial": 168,
+        "id": "AIC-2026-95281143",
+        "name": "李肖彤、刘心宇、黄志堃"
+      },
+      {
+        "serial": 169,
+        "id": "AIC-2026-96643264",
+        "name": "石义政、符芳娟、黄泽恩"
+      },
+      {
+        "serial": 170,
+        "id": "AIC-2026-97176944",
+        "name": "陈志远、郭俊岑、宋喆"
+      },
+      {
+        "serial": 171,
+        "id": "AIC-2026-97590872",
+        "name": "臧韦豪、戴乐、方恒"
+      },
+      {
+        "serial": 172,
+        "id": "AIC-2026-97837814",
+        "name": "路涵棋、任好、孙宏佳"
+      },
+      {
+        "serial": 173,
+        "id": "AIC-2026-98112970",
+        "name": "张栋梁"
+      },
+      {
+        "serial": 174,
+        "id": "AIC-2026-98369559",
+        "name": "王睿轩、冯瑞茜、姚如意"
+      },
+      {
+        "serial": 175,
+        "id": "AIC-2026-98423933",
+        "name": "赵可欣、古皓宇、唐菁"
+      },
+      {
+        "serial": 176,
+        "id": "AIC-2026-98664377",
+        "name": "张欣晨、孙高圆"
+      },
+      {
+        "serial": 177,
+        "id": "AIC-2026-98801040",
+        "name": "张雨菲、王宇桐、李晓漫"
+      },
+      {
+        "serial": 178,
+        "id": "AIC-2026-99383668",
+        "name": "袁波、熊伟竣、毛润川"
+      }
+    ]
+  }
+}

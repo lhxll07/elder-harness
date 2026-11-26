@@ -38,7 +38,7 @@ cd server
 | `HOTLINE_WATCH_TOKEN` | empty (disabled) | Independent Bearer token for `/api/watch/check` |
 | `HOTLINE_JOIN_WINDOW_SECONDS` / `HOTLINE_JOIN_MAX_FAILURES` | 600 / 5 | 单进程内的配对码失败限速 |
 | `XFYUN_APP_ID` / `XFYUN_API_KEY` / `XFYUN_API_SECRET` | 空 | 讯飞语音服务凭证；未配置时不提供听写 |
-| `XFYUN_IAT_STYLE` | classic | 听写协议，`classic` 或 `new` |
+| `XFYUN_IAT_STYLE` | classic | 听写协议；`classic` 为流式版，`new` 为语音听写大模型（中英）V2.0（domain 固定 `spark_asr_v2`） |
 
 ## 接口
 

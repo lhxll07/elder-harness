@@ -74,7 +74,7 @@ class UnfinishedCheckTest {
             2, planner.turns,
             "the verdict says WORLD_UNOBSERVED, so the untried control buys one retry — the sentence is not parsed",
         )
-        assertTrue(loop.conversation.any { it.content.contains("还有本次没有试过的控件") })
+        assertTrue(loop.conversation.any { it.content.contains("尚未试过的控件") })
     }
 
     /** The mirror direction: the same gap with two different sentences routes identically. */
@@ -106,7 +106,7 @@ class UnfinishedCheckTest {
         val outcome = assertIs<AgentOutcome.PAUSED>(loop.start("查取件码"))
         assertEquals(PauseReason.OUTCOME_UNVERIFIED, outcome.reason)
         assertEquals(3, planner.turns, "one action, one verdict, one bounded retry — not an open-ended loop")
-        val asked = loop.conversation.filter { it.content.contains("还有本次没有试过的控件") }
+        val asked = loop.conversation.filter { it.content.contains("尚未试过的控件") }
         assertEquals(1, asked.size, "the retry must be offered exactly once")
         assertTrue(asked.single().content.contains("[e2]"), "the untried control must be named: ${asked.single().content}")
         assertTrue(asked.single().content.contains("横向 swipe"), "paging must be suggested as a concrete move")
@@ -122,7 +122,7 @@ class UnfinishedCheckTest {
         val outcome = assertIs<AgentOutcome.PAUSED>(loop.start("查取件码"))
         assertEquals(PauseReason.OUTCOME_UNVERIFIED, outcome.reason)
         assertEquals(2, planner.turns, "with every control tried there is nothing to send it back for")
-        assertTrue(loop.conversation.none { it.content.contains("还有本次没有试过的控件") })
+        assertTrue(loop.conversation.none { it.content.contains("尚未试过的控件") })
     }
 
     @Test
@@ -135,7 +135,7 @@ class UnfinishedCheckTest {
         val loop = AgentLoop(planner, tools(page("订单", "翻页")), allow, "", reviewer = blind)
         val outcome = assertIs<AgentOutcome.PAUSED>(loop.start("查取件码"))
         assertEquals(1, planner.turns, "there was nothing to read; sending it back to look again is pointless")
-        assertTrue(loop.conversation.none { it.content.contains("还有本次没有试过的控件") })
+        assertTrue(loop.conversation.none { it.content.contains("尚未试过的控件") })
         assertTrue("还需要您核对" in outcome.message)
     }
 
@@ -149,7 +149,7 @@ class UnfinishedCheckTest {
         val loop = AgentLoop(planner, tools(page("订单", "翻页")), allow, "", reviewer = contradicted)
         val outcome = assertIs<AgentOutcome.PAUSED>(loop.start("查余额"))
         assertEquals(1, planner.turns, "re-running the same wrong belief cannot make it right")
-        assertTrue(loop.conversation.none { it.content.contains("还有本次没有试过的控件") })
+        assertTrue(loop.conversation.none { it.content.contains("尚未试过的控件") })
         assertTrue("还需要您核对" in outcome.message)
     }
 

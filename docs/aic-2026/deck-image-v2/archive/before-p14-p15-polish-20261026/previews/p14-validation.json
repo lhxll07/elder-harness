@@ -1,0 +1,222 @@
+{
+  "page": 14,
+  "viewports": [
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "fontsReady": true,
+      "usedFonts": [
+        {
+          "family": "Yinling P14",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Yinling P14",
+          "weight": "700",
+          "status": "loaded"
+        }
+      ],
+      "background": {
+        "loaded": true,
+        "size": [
+          3840,
+          2160
+        ]
+      },
+      "slideFitsViewport": true,
+      "textIssues": [],
+      "textOverlaps": [],
+      "unframedLabelIssues": [],
+      "zoneIssues": [],
+      "panelCount": 0,
+      "charts": [],
+      "facts": {
+        "perception": [],
+        "experience": [],
+        "family": [],
+        "engineering": {},
+        "productStages": 4,
+        "values": 0,
+        "roadmap": 0
+      },
+      "visibleCopy": 42
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "fontsReady": true,
+      "usedFonts": [
+        {
+          "family": "Yinling P14",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Yinling P14",
+          "weight": "700",
+          "status": "loaded"
+        }
+      ],
+      "background": {
+        "loaded": true,
+        "size": [
+          3840,
+          2160
+        ]
+      },
+      "slideFitsViewport": true,
+      "textIssues": [],
+      "textOverlaps": [],
+      "unframedLabelIssues": [],
+      "zoneIssues": [],
+      "panelCount": 0,
+      "charts": [],
+      "facts": {
+        "perception": [],
+        "experience": [],
+        "family": [],
+        "engineering": {},
+        "productStages": 4,
+        "values": 0,
+        "roadmap": 0
+      },
+      "visibleCopy": 42
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "fontsReady": true,
+      "usedFonts": [
+        {
+          "family": "Yinling P14",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Yinling P14",
+          "weight": "700",
+          "status": "loaded"
+        }
+      ],
+      "background": {
+        "loaded": true,
+        "size": [
+          3840,
+          2160
+        ]
+      },
+      "slideFitsViewport": true,
+      "textIssues": [],
+      "textOverlaps": [],
+      "unframedLabelIssues": [],
+      "zoneIssues": [],
+      "panelCount": 0,
+      "charts": [],
+      "facts": {
+        "perception": [],
+        "experience": [],
+        "family": [],
+        "engineering": {},
+        "productStages": 4,
+        "values": 0,
+        "roadmap": 0
+      },
+      "visibleCopy": 42
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "fontsReady": true,
+      "usedFonts": [
+        {
+          "family": "Yinling P14",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Yinling P14",
+          "weight": "700",
+          "status": "loaded"
+        }
+      ],
+      "background": {
+        "loaded": true,
+        "size": [
+          3840,
+          2160
+        ]
+      },
+      "slideFitsViewport": true,
+      "textIssues": [],
+      "textOverlaps": [],
+      "unframedLabelIssues": [],
+      "zoneIssues": [],
+      "panelCount": 0,
+      "charts": [],
+      "facts": {
+        "perception": [],
+        "experience": [],
+        "family": [],
+        "engineering": {},
+        "productStages": 4,
+        "values": 0,
+        "roadmap": 0
+      },
+      "visibleCopy": 42
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "fontsReady": true,
+      "usedFonts": [
+        {
+          "family": "Yinling P14",
+          "weight": "400",
+          "status": "loaded"
+        },
+        {
+          "family": "Yinling P14",
+          "weight": "700",
+          "status": "loaded"
+        }
+      ],
+      "background": {
+        "loaded": true,
+        "size": [
+          3840,
+          2160
+        ]
+      },
+      "slideFitsViewport": true,
+      "textIssues": [],
+      "textOverlaps": [],
+      "unframedLabelIssues": [],
+      "zoneIssues": [],
+      "panelCount": 0,
+      "charts": [],
+      "facts": {
+        "perception": [],
+        "experience": [],
+        "family": [],
+        "engineering": {},
+        "productStages": 4,
+        "values": 0,
+        "roadmap": 0
+      },
+      "visibleCopy": 42
+    }
+  ],
+  "fullscreenToggle": "passed",
+  "passed": true
+}

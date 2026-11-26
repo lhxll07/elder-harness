@@ -16,7 +16,7 @@ enum class WorldEffect {
 }
 
 /** What a numeric fact on either side of the audit really is. */
-enum class ValueKind { DATE, TIME, NUMBER }
+enum class ValueKind { DATE, TIME, NUMBER, IDENTIFIER }
 
 /**
  * A quoted fragment, and what the sentence attributes it to.
@@ -48,6 +48,7 @@ data class Quantity(
     val unit: String? = null,
     val field: String? = null,
     val total: Boolean = false,
+    val record: String? = null,
 ) {
     /**
      * Whether the page can be asked about this fact at all.
@@ -98,10 +99,11 @@ data class Claim(
 internal object Lexicon {
     val NUMBER = Regex("\\d+(?:[.:/\\-]\\d+)*")
     private val DATE = Regex(
-        "(?<!\\d)\\d{1,4}\\s*[年./-]\\s*\\d{1,2}\\s*[月./-]\\s*\\d{1,2}\\s*日?(?!\\d)" +
+        "(?<![\\d.])\\d{4}\\s*[年./-]\\s*\\d{1,2}\\s*[月./-]\\s*\\d{1,2}\\s*日?(?![\\d.])" +
             "|(?<!\\d)\\d{1,2}\\s*月\\s*\\d{1,2}\\s*日(?!\\d)",
     )
-    private val TIME = Regex("(?<!\\d)\\d{1,2}:\\d{2}(?!\\d)")
+    private val TIME = Regex("(?<![\\d.])(?:[01]?\\d|2[0-3]):[0-5]\\d(?!\\d)")
+    private val TRAIN = Regex("(?<![A-Za-z0-9])[GDCZTKYLS]\\s*\\d(?:[ \\t]*\\d){0,5}(?![A-Za-z0-9])", RegexOption.IGNORE_CASE)
     private val DATE_PARTS = Regex("\\d+")
 
     /** A stated total introduces a count the page itself printed, which can be compared directly. */
@@ -129,35 +131,48 @@ internal object Lexicon {
         val unit: String?,
         val field: String?,
         val total: Boolean,
+        val record: String?,
     )
 
     /** Every numeric fact in [text], with dates and clocks read as whole values rather than digit runs. */
     fun valuesIn(text: String): List<ValueToken> {
         val spans = mutableListOf<Pair<IntRange, ValueKind>>()
-        DATE.findAll(text).forEach { spans += it.range to ValueKind.DATE }
+        DATE.findAll(text).filter { validDate(it.value) }.forEach { spans += it.range to ValueKind.DATE }
         TIME.findAll(text).forEach { spans += it.range to ValueKind.TIME }
+        TRAIN.findAll(text).forEach { spans += it.range to ValueKind.IDENTIFIER }
         val out = mutableListOf<ValueToken>()
         for ((range, kind) in spans) {
             out += token(text, range.first, range.last + 1, kind, canonicalDateOrTime(text.substring(range), kind))
         }
         for (match in NUMBER.findAll(text)) {
-            if (spans.any { match.range.first >= it.first.first && match.range.last <= it.first.last }) continue
+            if (spans.any { match.range.first <= it.first.last && match.range.last >= it.first.first }) continue
             out += token(text, match.range.first, match.range.last + 1, ValueKind.NUMBER, canonicalNumber(match.value))
         }
         return out.sortedBy { it.start }
     }
 
+    private fun validDate(raw: String): Boolean {
+        val parts = DATE_PARTS.findAll(raw).map { it.value.toInt() }.toList()
+        return runCatching {
+            if (parts.size == 3) java.time.LocalDate.of(parts[0], parts[1], parts[2])
+            else java.time.MonthDay.of(parts[0], parts[1])
+        }.isSuccess
+    }
+
     private fun token(text: String, start: Int, end: Int, kind: ValueKind, canonical: String): ValueToken {
         val before = text.substring(0, start)
+        val record = TRAIN.findAll(before).lastOrNull()?.takeIf { it.range.first > before.lastIndexOf('\n') }
+            ?.value?.filterNot(Char::isWhitespace)?.uppercase(java.util.Locale.ROOT)
         return ValueToken(
             kind = kind,
             canonical = canonical,
             raw = text.substring(start, end),
             start = start,
             end = end,
-            unit = unitAfter(text.substring(end)),
-            field = fieldBefore(before),
+            unit = if (kind == ValueKind.IDENTIFIER) null else unitAfter(text.substring(end)),
+            field = if (kind == ValueKind.IDENTIFIER) "车次" else fieldBefore(before),
             total = TOTAL.containsMatchIn(before.takeLast(8)),
+            record = record,
         )
     }
 
@@ -253,6 +268,7 @@ internal object Lexicon {
             }
         }
         ValueKind.NUMBER -> canonicalNumber(raw)
+        ValueKind.IDENTIFIER -> raw.filterNot(Char::isWhitespace).uppercase(java.util.Locale.ROOT)
     }
 
     /** "13.50" and "13.5" are the same number; "13" and "13.5" are not. */
@@ -325,6 +341,19 @@ object ClaimReader {
         '出', '开', '生', '现', '头', '托', '交', '分', '处', '打', '挥', '布', '启', '售',
     )
 
+    /**
+     * "快递已发货" is a fact about the parcel that was read on the page, not an action the assistant
+     * performed. Counting it as the run's own SEND made every logistics query fail the completion
+     * audit and ask the person to confirm a result nobody doubted.
+     */
+    private val SHIPMENT_WORDS = setOf("发", "发出", "发出去")
+
+    /** Subjects that make "发" part of a parcel's state sentence rather than an assistant action. */
+    private val SHIPMENT_SUBJECT = Regex("快递|包裹|物流|运单|商家|卖家|店铺|订单")
+
+    /** First-person action framing: "我已把单号发给您" is the run sending, not a parcel moving. */
+    private val SELF_ACTION = Regex("我|给您|给你|帮您|帮你|替您|为您")
+
     fun read(raw: String): Claim {
         val normalized = Lexicon.fold(raw).replace("已经", "已")
         val (effects, negated) = effectsIn(normalized)
@@ -335,7 +364,7 @@ object ClaimReader {
             negated = negated,
             quotes = quotesIn(normalized),
             quantities = Lexicon.valuesIn(normalized).map { token ->
-                Quantity(token.canonical, token.raw, token.kind, token.unit, token.field, token.total)
+                Quantity(token.canonical, token.raw, token.kind, token.unit, token.field, token.total, token.record)
             },
             clockMinutes = CLOCK.find(normalized)?.let { it.groupValues[1].toInt() * 60 + it.groupValues[2].toInt() },
         )
@@ -347,7 +376,7 @@ object ClaimReader {
         for ((word, effect) in EFFECT_WORDS) {
             var index = text.indexOf(word)
             while (index >= 0) {
-                if (!blocked(text, index, word.length)) {
+                if (!blocked(text, index, word.length) && !shipmentState(text, index, word)) {
                     when (completionOf(text, index, word.length)) {
                         1 -> positive += effect
                         -1 -> failed = true
@@ -361,6 +390,33 @@ object ClaimReader {
 
     private fun blocked(text: String, index: Int, length: Int): Boolean =
         length == 1 && index > 0 && text[index - 1] in BLOCKED_SINGLE_PREFIX
+
+    /**
+     * True when this "发" reports a parcel moving, not the assistant sending something.
+     *
+     * The shape of the phrase is the evidence: a shipment subject in the same clause and either the
+     * perfective 已/待/刚 before it or 货/往/出 after it. "消息已发出" has no shipment subject and is
+     * still read as SEND, so a claim that a message went out keeps needing a person.
+     */
+    private fun shipmentState(text: String, index: Int, word: String): Boolean {
+        if (word !in SHIPMENT_WORDS) return false
+        val before = clauseBefore(text, index)
+        val after = clauseAfter(text, index + word.length)
+
+        // "发货"/"发往" cannot describe the assistant sending something; they always describe a
+        // parcel. The subject is often in a previous clause ("两件快递：一件已发货，一件发往…").
+        if (word == "发" && (after.startsWith("货") || after.startsWith("往"))) return true
+
+        // "我已把单号发给您" is the run's own SEND, even in a message that also mentions parcels.
+        if (SELF_ACTION.containsMatchIn(before)) return false
+
+        // "已发出" and friends: only a parcel state when the message is about a parcel/order at all.
+        val messageAboutShipment = SHIPMENT_SUBJECT.containsMatchIn(text)
+        val clauseAboutShipment = SHIPMENT_SUBJECT.containsMatchIn(before) || SHIPMENT_SUBJECT.containsMatchIn(after)
+        if (!messageAboutShipment && !clauseAboutShipment) return false
+        return after.startsWith("出") ||
+            before.endsWith("已") || before.endsWith("待") || before.endsWith("刚") || before.endsWith("未")
+    }
 
     /**
      * +1 the sentence presents the action as done, -1 as attempted and not done, 0 as neither.

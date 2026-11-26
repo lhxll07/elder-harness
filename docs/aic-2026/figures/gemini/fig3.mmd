@@ -1,4 +1,4 @@
-%%{init: {"theme":"neutral","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#102a43","primaryBorderColor":"#1766ad","lineColor":"#49667d","secondaryColor":"#eaf2fa","secondaryBorderColor":"#1766ad","tertiaryColor":"#f5f9fd","tertiaryBorderColor":"#a77d41","clusterBkg":"#f7fbfe","clusterBorder":"#9fc0dd","edgeLabelBackground":"#ffffff","titleColor":"#102a43"}}}%%
 flowchart TD
   subgraph ThreePlanes["3PA 三平面执行架构"]
     subgraph P1["P1 绑定面"]
@@ -21,7 +21,7 @@ flowchart TD
   P3 --> I2["I2 完成有据"]
   P2 --> I3["I3 高危交还本人"]
   P2 --> I4["I4 未知动作拒绝"]
-  classDef plane fill:#f4f9f9,stroke:#0f7b6c,stroke-width:1.5px;
-  classDef inv fill:#eef4f3,stroke:#0b5a4f,stroke-width:1px;
+  classDef plane fill:#f5f9fd,stroke:#1766ad,stroke-width:1.5px;
+  classDef inv fill:#eaf2fa,stroke:#102a43,stroke-width:1px;
   class P1,P2,P3 plane;
   class I1,I2,I3,I4 inv;

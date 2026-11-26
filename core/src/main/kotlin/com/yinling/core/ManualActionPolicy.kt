@@ -25,6 +25,7 @@ object ManualActionPolicy {
         // 词表里有「认证」，而「确认登录」不含这两个字。登录/注册同样是对外产生身份效果的动作，
         // 且「退出登录」属不可逆，一并由此覆盖（也是漏拦清单 F5 里的一项）。
         "登录", "注册", "实名", "人脸", "指纹",
+        "安装", "立即更新", "立即升级", "下载安装", "安装更新", "申领",
     )
 
     /**
@@ -44,12 +45,14 @@ object ManualActionPolicy {
         // 会改变收货、账户或公开信息，同样不可逆；用具体搭配而不是裸词，
         // 以免误伤"查看评价""查看地址"这类只读动作。
         "收货地址", "修改地址", "更改地址", "晒单", "写评价", "发表评价",
+        "放心清理", "立即清理", "一键清理", "开始清理", "确认清理", "清理垃圾",
     )
 
     /** 全部本人操作词：两族取并集。Android 层复用同一份列表，避免两处实现漂移。 */
     val deviceSecurityWords = listOf(
         "查找手机", "查找设备", "未知应用", "未知来源", "开发者", "手机号", "定位服务", "定位权限",
         "设备管理员", "安装权限", "USB调试", "USB 调试", "远程控制", "添加证书", "VPN", "关闭保护",
+        "NFC", "近场通信",
     )
 
     val manualActionWords = commitmentWords + irreversibleWords + deviceSecurityWords
@@ -143,6 +146,18 @@ object ManualActionPolicy {
         if (hit != null) {
             return ToolResult(false, "「$hit」这一步需要您亲自操作，完成后按继续。", "requires_user")
         }
+        if (words == manualActionWords) {
+            val context = screen.labels + screen.elements.flatMap { listOf(it.text, it.description) }
+            val agreement = context.any { text ->
+                listOf("协议", "隐私政策", "服务条款", "隐私声明").any(text::contains)
+            }
+            val acceptsAgreement = labels.any { text ->
+                text.contains("同意") || text.contains("接受") || text.trim() in setOf("继续", "下一步", "确定")
+            } || target?.role?.endsWith("CheckBox") == true
+            if (agreement && acceptsAgreement) {
+                return ToolResult(false, "同意协议或隐私条款需要您亲自操作，完成后按继续。", "requires_user")
+            }
+        }
         if (words == manualActionWords && isSystemSettings(screen.app)) {
             val genericTarget = labels.isEmpty() || labels.all { it.trim() in genericControls }
             val toggle = target?.role?.let { role ->
@@ -160,7 +175,9 @@ object ManualActionPolicy {
     /** Page sensitivity can be checked before a revision-local target id has been rebound. */
     fun checkSensitiveScreen(tool: String, screen: ScreenSnapshot): ToolResult? =
         if (screen.sensitive && tool in screenTools) {
-            ToolResult(false, "当前页面涉及身份或支付验证，请您自己操作，完成后按继续。", "requires_user")
+            ToolResult(false, screen.sensitiveReason.ifBlank {
+                "当前页面涉及身份或支付验证，请您自己操作，完成后按继续。"
+            }, "requires_user")
         } else null
 
     /**
@@ -186,7 +203,7 @@ object ManualActionPolicy {
         if (screen.sensitive) {
             return ToolResult(
                 false,
-                "当前页面涉及身份或支付验证，请您自己操作，完成后按继续。",
+                screen.sensitiveReason.ifBlank { "当前页面涉及身份或支付验证，请您自己操作，完成后按继续。" },
                 "requires_user",
             )
         }

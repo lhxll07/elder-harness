@@ -157,7 +157,7 @@ class SkillWriter(private val ask: suspend (instructions: String, prompt: String
         private const val MAX_BODY_CHARS = 6_000
 
         val INSTRUCTIONS = """
-你是银龄专线的技能提炼器。用户刚刚完成一次任务，系统将把这次记录交给家人查看。
+你是银龄智办的技能提炼器。用户刚刚完成一次任务，系统将把这次记录交给家人查看。
 请把记录总结成一个可复用的 skill.md，只输出 Markdown 内容，不要解释，不要代码围栏。
 
 格式必须是：

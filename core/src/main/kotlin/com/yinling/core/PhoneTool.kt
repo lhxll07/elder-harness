@@ -78,6 +78,9 @@ enum class PhoneTool(
     OPEN_APP("open_app"),
     OPEN_SETTINGS("open_settings"),
     CURRENT_TIME("current_time", informational = true),
+    /** Local long-term memory; pure data, never touches the screen. */
+    REMEMBER("remember"),
+    FORGET("forget"),
     WAIT("wait", repeatable = true),
     SCREENSHOT("screenshot", needsApproval = true, visionOnly = true, touchesScreen = true),
     // The fourth rung of the escalation ladder: crop a region of the page, enlarge it and hand back

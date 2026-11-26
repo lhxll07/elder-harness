@@ -6,14 +6,17 @@ in the loop (which is how this was verified: `espeak-ng` speaks a sentence, iFly
 
 Two protocol styles exist and the account decides which one answers:
 
-* ``classic`` — ``wss://iat-api.xfyun.cn/v2/iat`` with ``common``/``business``/``data`` frames. This
-  is the one the credentials here are enabled for; the newer style answered ``10404 no category
-  route found``.
-* ``new`` — ``wss://iat.cn-huabei-1.xf-yun.com/v1`` with ``header``/``parameter``/``payload``.
+* ``classic`` — ``wss://iat-api.xfyun.cn/v2/iat`` with ``common``/``business``/``data`` frames.
+* ``new`` — 语音听写大模型（中英）V2.0, ``wss://iat.cn-huabei-1.xf-yun.com/v1`` with
+  ``header``/``parameter``/``payload`` frames and the fixed ``domain = spark_asr_v2``. Sending the
+  classic ``domain = iat`` here answers ``10404 no category route found``.
 
-Both are implemented because switching accounts should be one environment variable, not a rewrite.
+Both are implemented because switching accounts should be one environment variable, not a rewrite;
+``XFYUN_IAT_STYLE`` selects one. Both were transcribed live on 2026-11-16 with ``espeak-ng`` audio.
 Audio is raw little-endian PCM, 16 kHz, 16-bit, mono, in ~1024-byte frames: ``status`` 0 first,
-1 middle, 2 last.
+1 middle, 2 last. The frames are sent as fast as the socket accepts them, not paced at real time:
+pacing made every transcription take about as long as the sentence itself (31.5 s of audio took
+42.6 s), while burst-sending the same audio transcribes in ~3 s with identical text.
 """
 
 from __future__ import annotations
@@ -32,7 +35,6 @@ log = logging.getLogger("hotline.speech")
 
 SAMPLE_RATE = 16000
 FRAME_BYTES = 1024
-FRAME_SECONDS = 0.04
 
 # iFlytek rejects a request whose clock is more than 300s off, so a wrong system clock shows up as a
 # failed handshake rather than as bad audio.
@@ -96,7 +98,8 @@ def frame_for(
     audio = base64.b64encode(chunk).decode()
     if style_name == STYLE_NEW:
         iat: dict[str, object] = {
-            "domain": "iat",
+            # V2.0 routes on this domain name; anything else answers 10404 no category route found.
+            "domain": "spark_asr_v2",
             "language": "zh_cn",
             "accent": "mandarin",
             "eos": 3000,
@@ -210,7 +213,9 @@ async def transcribe(pcm: bytes, *, keyterms: list[str] | None = None) -> str:
                 seq += 1
                 first = False
                 final = await _drain(socket, style_name, final, wait=0.001)
-                await asyncio.sleep(FRAME_SECONDS)
+                # Yield so the receive buffer is actually read, but do not replay the recording at
+                # real time: the recogniser accepts the whole utterance as fast as it can be sent.
+                await asyncio.sleep(0)
             final = await _drain(socket, style_name, final, wait=5)
     except SpeechError:
         raise

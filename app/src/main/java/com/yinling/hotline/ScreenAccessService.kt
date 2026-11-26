@@ -25,7 +25,6 @@ import com.yinling.core.ScreenImage
 import com.yinling.core.ScreenSnapshot
 import com.yinling.core.ToolCall
 import com.yinling.core.ToolResult
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -385,7 +384,8 @@ class ScreenAccessService : AccessibilityService() {
             .joinToString("") { "%02x".format(it) }
         val observed = ScreenSnapshot(root.packageName?.toString(), labels.take(200), revision = revision,
             elements = elements.take(250), width = width, height = height, sensitive = sensitive,
-            windowId = root.windowId)
+            windowId = root.windowId,
+            sensitiveReason = if (sensitive) "当前页面涉及密码、身份或支付验证，请您自己操作，完成后按继续。" else "")
         return Page(com.yinling.core.PrivacyFilter.screen(observed, (application as HotlineApp).session.excludedApps), nodes, parents)
     }
 
@@ -411,11 +411,11 @@ class ScreenAccessService : AccessibilityService() {
         if (screen.sensitive) {
             return failure(
                 "requires_user",
-                if (call.name == "screenshot") {
+                screen.sensitiveReason.ifBlank { if (call.name == "screenshot") {
                     "这一页涉及密码或验证码，我不能把它的画面发出去，也操作不了。请您自己完成这一步。"
                 } else {
                     "这一页是身份或支付验证，得您自己来。做完按下面的按钮，我接着办。"
-                },
+                } },
             )
         }
         call = com.yinling.core.ScreenActionGuard.rebind(call, screen)

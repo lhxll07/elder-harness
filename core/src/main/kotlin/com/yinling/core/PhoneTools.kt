@@ -41,6 +41,10 @@ data class ScreenSnapshot(
     val height: Int = 0,
     val sensitive: Boolean = false,
     val windowId: Int? = null,
+    /** Person-facing reason; app exclusion is distinct from a credential screen. */
+    val sensitiveReason: String = "",
+    /** Values read from Android settings, independently of the preview controls. */
+    val systemValues: Map<String, String> = emptyMap(),
 )
 
 data class ToolCall(
@@ -234,6 +238,16 @@ object PhoneToolCatalog {
             informational = true,
         ),
         AgentToolSpec(
+            "remember",
+            "长期记住老人明确要求记住的一句话（常用平台、偏好、地址等），只在老人说“记住…”时调用",
+            listOf(param("text", "string", "要记住的一句话，最多100字")),
+        ),
+        AgentToolSpec(
+            "forget",
+            "忘掉长期记忆：text 为关键词时删除包含它的记忆，留空则清空全部",
+            listOf(param("text", "string", "要忘掉的内容关键词；留空清空全部", required = false)),
+        ),
+        AgentToolSpec(
             "wait", "等待页面加载后重新观察",
             listOf(param("durationMs", "integer", "100..5000", required = false)),
         ),
@@ -292,10 +306,11 @@ object PhoneToolCatalog {
         append("当前页面：").append(screen.app ?: "未知应用")
         if (screen.width > 0) append("（").append(screen.width).append('x').append(screen.height).append("）")
         if (screen.sensitive) {
-            append("  ⚠ 敏感页面：需要老人本人操作，页面内容已隐藏。")
+            append("  ⚠ ").append(screen.sensitiveReason.ifBlank { "敏感页面：需要老人本人操作，页面内容已隐藏。" })
             return@buildString
         }
         append('\n')
+        screen.systemValues.forEach { (key, value) -> appendLine("系统实际值：$key=$value") }
 
         // The keyboard is listed before the page and regardless of which branch the page takes: it
         // is up whenever the person is typing, and its candidate row is the one control the model

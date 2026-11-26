@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.util.Base64
-import com.yinling.core.ActionEffect
 import com.yinling.core.ActionObservation
 import com.yinling.core.ManualActionPolicy
 import com.yinling.core.AgentTools
@@ -73,16 +72,28 @@ class AndroidPhoneTools(private val app: HotlineApp) : AgentTools {
 
     override suspend fun observe(): ScreenSnapshot = withContext(Dispatchers.Main.immediate) {
         val fresh = (ScreenAccessService.active?.snapshot() ?: ScreenSnapshot(null, emptyList()))
-            .copy(launchableApps = app.launchableApps())
+            .copy(launchableApps = app.launchableApps(), systemValues = systemValues())
         val zoom = zoomOverride
         if (zoom != null && zoomBaseRevision == fresh.revision) {
             // The cropped snapshot keeps the region's ids valid, and carries the app name so the
             // rendered page still says where the person is.
-            zoom.copy(app = fresh.app ?: zoom.app, launchableApps = fresh.launchableApps)
+            zoom.copy(app = fresh.app ?: zoom.app, launchableApps = fresh.launchableApps, systemValues = fresh.systemValues)
         } else {
             if (zoom != null) clearZoom()
             fresh
         }
+    }
+
+    private fun systemValues(): Map<String, String> {
+        val goal = app.session.state.value.goal
+        val keys = buildList {
+            if (listOf("字号", "字体", "字太小", "字太大").any(goal::contains)) add(android.provider.Settings.System.FONT_SCALE)
+            if (listOf("亮度", "调亮", "调暗", "屏幕太暗", "屏幕太亮").any(goal::contains)) add(android.provider.Settings.System.SCREEN_BRIGHTNESS)
+        }
+        return keys.mapNotNull { key ->
+            runCatching { android.provider.Settings.System.getString(app.contentResolver, key) }
+                .getOrNull()?.let { key to it }
+        }.toMap()
     }
 
     override suspend fun execute(call: ToolCall): ToolResult = withContext(Dispatchers.Main.immediate) {
@@ -96,6 +107,24 @@ class AndroidPhoneTools(private val app: HotlineApp) : AgentTools {
         if (call.name == "zoom") return@withContext zoom(call)
 
         ManualActionPolicy.checkText(call.name, call.text)?.let { return@withContext it }
+        // Long-term memory: pure local data, no screen access. It runs after the sensitive-word
+        // check above on purpose, so "记住我的支付密码" is still routed to the person.
+        if (call.name == "remember") {
+            val text = call.text.trim()
+            return@withContext when {
+                text.isBlank() -> ToolResult(false, "没有要记住的内容。", "empty")
+                app.memories.remember(text) -> ToolResult(true, "记住了。以后办事会参考这条。")
+                else -> ToolResult(false, "这句话已经记过，或者超长，没有重复保存。", "memory_rejected")
+            }
+        }
+        if (call.name == "forget") {
+            val removed = app.memories.forget(call.text)
+            return@withContext if (removed > 0) {
+                ToolResult(true, "已忘掉 $removed 条记忆。")
+            } else {
+                ToolResult(false, "没有找到要忘掉的记忆。", "memory_not_found")
+            }
+        }
         if (call.name == "current_time") {
             // The person speaks in relative time and nothing else in the request says what today is.
             val now = java.text.SimpleDateFormat("yyyy年M月d日 EEEE HH:mm", java.util.Locale.CHINA)
@@ -109,7 +138,7 @@ class AndroidPhoneTools(private val app: HotlineApp) : AgentTools {
         // Navigation and app launching work without the accessibility service.
         if (call.name in setOf("back", "home", "recents")) {
             val service = ScreenAccessService.active
-                ?: return@withContext ToolResult(false, "请先开启银龄专线的辅助功能，再点接着办。", "requires_user")
+                ?: return@withContext ToolResult(false, "请先开启银龄智办的辅助功能，再点接着办。", "requires_user")
             return@withContext service.perform(call)
         }
         if (call.name == "open_app") {
@@ -117,7 +146,7 @@ class AndroidPhoneTools(private val app: HotlineApp) : AgentTools {
             return@withContext if (opened) {
                 ToolResult(true, "已请求打开“${call.argument}”。页面变化后需要核对结果。")
             } else {
-                ToolResult(false, "没有找到唯一的应用“${call.argument}”，请从应用列表重新选择。", "unknown_app")
+                ToolResult(false, "应用“${call.argument}”不可用、名称不唯一或受系统限制，请从可打开的应用列表重新选择。", "unknown_app")
             }
         }
         // Focused-field typing for pages without an accessibility tree. The accessibility path
@@ -139,7 +168,7 @@ class AndroidPhoneTools(private val app: HotlineApp) : AgentTools {
         }
 
         val service = ScreenAccessService.active
-            ?: return@withContext ToolResult(false, "请先开启银龄专线的辅助功能，再点接着办。", "requires_user")
+            ?: return@withContext ToolResult(false, "请先开启银龄智办的辅助功能，再点接着办。", "requires_user")
 
         // Clipboard route for apps that block both node writing and input injection. The target app
         // has to perform the paste itself, because since Android 10 only the foreground app may
@@ -148,7 +177,7 @@ class AndroidPhoneTools(private val app: HotlineApp) : AgentTools {
             service.validateFocusedInput(call.revision)?.let { return@withContext it }
             val clipboard = app.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
                 as android.content.ClipboardManager
-            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("银龄专线", call.text))
+            clipboard.setPrimaryClip(android.content.ClipData.newPlainText("银龄智办", call.text))
             val outcome = service.pasteIntoFocusedField(call.revision)
             if (outcome !is com.yinling.hotline.ScreenAccessService.PasteOutcome.Pasted) {
                 // Keep the text on the clipboard: the paste did not land, and both documented ways
@@ -255,7 +284,7 @@ class AndroidPhoneTools(private val app: HotlineApp) : AgentTools {
      */
     private suspend fun zoom(call: ToolCall): ToolResult {
         val service = ScreenAccessService.active
-            ?: return ToolResult(false, "请先开启银龄专线的辅助功能，再试放大。", "requires_user")
+            ?: return ToolResult(false, "请先开启银龄智办的辅助功能，再试放大。", "requires_user")
         val screen = service.snapshot()
         if (screen.sensitive) {
             return ToolResult(false, "这一页涉及身份或支付验证，不能放大发给模型，请您自己看。", "requires_user")

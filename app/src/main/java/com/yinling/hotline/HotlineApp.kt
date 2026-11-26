@@ -2,6 +2,8 @@ package com.yinling.hotline
 
 import android.app.Application
 import android.content.Intent
+import android.content.ComponentName
+import android.content.ActivityNotFoundException
 import android.provider.Settings
 import com.yinling.core.SkillStore
 
@@ -17,6 +19,9 @@ class HotlineApp : Application() {
 
     /** Reads/writes generated skills under files/skills/. */
     val skills: SkillStore by lazy { SkillStore(filesDir) }
+
+    /** Short facts the person asked the assistant to remember across tasks. */
+    val memories: MemoryStore by lazy { MemoryStore(this) }
 
     /** One shared judge for the daily peace check, used by the service and settings. */
     val peace: PeaceCheck by lazy { PeaceCheck(this) }
@@ -51,7 +56,13 @@ class HotlineApp : Application() {
 
     private fun launchers() = packageManager.queryIntentActivities(
         Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0,
-    )
+    ).filter { resolved ->
+        val info = resolved.activityInfo
+        // The catalog mirrors the launcher, not just what this app may start directly. Bank and
+        // identity apps often declare a permission or a non-exported alias; dropping them here made
+        // the model conclude the app was not installed. Launch failures are handled in openApp.
+        info.enabled && info.applicationInfo.enabled
+    }
 
     fun launchableApps(): List<String> = launchers().map {
         it.loadLabel(packageManager).toString()
@@ -59,10 +70,24 @@ class HotlineApp : Application() {
 
     fun openApp(name: String): Boolean {
         val matches = launchers().filter { it.loadLabel(packageManager).toString() == name }
-        if (matches.size != 1) return false
-        val intent = packageManager.getLaunchIntentForPackage(matches.single().activityInfo.packageName)
-            ?: return false
-        startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        return true
+        if (matches.isEmpty()) return false
+        for (match in matches) {
+            val info = match.activityInfo
+            // Try the package's own launch intent first; fall back to the resolved activity. A
+            // non-exported entry point fails here, which is a tool error, not a missing app.
+            val intents = listOfNotNull(
+                packageManager.getLaunchIntentForPackage(info.packageName),
+                Intent.makeMainActivity(ComponentName(info.packageName, info.name)),
+            )
+            for (intent in intents) {
+                try {
+                    startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    return true
+                } catch (_: SecurityException) {
+                } catch (_: ActivityNotFoundException) {
+                }
+            }
+        }
+        return false
     }
 }

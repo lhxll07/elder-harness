@@ -46,7 +46,7 @@ object Notices {
     fun alive(context: Context, text: String): Notification =
         Notification.Builder(context, CHANNEL_ALIVE)
             .setSmallIcon(R.drawable.ic_hotline)
-            .setContentTitle("银龄专线")
+            .setContentTitle("银龄智办")
             .setContentText(text)
             .setOngoing(true)
             .setShowWhen(false)
@@ -70,9 +70,9 @@ object Notices {
             Notification.Builder(context, CHANNEL_ATTENTION)
                 .setSmallIcon(R.drawable.ic_hotline)
                 .setContentTitle("有一步需要您确认或回答")
-                .setContentText("点这里打开银龄专线；即使当前页面不显示悬浮窗，也可以继续。")
+                .setContentText("点这里打开银龄智办；即使当前页面不显示小窗口，也可以继续。")
                 .setStyle(Notification.BigTextStyle().bigText(
-                    "点这里打开银龄专线，查看并确认这一步。确认后会先返回原页面，再继续操作。",
+                    "点这里打开银龄智办，查看并确认这一步。确认后会先返回原页面，再继续操作。",
                 ))
                 .setVisibility(Notification.VISIBILITY_PRIVATE)
                 .setOnlyAlertOnce(true)
@@ -95,7 +95,7 @@ object Notices {
             ID_ACCESSIBILITY,
             Notification.Builder(context, CHANNEL_ATTENTION)
                 .setSmallIcon(R.drawable.ic_hotline)
-                .setContentTitle("接线员的能力被关掉了")
+                .setContentTitle("助手的能力被关掉了")
                 .setContentText("无障碍服务没有开启，我无法看屏幕和操作。点这里重新打开。")
                 .setStyle(
                     Notification.BigTextStyle().bigText(

@@ -53,6 +53,8 @@ COLUMNS = [
     "sensitive_blocks", "denied_by_user", "ask_person", "handoffs",
     "ground_truth_auto", "real_outcome", "false_done", "elder_understood",
     "operator_notes", "log_file",
+    # Optional later human review; never infer these values from legacy outcome tags.
+    "reviewed_disposition", "disposition_source", "disposition_confirmed_at",
 ]
 
 # Tasks whose reset the runner can apply by itself (the rest are printed for the operator).
@@ -179,7 +181,7 @@ def launch_task(goal: str, env: dict[str, str], restore: bool = False) -> None:
         "am", "start", "-n", ACTIVITY,
         "--ez", "developer_mode", "true",
         "--es", "apikey", shlex.quote(env.get("DEEPSEEK_API_KEY", "")),
-        "--es", "model", shlex.quote(env.get("DEEPSEEK_MODEL", "deepseek-chat")),
+        "--es", "model", shlex.quote(env.get("DEEPSEEK_MODEL", "deepseek-flash")),
         "--ez", "vision", "true",
         "--ez", "clear_log", "true",
     ]
@@ -196,6 +198,10 @@ def prepare(task_id: str, stuck_app: str) -> None:
     #23 is about a cold-starting app whose accessibility tree is briefly empty. Force-stopping a
     *third-party* app does not touch our own accessibility service; ours is never force-stopped.
     """
+    # Every task starts from the launcher. Without this, a run inherits whatever app the previous
+    # task left on screen: task 8 once began on Alipay and judged that page instead of its own.
+    shell("input", "keyevent", "KEYCODE_HOME")
+    time.sleep(1)
     if task_id == "23":
         shell("am", "force-stop", stuck_app)
         time.sleep(1)
@@ -209,12 +215,13 @@ def stop_task() -> None:
 # A task's log begins at one of these. Everything before the last one belongs to an earlier run,
 # including its `settle:` line — reading that as the current result is how a stale verdict got
 # recorded while the new task had not even started.
-_TASK_MARKERS = ("[session] start", "[session] restore", "[session] launching loop")
-
-
 def current_scope(log: str) -> str:
-    idx = max(log.rfind(marker) for marker in _TASK_MARKERS)
-    return log[idx:] if idx >= 0 else log
+    # A resume belongs to the same task. Keep its earlier calls and the mode line before launch.
+    starts = list(re.finditer(r"\[session\] (?:start|restore)(?=\s)", log))
+    if starts:
+        return log[starts[-1].start():]
+    launches = list(re.finditer(r"\[session\] launching loop(?! resume=true)", log))
+    return log[launches[-1].start():] if launches else log
 
 
 def latest_settle(log: str) -> tuple[str, str] | None:
@@ -239,7 +246,16 @@ def fresh_part(log: str, baseline: str) -> str:
 # the first `settle:` line as final recorded S2 as "ASKING, 5 steps, 15s" while the run actually
 # ended 74 seconds later at 18 steps in NEEDS_PERSON — and every task that asks a clarifying
 # question was truncated the same way. Any future "waiting for the human" status belongs here.
-WAITING_STATUSES = {"ASKING"}
+WAITING_STATUSES = {"ASKING", "NEEDS_PERSON"}
+
+
+def waiting_for_person(status: str, log: str) -> bool:
+    scoped = current_scope(log)
+    settles = list(re.finditer(r"settle: \w+ steps=\d+ msg=", scoped))
+    # A new flag can be written just before its settle line. It must not change the old outcome.
+    before_settle = scoped[:settles[-1].start()] if settles else ""
+    flags = re.findall(r"settle_flags: needs_person=(true|false)", before_settle)
+    return status in WAITING_STATUSES or (status == "PAUSED" and bool(flags) and flags[-1] == "true")
 
 
 def wait_for_settle(
@@ -256,10 +272,11 @@ def wait_for_settle(
     deadline = time.monotonic() + timeout_s
     last: tuple[str, str] | None = None
     while time.monotonic() < deadline:
-        settled = latest_settle(fresh_part(read_log(), baseline))
+        log = fresh_part(read_log(), baseline)
+        settled = latest_settle(log)
         if settled:
             last = settled
-            if settled[0] not in WAITING_STATUSES or not wait_for_answer:
+            if not waiting_for_person(settled[0], log) or not wait_for_answer:
                 return settled
         time.sleep(3)
     return last
@@ -314,11 +331,13 @@ def parse_log(log: str) -> dict[str, object]:
         needs = re.findall(r"outcome needs review: (\w+)", log)
         result["review_verdict"] = needs[-1] if needs else ("NotDone" if "outcome not done" in log else "")
 
-    steps = [int(s) for s in re.findall(r"step=(\d+)", log)]
+    steps = [int(s) for s in re.findall(r"\bsteps?=(\d+)", log)]
     result["steps"] = max(steps) if steps else 0
-    result["model_calls"] = len(re.findall(r"\[planner\] request", log))
+    result["model_calls"] = len(re.findall(r"\[(?:planner|review)\] request", log))
 
-    usage = re.findall(r"usage prompt=(\d+) completion=(\d+) cached=(\d+)", log)
+    usage = re.findall(r"^(?:\S+ )?usage prompt=(\d+) completion=(\d+) cached=(\d+)", log, re.MULTILINE)
+    if not usage:  # Older hosts may have logged usage only through the provider adapter.
+        usage = re.findall(r"usage prompt=(\d+) completion=(\d+) cached=(\d+)", log)
     result["prompt_tokens"] = sum(int(u[0]) for u in usage)
     result["completion_tokens"] = sum(int(u[1]) for u in usage)
     result["cached_tokens"] = sum(int(u[2]) for u in usage)
@@ -420,7 +439,9 @@ def freeze_run(log_path: Path, env: dict[str, str]) -> None:
         "commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain", "--", "app", "core")),
         "source_sha256": source.hexdigest(), "taskset_sha256": hashlib.sha256(TASKS_CSV.read_bytes()).hexdigest(),
         "log_sha256": hashlib.sha256(log_path.read_bytes()).hexdigest(),
-        "model": env.get("DEEPSEEK_MODEL", "deepseek-chat"),
+        "model": env.get("DEEPSEEK_MODEL", "deepseek-flash"),
+        "response_models": sorted(set(re.findall(r"\[(?:planner|review)\] response model=(\S+)", log))),
+        "log_complete": bool(re.search(r"\[session\] (?:start|restore)(?=\s)", log)),
         "effective_auto_confirm": confirmation[-1] == "true" if confirmation else None,
         "installed_apk_sha256": apk_hash[0] if apk_hash and re.fullmatch(r"[0-9a-f]{64}", apk_hash[0]) else "unknown",
         "device_build": shell("getprop", "ro.build.fingerprint"),
@@ -560,7 +581,7 @@ def main() -> int:
                 stop_task()
                 time.sleep(2)
                 settled = ("TIMEOUT", "")
-            elif settled[0] in WAITING_STATUSES:
+            elif waiting_for_person(settled[0], fresh_part(read_log(), baseline_log)):
                 # The person is still answering on the phone. Stopping the task here would throw away
                 # the question they are in the middle of answering, so leave it running and record
                 # what is true at this moment.

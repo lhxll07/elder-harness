@@ -1,0 +1,2 @@
+Original composition and sound design for 银龄智办. Piano instrument: Salamander Grand Piano V3 by Alexander Holm; retuning by Markus Fiedler; CC BY 3.0. Samples resampled, filtered and enveloped. https://github.com/sfzinstruments/SalamanderGrandPiano ; https://creativecommons.org/licenses/by/3.0/ . No Zeta or 3Blue1Brown recording, melody or transcription is included.
+Revision 5: v18 picture; original animation-responsive sound design. No Slay the Spire music or game sound recordings are used. Piano music premaster reused unchanged from sound revision 3. No narration.

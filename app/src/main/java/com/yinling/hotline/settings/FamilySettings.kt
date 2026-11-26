@@ -92,10 +92,10 @@ internal fun FamilySettings(session: SessionController) {
     fun connect() = runAction {
         server.connect(target, elderName.trim(), enrollmentToken)
         enrollmentToken = ""
-        "已连接新守护圈，接下来把邀请码交给家人"
+        "已连接新家人圈，接下来把邀请码交给家人"
     }
 
-    SettingsSection("求助联系人", description = "这是本机电话与短信的备用联系人，和网页守护圈成员分开保存。") {
+    SettingsSection("求助联系人", description = "这是本机电话与短信的备用联系人，和网页家人圈成员分开保存。") {
         OutlinedTextField(
             value = familyName, onValueChange = { familyName = it; contactFeedback = "" },
             label = { Text("家人称呼") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
@@ -105,7 +105,7 @@ internal fun FamilySettings(session: SessionController) {
             label = { Text("联系电话") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             isError = contactAttempted && phoneError,
-            supportingText = { Text(if (contactAttempted && phoneError) "请填写有效电话号码；留空可清除联系人" else "用于拨号和有授权时的短信；不会自动加入网页守护圈") },
+            supportingText = { Text(if (contactAttempted && phoneError) "请填写有效电话号码；留空可清除联系人" else "用于拨号和有授权时的短信；不会自动加入网页家人圈") },
         )
         Button(onClick = {
             contactAttempted = true
@@ -118,7 +118,7 @@ internal fun FamilySettings(session: SessionController) {
         if (contactFeedback.isNotBlank()) Text(contactFeedback, color = Elder.good, fontSize = 14.sp)
     }
 
-    SettingsSection("网页守护圈", description = "家人用浏览器接手求助、留话；配对凭证留在本机，不提供远程控制。") {
+    SettingsSection("网页家人圈", description = "家人用浏览器接手求助、留话；配对凭证留在本机，不提供远程控制。") {
         Text(if (configured) "已配对 · ${server.elderName.ifBlank { "老人" }}" else "尚未配对", fontWeight = FontWeight.Medium)
         OutlinedTextField(
             value = elderName, onValueChange = { elderName = it; feedback = "" }, label = { Text("老人称呼（家人网页显示）") },
@@ -126,7 +126,7 @@ internal fun FamilySettings(session: SessionController) {
             isError = attempted && nameError != null, enabled = !busy, singleLine = true, modifier = Modifier.fillMaxWidth(),
         )
         OutlinedTextField(
-            value = address, onValueChange = { address = it; feedback = "" }, label = { Text("守护圈服务地址") },
+            value = address, onValueChange = { address = it; feedback = "" }, label = { Text("家人圈服务地址") },
             supportingText = { Text(if (attempted && addressError != null) addressError else "使用 HTTPS；本机联调可用 http://127.0.0.1:8787") },
             isError = attempted && addressError != null, enabled = !busy, singleLine = true, modifier = Modifier.fillMaxWidth(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
@@ -136,7 +136,7 @@ internal fun FamilySettings(session: SessionController) {
             visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
             singleLine = true, enabled = !busy, modifier = Modifier.fillMaxWidth(),
         )
-        if (configured && addressChanged) Text("地址修改尚未生效。切换服务会建立新的守护圈，不会迁移旧成员与记录。", fontSize = 14.sp, color = Elder.attention)
+        if (configured && addressChanged) Text("地址修改尚未生效。切换服务会建立新的家人圈，不会迁移旧成员与记录。", fontSize = 14.sp, color = Elder.attention)
         Button(onClick = {
             attempted = true
             if (addressError == null && nameError == null) {
@@ -144,11 +144,11 @@ internal fun FamilySettings(session: SessionController) {
                 else if (addressChanged) replaceServer = true
                 else runAction {
                     if (!server.updateElderName(elderName)) throw ServerError("称呼保存失败：${server.lastResult}")
-                    "老人称呼已保存，原守护圈保持不变"
+                    "老人称呼已保存，原家人圈保持不变"
                 }
             }
         }, enabled = !busy, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Text(if (busy) "正在联系服务…" else if (!configured) "连接并创建守护圈" else if (addressChanged) "切换守护圈服务" else "保存老人称呼")
+            Text(if (busy) "正在联系服务…" else if (!configured) "连接并创建家人圈" else if (addressChanged) "切换家人圈服务" else "保存老人称呼")
         }
         if (feedback.isNotBlank()) Text(feedback, fontSize = 15.sp)
     }
@@ -178,7 +178,7 @@ internal fun FamilySettings(session: SessionController) {
                 else Text("这是之前保存的邀请码，身份与有效期未记录；建议按身份重新生成。", fontSize = 14.sp)
                 Text(server.familyUrl(), fontSize = 14.sp)
                 TextButton(onClick = {
-                    clipboard.setText(AnnotatedString("打开 ${server.familyUrl()}，输入邀请码 $pairCode 加入守护圈。身份：${ServerClient.ROLE_NAMES[pairRole] ?: "请向装机家人确认"}。"))
+                    clipboard.setText(AnnotatedString("打开 ${server.familyUrl()}，输入邀请码 $pairCode 加入家人圈。身份：${ServerClient.ROLE_NAMES[pairRole] ?: "请向装机家人确认"}。"))
                     feedback = "邀请信息已复制，请勿发到公开群或交给陌生人"
                 }, enabled = ready) { Text("复制邀请信息") }
                 if (runCatching { URI(server.baseUrl).host }.getOrNull() in setOf("127.0.0.1", "localhost")) {
@@ -195,7 +195,7 @@ internal fun FamilySettings(session: SessionController) {
                 val previous = server.lastHeartbeatAt
                 server.heartbeat("家人设置手动检查")
                 if (server.lastHeartbeatAt <= previous) throw ServerError("联系失败：${server.lastResult}")
-                "手机已联系服务器；留言由常驻服务收取和展示，不在设置页标为送达"
+                "手机已联系服务器；留言由后台服务收取和展示，设置页不保证显示“已送达”"
             } }, enabled = ready, modifier = Modifier.fillMaxWidth()) { Text("现在联系一次") }
             OutlinedButton(onClick = { runAction {
                 val receipt = server.postEvent("help", "${server.elderName.ifBlank { "老人" }}需要帮忙（测试）", "这是一条家人端测试求助，请接手确认。", "来自家人设置的手动测试")
@@ -236,7 +236,7 @@ internal fun FamilySettings(session: SessionController) {
     }
     if (replaceServer) {
         AlertDialog(
-            onDismissRequest = { replaceServer = false }, title = { Text("建立新的守护圈？") },
+            onDismissRequest = { replaceServer = false }, title = { Text("建立新的家人圈？") },
             text = { Text("旧服务上的家人、求助与留言不会迁移。新服务连接成功后才替换本机凭证；连接失败会保留原配置。") },
             confirmButton = { TextButton(onClick = { replaceServer = false; connect() }) { Text("确认切换") } },
             dismissButton = { TextButton(onClick = { replaceServer = false }) { Text("保留原连接") } },

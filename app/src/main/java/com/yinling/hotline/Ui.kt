@@ -4,10 +4,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,15 +24,25 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.yinling.core.MarkdownLite
 
 /**
  * One place for how the elder-facing screens look.
@@ -150,11 +160,14 @@ fun ElderCard(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
+    val shape = RoundedCornerShape(Elder.radius)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(Elder.radius))
+            .shadow(elevation = 3.dp, shape = shape, clip = false)
+            .clip(shape)
             .background(Elder.card)
+            .border(width = 1.dp, color = Elder.line.copy(alpha = 0.45f), shape = shape)
             .padding(Elder.gap),
         verticalArrangement = Arrangement.spacedBy(Elder.gapSmall),
     ) { content() }
@@ -167,6 +180,48 @@ fun ElderNotice(text: String, tone: Color = Elder.attention, action: (@Composabl
         Text(text, fontSize = Elder.body, color = tone)
         action?.invoke()
     }
+}
+
+/**
+ * 把模型输出的 Markdown 渲染成老人能直接读的排版：加粗、标题、列表各有其形，而不是显示标记本身。
+ *
+ * 解析放在 core 的 [MarkdownLite]（有回归覆盖），这里只负责把它映射成 Compose 的 span。
+ * 字号用相对单位，跟随传入的 Text 字号，不改动适老字号体系。
+ *
+ * Shared by the elder home screen and 家人模式 so both surfaces read model output the same way.
+ */
+internal fun markdownAnnotated(text: String): AnnotatedString = buildAnnotatedString {
+    MarkdownLite.lines(text).forEachIndexed { index, line ->
+        if (index > 0) append('\n')
+        if (line.bullet) append("· ")
+        val lineStart = length
+        line.spans.forEach { span ->
+            val from = length
+            append(span.text)
+            if (span.bold) addStyle(SpanStyle(fontWeight = FontWeight.Bold), from, length)
+            if (span.code) addStyle(SpanStyle(fontFamily = FontFamily.Monospace), from, length)
+        }
+        if (line.heading > 0) {
+            val scale = when (line.heading) { 1 -> 1.25f; 2 -> 1.12f; else -> 1.05f }
+            addStyle(
+                SpanStyle(fontSize = scale.em, fontWeight = FontWeight.SemiBold),
+                lineStart,
+                length,
+            )
+        }
+    }
+}
+
+/** Markdown text rendered once and cached: recomposition must not re-parse the same message. */
+@Composable
+fun MarkdownText(
+    text: String,
+    fontSize: TextUnit,
+    modifier: Modifier = Modifier,
+    color: Color = Elder.ink,
+) {
+    val annotated = remember(text) { markdownAnnotated(text) }
+    Text(annotated, fontSize = fontSize, color = color, modifier = modifier)
 }
 
 /** A label + value row used inside cards. */
@@ -202,6 +257,9 @@ fun ElderVoiceCircle(
         listening -> Elder.attention
         else -> Elder.brand
     }
+    // A tonal gradient plus a soft drop shadow: the same depth cue the floating bubble uses, so the
+    // two surfaces read as one product.
+    val shading = Brush.linearGradient(listOf(fill, lerp(fill, Color.Black, 0.16f)))
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -210,8 +268,10 @@ fun ElderVoiceCircle(
         Box(
             modifier = Modifier
                 .size(Elder.voiceCircle)
+                .shadow(elevation = 12.dp, shape = CircleShape, clip = false)
                 .clip(CircleShape)
-                .background(fill)
+                .background(shading)
+                .border(1.5.dp, Color.White.copy(alpha = 0.22f), CircleShape)
                 .clickable(onClick = onClick),
             contentAlignment = Alignment.Center,
         ) {

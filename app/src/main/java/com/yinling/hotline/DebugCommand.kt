@@ -88,6 +88,9 @@ object DebugCommand {
      */
     const val EXTRA_VOICE_TEST = "selftest_voice"
 
+    /** Debug only: feed a sentence through the same path the microphone uses. */
+    const val EXTRA_SPOKEN = "spoken"
+
     /** @return true when the extras asked for a task to be started. */
     fun apply(context: Context, app: HotlineApp, extras: Extras): Boolean {
         if (!BuildConfig.DEBUG) return false
@@ -116,6 +119,11 @@ object DebugCommand {
         // the setting onto a phone that may later be used by the elder.
         LoopLog.enabled = true
         if (extras.value(EXTRA_CLEAR_LOG) == true) LoopLog.clear()
+
+        (extras.value(EXTRA_SPOKEN) as? String)?.takeIf { it.isNotBlank() }?.let { spoken ->
+            LoopLog.event("[voice] debug spoken=$spoken")
+            session.handleVoiceInstruction(spoken)
+        }
 
         if (extras.value(EXTRA_VOICE_TEST) == true) {
             kotlinx.coroutines.CoroutineScope(

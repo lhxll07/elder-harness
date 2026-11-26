@@ -97,7 +97,6 @@ TABLE_CAPTIONS = [
     "坐标定位命中率的空间分布",
     "实机实验发现的三个新问题",
     "典型应用场景与交接边界",
-    "10 位老人的三条件对照（31 组人×任务）",
     "如实披露的统计口径与局限",
     "研发方向：问题、现状与验收方式",
     "关键设计参数",
@@ -282,6 +281,7 @@ CITE_RE = re.compile(r"\[\s*(@[a-z0-9_]+(?:\s*[;，、,]?\s*@[a-z0-9_]+)*)\s*\]"
 # 用表号做键曾导致多处定制列宽静默失效（退回等宽）。题注名是稳定的。
 # 合计 15cm = A4 正文宽度；仅对列数多、或某列文字明显更长的表做定制。
 COL_WIDTHS = {
+    "25 项同机生活任务的实际操作终点": [1.0, 2.6, 5.7, 5.7],
     "老年人手机办事痛点的四层十二项剖析": [1.6, 1.8, 3.4, 2.6, 2.6, 3.0],
     "现有助老方案对比（一）：执行能力维度": [4.2, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8],
     "现有助老方案对比（二）：工程与合规维度": [4.2, 1.8, 1.8, 1.8, 1.8, 1.8, 1.8],
@@ -734,9 +734,9 @@ def build_cover(doc, title, subtitle, infos, underline_count=3):
 # ---------------------------------------------------------------- 正文渲染
 
 def tighten_table(table):
-    """把单元格上下边距收到 0、左右收到 0.08cm：58 张表数百行，累计可省数页。"""
+    """统一单元格留白。"""
     mar = OxmlElement("w:tblCellMar")
-    for side, width in (("top", 0), ("bottom", 0), ("left", 45), ("right", 45)):
+    for side, width in (("top", 24), ("bottom", 24), ("left", 60), ("right", 60)):
         el = OxmlElement(f"w:{side}")
         el.set(qn("w:w"), str(width))
         el.set(qn("w:type"), "dxa")
@@ -783,6 +783,17 @@ def add_table(doc, rows, caption, number):
                 spacing(p, 0, 0)
                 add_runs(p, seg, TBL)
 
+    header_properties = t.rows[0]._tr.get_or_add_trPr()
+    header_properties.append(OxmlElement("w:tblHeader"))
+    for row_index, row in enumerate(t.rows):
+        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        for cell in row.cells:
+            for paragraph in cell.paragraphs:
+                paragraph.paragraph_format.keep_together = True
+                paragraph.paragraph_format.keep_with_next = (
+                    row_index < min(2, len(t.rows) - 1) or row_index == len(t.rows) - 2
+                )
+
     if widths and len(widths) == len(header):
         # 必须同时写 tblGrid（列宽）与 tcW（单元格宽）：python-docx 的 cell.width
         # 只写 tcW，而 Word / WPS / LibreOffice 都优先按 tblGrid 排版，
@@ -799,8 +810,8 @@ def add_table(doc, rows, caption, number):
     spacing(doc.add_paragraph(), 0, 2).add_run("")
 
 
-MAX_FIG_W_CM = 11.5   # 正文宽度上限（压页数：图是第二大杠杆）
-MAX_FIG_H_CM = 10.5   # 留出题注与页边距；过高会让图上的字印出来过小
+MAX_FIG_W_CM = 14.5
+MAX_FIG_H_CM = 12.5
 
 
 def add_figure(doc, png, caption, number, max_h_cm=MAX_FIG_H_CM):

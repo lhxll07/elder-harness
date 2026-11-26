@@ -128,9 +128,11 @@ class AgentLoopFailurePathTest {
 /**
  * The composition the product uses: local rules first, model second.
  *
- * The property that matters is directional. A contradiction the local layer can see must never be
- * overturned by a model call, because that is exactly the failure the model reviewer cannot catch
- * on its own: it has no way to know the run never performed the payment it claims.
+ * Two properties matter. A contradiction the local layer can state as fact (a screen that did not
+ * change, a payload never typed) must never be overturned by a model call, because the reviewer has
+ * no way to know the run never performed the payment it claims. But a sentence like "快递已发货"
+ * may be a page report rather than a claim of action; that is a question of meaning, so the model
+ * reviewer decides it from the prompt instead of a keyword list.
  */
 class MechanicalFirstReviewerTest {
 
@@ -138,8 +140,10 @@ class MechanicalFirstReviewerTest {
 
     private class RecordingReviewer(private val verdict: OutcomeVerdict) : CompletionReviewer {
         var calls = 0
+        var lastConcern: String? = null
         override suspend fun review(request: ReviewRequest): OutcomeVerdict {
             calls++
+            lastConcern = request.mechanicalConcern
             return verdict
         }
     }
@@ -151,15 +155,34 @@ class MechanicalFirstReviewerTest {
 
         val verdict = reviewer.review(
             ReviewRequest(
-                claim = "已经帮您转账了",
-                actions = emptyList(),
-                observations = listOf(Observation(app = "银行", revision = "r1", step = 1, texts = listOf("转账"))),
+                claim = "已经帮您把课表修改成下一周了",
+                actions = listOf(ExecutedCall("click", "e1", success = true, screenChanged = false)),
+                observations = listOf(Observation(app = "日历", revision = "r1", step = 1, texts = listOf("本周课表"))),
                 window = window,
             ),
         )
 
         assertFalse(verdict is OutcomeVerdict.Supported)
         assertEquals(0, semantic.calls)
+    }
+
+    @Test
+    fun `a page-fact ambiguity is put to the model reviewer, not a keyword list`() = runBlocking {
+        val semantic = RecordingReviewer(OutcomeVerdict.Supported)
+        val reviewer = MechanicalFirstReviewer(semantic)
+
+        val verdict = reviewer.review(
+            ReviewRequest(
+                claim = "您的快递已付款，等待商家发货。",
+                actions = emptyList(),
+                observations = listOf(Observation(app = "淘宝", revision = "r1", step = 1, texts = listOf("待发货"))),
+                window = window,
+            ),
+        )
+
+        assertIs<OutcomeVerdict.Supported>(verdict)
+        assertEquals(1, semantic.calls)
+        assertTrue(semantic.lastConcern?.isNotBlank() == true, "the model needs to be told what the rules doubted")
     }
 
     @Test

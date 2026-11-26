@@ -56,6 +56,7 @@ class OpenAiStream(
     private val calls = LinkedHashMap<Int, PartialCall>()
     private var finishReason = ""
     private var chunks = 0
+    private var responseModel = ""
 
     /** Nothing was received at all, which is a transport problem rather than a model answer. */
     val empty: Boolean get() = chunks == 0
@@ -80,6 +81,10 @@ class OpenAiStream(
             return
         }
         chunks++
+        root.optString("model").takeIf { it.isNotBlank() && it != responseModel }?.let {
+            responseModel = it
+            log("response model=$it")
+        }
 
         root.optJSONObject("usage")?.let { usage ->
             val prompt = usage.optInt("prompt_tokens")
@@ -95,9 +100,14 @@ class OpenAiStream(
         }
         val delta = choice.optJSONObject("delta") ?: return
 
-        delta.optString("content").takeIf { it.isNotEmpty() }?.let { piece ->
-            text.append(piece)
-            onDelta(piece)
+        // `optString` renders a JSON null as the literal "null"; deepseek-flash sends such
+        // chunks between tool calls, and appending them turns the whole answer into nulls.
+        if (delta.has("content") && !delta.isNull("content")) {
+            val piece = delta.optString("content")
+            if (piece.isNotEmpty()) {
+                text.append(piece)
+                onDelta(piece)
+            }
         }
 
         val toolCalls = delta.optJSONArray("tool_calls") ?: return

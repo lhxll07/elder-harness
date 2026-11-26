@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-01",
+  "submission_folder": "docs/aic-2026/提交-省赛/AIC-2026-86471901_能工智人_算法创新赛_AI+软件创新",
+  "archive": "docs/aic-2026/提交-省赛/AIC-2026-86471901_能工智人_算法创新赛_AI+软件创新.zip",
+  "archive_bytes": 134716595,
+  "archive_sha256": "96595cc8687837ab422f6566eea46b1833dfa256322f5e20ef19083b79fa6cbb",
+  "payload_files": 13,
+  "zip_entries": 14,
+  "archive_crc_verified": true,
+  "manifests_verified": true,
+  "pdf_copies_identical": true,
+  "pdfs": {
+    "佐证材料": {
+      "pages": 14,
+      "bytes": 504859,
+      "sha256": "3362faee9c319be9166334e72410e10b091dc890380675d1686aa04c29c6c2be"
+    },
+    "答辩ppt": {
+      "pages": 17,
+      "bytes": 18230016,
+      "sha256": "dc654b9a310ab2d9103448c1b5c49668b64eef039d27e7e3d9ab5c4f889b91b7"
+    },
+    "技术报告": {
+      "pages": 84,
+      "bytes": 4510360,
+      "sha256": "50bbde094db8286527f459b540bf036eaae25a87d28ac1ebfa0e541218534a82"
+    },
+    "评审使用与操作说明": {
+      "pages": 3,
+      "bytes": 317906,
+      "sha256": "d0dd4b4adf59998c621c3b51e6c07005889a67b1cc57db8cb281bd3523475b5d"
+    }
+  },
+  "user_trial": {
+    "participants": 20,
+    "ratings": {
+      "有帮助": 17,
+      "没什么用": 2,
+      "还不如不用": 1
+    },
+    "independent_interactions": {
+      "发起任务": 16,
+      "理解状态": 7,
+      "一键停止": 15,
+      "断点续办": 5,
+      "找家人帮忙": 16
+    },
+    "raw_records_unchanged": true
+  },
+  "runtime_artifacts_unchanged": true,
+  "source_package": {
+    "files": 140,
+    "includes_tests": true,
+    "core_tests": "250 tests / 27 classes / 0 failures, run from the extracted package",
+    "sha256": "f0971e9711dec0be1dddbb04cde84c0b1f8f935a69afac27620b940112bda8aa"
+  },
+  "external_submission": "由队长在报名系统完成",
+  "source_and_document_consistency_verified": true,
+  "content_audit": {
+    "passed": true,
+    "document_and_archive_scan_errors": 0,
+    "authoring_texts_checked": 592,
+    "unique_pdf_files_checked": 58
+  },
+  "guide_consistency": {
+    "shared_content_source": "docs/aic-2026/guide/content.json",
+    "pdf_markdown_content_verified": true,
+    "text_fragments_checked": 68,
+    "markdown_sha256": "5fcd1633e61d4ad8565a04469e17d8f54c2aab69d47821e1ba844119ecdeec49",
+    "recommended_api_root": "https://api.deepseek.com",
+    "recommended_model": "deepseek-flash",
+    "visual_review_passed": true,
+    "embedded_fonts_verified": true
+  },
+  "technical_report_filename": "AIC-2026-86471901_能工智人_算法创新赛_AI+软件创新_技术报告.pdf",
+  "revision_note": "2026-11-01 15:39 重出：技术报告 84 页（删 7 处重复图题注、16 张生成图统一为答辩同色板、按官方模板去掉封面页码并从目录页起算 1、落款统一为 2026-10-31）；佐证材料 evidence-editorial 版（14 页）；ZIP 用 Python zipfile 重打包。"
+}

@@ -26,6 +26,7 @@ class Speaker(private val app: HotlineApp) {
     private var engine: TextToSpeech? = null
     private var ready = false
     private var pending: String? = null
+    private var pendingForce = false
 
     /** Engines already attempted, so a failure moves on instead of looping. */
     private val triedEngines = mutableSetOf<String>()
@@ -60,6 +61,9 @@ class Speaker(private val app: HotlineApp) {
     private var lastSpokenAt: Long = 0L
     private val dedupeWindowMs = 3_000L
     private var utteranceSerial = 0
+
+    /** Lines just spoken aloud, newest last. The microphone can hear the phone's own speaker. */
+    private val echoHistory = ArrayDeque<Pair<String, Long>>()
 
     /** Fallback so a ROM that forgets onDone cannot leave the UI stuck on "speaking" forever. */
     private val handler = Handler(Looper.getMainLooper())
@@ -118,7 +122,12 @@ class Speaker(private val app: HotlineApp) {
                 }
             })
             LoopLog.event("[speak] 使用引擎：$engineName")
-            pending?.let { text -> pending = null; speakNow(text) }
+            pending?.let { text ->
+                pending = null
+                val force = pendingForce
+                pendingForce = false
+                speakNow(text, force)
+            }
             return
         }
 
@@ -141,7 +150,7 @@ class Speaker(private val app: HotlineApp) {
     }.getOrDefault(emptyList())
 
     /** Speaks [text], replacing whatever was being said: the newest news is the relevant one. */
-    fun say(text: String) {
+    fun say(text: String, force: Boolean = false) {
         // 老人是"听"这句话的：模型输出的 Markdown 记号读出来只是噪音
         //（真机上曾把「**取件码：30-1-4006**」连星号一起念）。剥离放在这里，
         // 所有播报路径（进度、结论、提问、家人留言）一次性受益。
@@ -152,12 +161,21 @@ class Speaker(private val app: HotlineApp) {
         if (!ready) {
             // The engine takes a moment to come up; keep the latest line and speak it when it does.
             pending = spoken
+            pendingForce = pendingForce || force
             return
         }
-        speakNow(spoken)
+        speakNow(spoken, force)
     }
 
-    private fun speakNow(text: String) {
+    /**
+     * Repeats a line because the person asked to hear it again.
+     *
+     * [say] dedupes near-identical automatic repeats, which is right for the loop but wrong for a
+     * deliberate "再念一遍" — that request must never be swallowed.
+     */
+    fun replay(text: String) = say(text, force = true)
+
+    private fun speakNow(text: String, force: Boolean = false) {
         // Quotes and brackets are for reading; spoken aloud they are just noise.
         val clean = text
             .replace(Regex("[\\p{So}\\p{Cn}]"), "")
@@ -168,12 +186,13 @@ class Speaker(private val app: HotlineApp) {
         // 长结论只念要点，其余请老人看屏幕。原先的 take(240) 会把句子砍在半截，
         // 而被砍掉的往往正是关键信息（取件码、车次）。策略在 core 的 [SpokenSummary]。
         val now = System.currentTimeMillis()
-        if (clean == lastSpokenText && now - lastSpokenAt < dedupeWindowMs) {
+        if (!force && clean == lastSpokenText && now - lastSpokenAt < dedupeWindowMs) {
             LoopLog.event("[speak] 同一条内容刚念过，跳过重复播报")
             return
         }
         lastSpokenText = clean
         lastSpokenAt = now
+        rememberSpoken(clean)
 
         val toSpeak = SpokenSummary.of(clean)
         if (toSpeak.length < clean.length) {
@@ -211,6 +230,30 @@ class Speaker(private val app: HotlineApp) {
         onSpeakingChanged?.invoke(speaking)
     }
 
+    /**
+     * What was spoken in the last [windowMs], newest last.
+     *
+     * Fed to [com.yinling.core.EchoGuard] before a recognised sentence is treated as an instruction:
+     * on this phone's hardware the recogniser can return the assistant's own line as if the person
+     * had said it, which would stop the running task and start a nonsense one.
+     */
+    fun recentSpeech(windowMs: Long = ECHO_WINDOW_MS): List<String> = synchronized(echoHistory) {
+        val cutoff = System.currentTimeMillis() - windowMs
+        while (echoHistory.isNotEmpty() && echoHistory.first().second < cutoff) echoHistory.removeFirst()
+        echoHistory.map { it.first }
+    }
+
+    private fun rememberSpoken(text: String) {
+        val now = System.currentTimeMillis()
+        synchronized(echoHistory) {
+            echoHistory.addLast(text to now)
+            while (echoHistory.size > ECHO_HISTORY_SIZE) echoHistory.removeFirst()
+            while (echoHistory.isNotEmpty() && now - echoHistory.first().second > ECHO_WINDOW_MS) {
+                echoHistory.removeFirst()
+            }
+        }
+    }
+
     /** For the settings screen: whether this phone can speak at all. */
     fun status(): String = when {
         ready -> "可用（引擎：$engineName）"
@@ -221,6 +264,10 @@ class Speaker(private val app: HotlineApp) {
     private companion object {
         /** Longest reasonable line is 240 characters; 90s is a generous callback fallback. */
         const val MAX_SPEAK_MS = 90_000L
+
+        /** How far back [recentSpeech] looks: long enough to cover a line plus the recogniser's lag. */
+        const val ECHO_WINDOW_MS = 20_000L
+        const val ECHO_HISTORY_SIZE = 12
     }
 
     fun stop() {

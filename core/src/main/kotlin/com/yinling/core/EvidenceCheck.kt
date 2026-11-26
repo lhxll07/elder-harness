@@ -90,6 +90,7 @@ object EvidenceCheck {
         val total: Boolean,
         val observation: Int,
         val app: String?,
+        val record: String?,
     )
 
     private val NEGATION_CHARS = setOf('未', '没', '不', '无', '非', '待', '欠', '否', '反', '拒', '免')
@@ -144,6 +145,20 @@ object EvidenceCheck {
     }
 
     private fun checkQuantity(quantity: Quantity, facts: List<Fact>, typed: List<Fact>): OutcomeVerdict? {
+        // An identifier names a record; seeing another train later does not invalidate this one.
+        if (quantity.kind == ValueKind.IDENTIFIER && facts.any {
+                it.kind == ValueKind.IDENTIFIER && it.value == quantity.value
+            }) return null
+        if (quantity.record != null && quantity.kind == ValueKind.TIME) {
+            val related = facts.filter { it.record == quantity.record && it.kind == quantity.kind &&
+                (quantity.unit == null || it.unit == quantity.unit) }
+            if (related.isNotEmpty()) {
+                return if (!crossAppDisagreement(related) && quantity.value in newestValues(related)) null
+                else OutcomeVerdict.Unverified("结论中${quantity.record}的数值与该条记录不一致", EvidenceGap.CONTRADICTED)
+            }
+            // A time from another train must not fill in the missing record.
+            return OutcomeVerdict.Unverified("没有读到${quantity.record}对应的${quantity.raw}", EvidenceGap.WORLD_UNOBSERVED)
+        }
         if (quantity.total) {
             val candidates = facts.filter { it.total && it.unit == quantity.unit }
             if (candidates.isEmpty()) {
@@ -190,6 +205,7 @@ object EvidenceCheck {
             ValueKind.TIME -> "时间"
             ValueKind.DATE -> "日期"
             ValueKind.NUMBER -> "数字"
+            ValueKind.IDENTIFIER -> "编号"
         }
         // "Never seen" and "seen, but not in the newest observation" are different findings, and the
         // old text claimed the first for both. On the real device the model reported tomorrow's date
@@ -251,8 +267,8 @@ object EvidenceCheck {
     }
 
     private fun factsIn(line: String, observation: Int, app: String?): List<Fact> =
-        Lexicon.valuesIn(line).map { token ->
-            Fact(token.kind, token.canonical, token.raw, token.unit, token.field, token.total, observation, app)
+        Lexicon.valuesIn(Lexicon.fold(line)).map { token ->
+            Fact(token.kind, token.canonical, token.raw, token.unit, token.field, token.total, observation, app, token.record)
         }
 
     /**
@@ -298,6 +314,12 @@ object EvidenceCheck {
      * has to be the page's own number, not a digit buried inside a date or a code.
      */
     private fun containsCitation(node: String, citation: String): Boolean {
+        val identifier = Lexicon.valuesIn(Lexicon.fold(citation)).singleOrNull()?.takeIf {
+            it.kind == ValueKind.IDENTIFIER && it.raw == citation
+        }
+        if (identifier != null) return Lexicon.valuesIn(Lexicon.fold(node)).any {
+            it.kind == ValueKind.IDENTIFIER && it.canonical == identifier.canonical
+        }
         if (citation.all(Char::isDigit)) {
             return Lexicon.NUMBER.findAll(node).any { it.value == citation }
         }

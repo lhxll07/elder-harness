@@ -36,7 +36,7 @@ internal fun DeviceSettings(session: SessionController, refreshKey: Int) {
     var speakerVersion by remember { mutableIntStateOf(0) }
     val speakerState = remember(refreshKey, speakerVersion) { session.speakerStatus() }
     SettingsSection("语音播报", description = "开关立即生效；播报依赖手机的文字转语音引擎，和服务端语音识别不同。") {
-        SettingsToggle("读出接线员的话", speakerState, speak) {
+        SettingsToggle("读出助手的话", speakerState, speak) {
             speak = it
             session.speakerEnabled = it
             session.tryPrepareSpeaker()
@@ -46,6 +46,20 @@ internal fun DeviceSettings(session: SessionController, refreshKey: Int) {
             Text("打开系统文字转语音设置")
         }
         TextButton(onClick = { session.tryPrepareSpeaker(); speakerVersion++ }) { Text("重新检查语音引擎") }
+    }
+    var autoListen by remember { mutableStateOf(session.autoListen) }
+    SettingsSection(
+        "语音识别",
+        description = "说完一句自动停止并识别。这台手机容易把扬声器里的播报误听成指令，默认不自动重开麦克风。",
+    ) {
+        SettingsToggle(
+            "连续对话（自动重新开麦）",
+            if (autoListen) "识别后麦克风保持打开，可以直接接话或打断播报" else "每次识别后自动关麦；要说话时再点一下话筒",
+            autoListen,
+        ) {
+            autoListen = it
+            session.autoListen = it
+        }
     }
     KeepAliveSection(refreshKey)
     PeaceSection(refreshKey)
@@ -67,7 +81,7 @@ private fun KeepAliveSection(refreshKey: Int) {
     val good = Color(0xFF087E75)
     val bad = Color(0xFFC46A14)
 
-    SettingsSection("手机常驻", description = "这些权限影响服务是否可用；即使全都开启，也不能保证全天候在线。") {
+    SettingsSection("后台运行与权限", description = "这些系统权限决定助手能否在您没打开应用时继续工作；即使全都开启，也不能保证一直在线。") {
 
         Text(
             when {

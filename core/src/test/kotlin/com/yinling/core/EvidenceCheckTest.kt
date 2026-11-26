@@ -13,6 +13,42 @@ import kotlin.test.assertTrue
  * count, a quote inside a word that reverses it).
  */
 class EvidenceCheckTest {
+    @Test
+    fun `IP addresses and versions are not calendar dates`() {
+        val claim = ClaimReader.read("照片显示连接127.0.0.1:54321失败，版本1.2.41")
+        assertTrue(claim.quantities.none { it.kind == ValueKind.DATE })
+        assertTrue(ClaimReader.read("日期2026年2月30日").quantities.none { it.kind == ValueKind.DATE })
+        assertTrue(ClaimReader.read("2026年10月27日和10月28日").quantities.count { it.kind == ValueKind.DATE } == 2)
+    }
+
+    @Test
+    fun `spaced train identifiers keep their prefix and survive later list pages`() {
+        val ledger = EvidenceLedger(listOf(
+            Observation(app = "rail", texts = listOf("G 3 5 0 8次列车10点9分从长春西出发")),
+            Observation(app = "rail", texts = listOf("G106次列车12:30出发")),
+        ))
+        assertIs<OutcomeVerdict.Supported>(EvidenceCheck.check(ClaimReader.read("车次G3508"), ledger))
+        assertIs<OutcomeVerdict.Unverified>(EvidenceCheck.check(ClaimReader.read("车次D3508"), ledger))
+        assertIs<OutcomeVerdict.Unverified>(check("车次G3508", "3", "5", "0", "8"))
+        assertIs<OutcomeVerdict.Supported>(check("页面显示「G3508」", "G 3 5 0 8次列车"))
+    }
+
+    @Test
+    fun `page clocks and full width values use the same normalization as claims`() {
+        assertIs<OutcomeVerdict.Supported>(check("出发时间是10:09", "出发时间：10点9分"))
+        assertIs<OutcomeVerdict.Supported>(check("余额是13.5元", "余额：１３.５元"))
+    }
+
+    @Test
+    fun `a later train page does not invalidate an earlier trains own times`() {
+        val ledger = EvidenceLedger(listOf(
+            Observation(app = "rail", texts = listOf("G 3 5 0 8次列车10点9分从长春西出发,15点2分到达北京朝阳")),
+            Observation(app = "rail", texts = listOf("G106次列车12:30出发，16:40到达")),
+        ))
+        assertIs<OutcomeVerdict.Supported>(EvidenceCheck.check(ClaimReader.read("G3508次10:09出发，15:02到达"), ledger))
+        assertIs<OutcomeVerdict.Unverified>(EvidenceCheck.check(ClaimReader.read("G3508次12:30出发"), ledger))
+    }
+
 
     private fun ledgerOf(vararg lines: String) = EvidenceLedger(listOf(Observation(app = "app", revision = "r1", texts = lines.toList())))
 

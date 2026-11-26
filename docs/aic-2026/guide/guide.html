@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>银龄智办评审使用与操作说明</title><link rel="stylesheet" href="guide.css"></head><body><article class="sheet page-1" aria-label="第1页">
+ <div class="page-decoration" aria-hidden="true"></div>
+ <header><span>银龄智办</span><span>2026 AIC / AI+软件创新</span></header>
+ <div class="kicker"><span>01</span>安装与配置</div>
+ <h1>先安装，再连接 DeepSeek</h1>
+ <p class="intro">推荐使用 DeepSeek 官方 API。完成模型与手机权限配置后，即可从首页发起任务。</p>
+ <main><section class="block step"><div class="block-heading"><span class="step-number">01</span><h2>安装评审应用</h2></div><p>在 Android 8.0 及以上手机安装随附的评审版 APK，桌面名称为“银龄智办”，版本为 0.1.0。已有同名应用且签名不同的手机，先保留所需数据，再完成版本替换。</p></section><section class="block model"><div class="block-heading"><span class="step-number">02</span><h2>填写推荐模型配置</h2></div><p>打开“家人设置 → 模型与隐私”，依次填写以下三项，点击“保存模型设置”。</p><dl><div><dt>模型服务地址</dt><dd>https://api.deepseek.com</dd></div><div><dt>模型名称</dt><dd>deepseek-flash</dd></div><div><dt>访问密钥</dt><dd>在 DeepSeek 开放平台创建的 API Key</dd></div></dl><p class="links"><a href="https://platform.deepseek.com/">DeepSeek 开放平台 ↗</a><a href="https://api-docs.deepseek.com/">官方 API 文档 ↗</a></p><p class="note">地址填写上表中的 API 根地址；应用会自动补齐请求路径。页面文字由模型处理，API 用量按 DeepSeek 账户计费。</p></section><section class="block step"><div class="block-heading"><span class="step-number">03</span><h2>完成手机权限配置</h2></div><p>进入“家人设置 → 语音与手机常驻”，开启无障碍服务，确认显示“运行中”；按系统引导开启悬浮窗、通知、电池白名单与自启动。需要语音输入时，允许麦克风权限。</p></section><section class="block callout"><div class="block-heading"><h2>准备好后，发起第一项任务</h2></div><p>在“高级调试”关闭“演示自动确认”，返回首页，通过“打字”输入“现在几点了”。系统呈现结果后，可继续尝试查询快递、调整字号等日常任务。</p><p class="note">推荐的 deepseek-flash 支持图片输入。需要读取无文字标签的页面时，可在“模型与隐私”开启“允许屏幕图像出网”，授权按需发送截图。</p></section></main>
+ <footer><span>能工智人 · AIC-2026-86471901</span><span>使用与操作说明 <b>01</b><i>/</i>03</span></footer>
+ </article><article class="sheet page-2" aria-label="第2页">
+ <div class="page-decoration" aria-hidden="true"></div>
+ <header><span>银龄智办</span><span>2026 AIC / AI+软件创新</span></header>
+ <div class="kicker"><span>02</span>任务与协作</div>
+ <h1>把每一步，都接得清楚</h1>
+ <p class="intro">从发起到结果确认，手机端呈现办理进展；需要家人帮助时，通过网页继续沟通。</p>
+ <main><section class="block steps"><div class="block-heading"><h2>手机上的四个常用操作</h2></div><ol><li><strong>发起</strong><span>点击“打字”输入需求，或点击首页圆钮说话。首次使用其他应用时，按提示确认打开。</span></li><li><strong>停止</strong><span>点击“停下来”中止当前任务。付款、发送、身份验证等关键步骤由本人完成。</span></li><li><strong>接续</strong><span>返回首页，点击“接着办这件事”，恢复上次任务，并根据当前页面继续办理。</span></li><li><strong>确认</strong><span>查看结果卡、业务页面与下一步提示；系统会分别呈现已办好、需要本人操作和待核对等状态。</span></li></ol></section><section class="block section"><div class="block-heading"><h2>连接亲友网页</h2></div><p>先按第 3 页启动亲友服务，再进入“家人设置 → 家人与求助”完成配对。</p><ol><li><strong>连接服务</strong><span>填写“守护圈服务地址”，点击“连接并创建守护圈”。本机 USB 联调填写 http://127.0.0.1:8787。</span></li><li><strong>邀请家人</strong><span>在手机生成“家人”身份的邀请码，把网页地址与邀请码交给家人。在浏览器打开亲友网页，输入邀请码加入。</span></li><li><strong>求助与留言</strong><span>从手机发起一条测试求助，在网页查看并认领，再发送留言。手机展示留言后可查看“已到手机”回执，确认阅读后可查看“已读”。</span></li></ol></section><section class="block addresses"><div class="block-heading"><h2>本机联调地址</h2></div><dl><div><dt>手机端服务地址</dt><dd>http://127.0.0.1:8787</dd></div><div><dt>电脑端亲友网页</dt><dd>http://127.0.0.1:8787/family</dd></div></dl><p class="note">两项地址用于 USB 连接的手机与同一台电脑。跨设备使用时，填写双方可访问的 HTTPS 服务地址，并在部署时配置 HOTLINE_ENROLLMENT_TOKEN。</p></section><section class="block callout"><div class="block-heading"><h2>协作进展，按回执查看</h2></div><p>求助登记、家人认领、留言到达手机和老人已读会分别记录。短信或推送通过服务端通知中继配置，通知状态可在记录中查看。</p></section></main>
+ <footer><span>能工智人 · AIC-2026-86471901</span><span>使用与操作说明 <b>02</b><i>/</i>03</span></footer>
+ </article><article class="sheet page-3" aria-label="第3页">
+ <div class="page-decoration" aria-hidden="true"></div>
+ <header><span>银龄智办</span><span>2026 AIC / AI+软件创新</span></header>
+ <div class="kicker"><span>03</span>部署与检查</div>
+ <h1>服务启动，操作即有入口</h1>
+ <p class="intro">亲友服务与语音识别按需启用；评审版 APK 可直接安装，源码可独立构建。</p>
+ <main><section class="block code"><div class="block-heading"><h2>启动亲友服务</h2></div><p>解压随附源码 ZIP，在解压目录准备 Python 3 环境并执行：</p><pre><code>cd server
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8787</code></pre></section><section class="block code"><div class="block-heading"><h2>连接本机评审手机</h2></div><p>开启 USB 调试并连接同一台电脑，在电脑终端执行：</p><pre><code>adb reverse tcp:8787 tcp:8787</code></pre></section><section class="block speech"><div class="block-heading"><h2>启用语音输入与播报</h2></div><p>语音输入：在 server/.env 填写 XFYUN_APP_ID、XFYUN_API_KEY、XFYUN_API_SECRET，重启服务并连接手机。语音播报：在“语音与手机常驻”开启“读出接线员的话”，选择可用的系统文字转语音引擎。文字输入可直接发起任务。</p></section><section class="block code"><div class="block-heading"><h2>从源码构建 APK</h2></div><p>准备 JDK 17、Android SDK 35 及 Gradle 依赖，在源码解压目录执行：</p><pre><code>./gradlew :app:assembleDebug</code></pre><p class="note">安装包输出位置：app/build/outputs/apk/debug/app-debug.apk。源码包包含 app、core 运行模块与亲友服务。</p></section><section class="block checks"><div class="block-heading"><h2>遇到问题，按入口检查</h2></div><dl><div><dt>模型没有响应</dt><dd>核对 DeepSeek 服务地址、deepseek-flash、API Key、网络与账户额度；保存后重新发起任务。</dd></div><div><dt>页面无法读取</dt><dd>进入“语音与手机常驻”，确认无障碍服务显示“运行中”，再回到目标应用。</dd></div><div><dt>语音输入不可用</dt><dd>核对手机麦克风权限、亲友服务连接与讯飞凭证；也可通过“打字”继续操作。</dd></div><div><dt>亲友网页打不开</dt><dd>检查服务进程、8787 端口与 adb reverse；跨设备使用时，核对 HTTPS 地址和网络可达性。</dd></div></dl></section></main>
+ <footer><span>能工智人 · AIC-2026-86471901</span><span>使用与操作说明 <b>03</b><i>/</i>03</span></footer>
+ </article></body></html>

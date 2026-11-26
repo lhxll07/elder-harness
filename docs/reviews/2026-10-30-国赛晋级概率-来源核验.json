@@ -1,0 +1,156 @@
+{
+  "as_of_date": "2026-10-30",
+  "timezone": "Asia/Shanghai",
+  "user_confirmed": {
+    "xinjiang_all_tracks_total_teams": 126,
+    "highest_student_degree": "undergraduate"
+  },
+  "estimated_event": "Valid on-time submission receives Xinjiang AI+software undergraduate group first/second prize and national advancement recommendation",
+  "subjective_point_estimate": 0.65,
+  "subjective_judgment_range": [
+    0.5,
+    0.75
+  ],
+  "statistical_confidence_interval": false,
+  "calibrated_against_opponent_scores": false,
+  "official_quota_upper_bounds": {
+    "first": 0.15,
+    "second": 0.25,
+    "advancement": 0.4
+  },
+  "quota_examples": [
+    {
+      "n": 10,
+      "first_max": 1,
+      "second_max": 2,
+      "advancement_max": 3
+    },
+    {
+      "n": 15,
+      "first_max": 2,
+      "second_max": 3,
+      "advancement_max": 5
+    },
+    {
+      "n": 20,
+      "first_max": 3,
+      "second_max": 5,
+      "advancement_max": 8
+    },
+    {
+      "n": 25,
+      "first_max": 3,
+      "second_max": 6,
+      "advancement_max": 9
+    },
+    {
+      "n": 30,
+      "first_max": 4,
+      "second_max": 7,
+      "advancement_max": 11
+    },
+    {
+      "n": 40,
+      "first_max": 6,
+      "second_max": 10,
+      "advancement_max": 16
+    },
+    {
+      "n": 126,
+      "first_max": 18,
+      "second_max": 31,
+      "advancement_max": 49
+    }
+  ],
+  "historical_2025_all_tracks": {
+    "registered_teams": 19114,
+    "advanced_teams": 5602,
+    "ratio": 0.29308360364131003,
+    "comparable_to_2026_xinjiang_software": false
+  },
+  "historical_2025_software_award_counts": {
+    "智能软件创新-本专生组": {
+      "国赛一等奖": 12,
+      "国赛二等奖": 20,
+      "国赛三等奖": 24
+    },
+    "智能软件创新-研究生组": {
+      "国赛一等奖": 2,
+      "国赛二等奖": 4,
+      "国赛三等奖": 5
+    }
+  },
+  "official_sources": [
+    {
+      "url": "https://www.aicomp.cn/bylaws",
+      "http_status": 200,
+      "snapshot_html_sha256": "96c75105bd1c36ed6f6344fd50dd7e57eafdc45c0f712f509d42e4fd460d4a51"
+    },
+    {
+      "url": "https://www.aicomp.cn/notice/notice-1/3674.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "2aab928c4f78ffcd3b1854332c8db09c3d4b4b7312f2259bcd6e976bf42aed1d"
+    },
+    {
+      "url": "https://www.aicomp.cn/notice/notice-2/notice-210/5238.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "9bd8215e1290339f3be9e3740c55bbeff2e04772edf3126adec3ba9b31fe3917"
+    },
+    {
+      "url": "https://www.aicomp.cn/notice/notice-1/5503.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "d3e5e695e425dcd7ad43d3411581d1f842cffe0e690f8542eb66ef05ed54d060"
+    },
+    {
+      "url": "https://www.aicomp.cn/tracks/tracks-2/3792.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "b1390768cc5e7ac17ad00dfbaf0760910f3130b3e8154d9c42a234d3b670e766"
+    },
+    {
+      "url": "https://www.aicomp.cn/tracks/tracks-2/3775.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "2d46e9308093833cc3ad2d36d17c264f8d24f2736e11ccfa667e859341c8025e"
+    },
+    {
+      "url": "https://www.aicomp.cn/news/3441.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "6dca9314023e93c866ca719d44acbd82d27e34e18e811e1c5324e718de8741e8"
+    },
+    {
+      "url": "https://www.aicomp.cn/notice/notice-4/3364.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "20d5ec9738660b3e67ce70676e9ee64f8774265f661eda5400ecba48cb0b9011"
+    },
+    {
+      "url": "https://www.aicomp.cn/notice/456.html",
+      "http_status": 200,
+      "snapshot_html_sha256": "6d146a238baf5304effb50f63f6257902d39fab515ae81e1ff59c4e8081fe087"
+    }
+  ],
+  "search_limitations": [
+    "Bing returned no relevant results for searched phrases",
+    "Google timed out",
+    "Baidu did not return extractable text",
+    "Sogou returned some school news but further search requested verification; no attempt was made to bypass it",
+    "No verified 2026 Xinjiang software undergraduate roster, effective-entry count, opponent materials, or score distribution was found"
+  ],
+  "proposal_edited": false,
+  "official_pdf_sources": [
+    {
+      "url": "https://www.aicomp.cn/wp-content/uploads/2026/05/2026AIC算法创新赛赛题规则汇总260506-1.pdf",
+      "sha256": "6974f2163f1b2e56999d57e602f8381f6fba2faca0a417d19699e29333b4bff8",
+      "bytes": 458329
+    },
+    {
+      "url": "https://www.aicomp.cn/wp-content/uploads/2025/12/第七届全球校园人工智能算法精英大赛总决赛（算法创新赛道）拟获奖名单.pdf",
+      "sha256": "05a8532236958064fbeb42651c6c2873226bcee0746384b985744b27e16d135d",
+      "bytes": 676313
+    },
+    {
+      "url": "https://www.aicomp.cn/wp-content/uploads/2026/10/附件2第八届AIC各赛区未成赛赛题一览表.pdf",
+      "sha256": "a0f092f1328c8bd56fa8f36d5616c0776081a3d9c012468b6303ea47be0689e5",
+      "bytes": 213989
+    }
+  ],
+  "proposal_hashes_verified_unchanged": true
+}

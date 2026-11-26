@@ -2069,7 +2069,7 @@ fun main() = runBlocking {
             CloudPlanner.INSTRUCTIONS, Logging(), renderScreen = { PhoneToolCatalog.render(it) },
         )
         val outcome = loop.start("查取件码")
-        val asked = loop.conversation.filter { it.content.contains("还有本次没有试过的控件") }
+        val asked = loop.conversation.filter { it.content.contains("这一页尚未试过的控件仅供定位参考") }
         check("有没试过的控件时给一次有界重试", asked.size == 1)
         check("重试提示点名了没试过的控件", asked.firstOrNull()?.content?.contains("[e2]") == true)
         check("重试提示不重复已经试过的控件", asked.firstOrNull()?.content?.contains("[e1]") == false)
@@ -2117,7 +2117,7 @@ fun main() = runBlocking {
         check("看不清（PERCEPTUAL_BLIND）时不重试", turn == 1)
         check(
             "也不提示去试没试过的控件",
-            loop.conversation.none { it.content.contains("还有本次没有试过的控件") },
+            loop.conversation.none { it.content.contains("这一页尚未试过的控件仅供定位参考") },
         )
     }
 

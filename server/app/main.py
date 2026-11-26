@@ -268,12 +268,15 @@ async def transcribe(
         raise HTTPException(status_code=429, detail="本设备今日语音额度已用完")
     if not db.consume_quota("server", "speech-total", SPEECH_TOTAL_SECONDS, 86400, seconds):
         raise HTTPException(status_code=429, detail="服务今日语音总额度已用完")
+    started = time.monotonic()
     try:
         text = await speech.transcribe(pcm, keyterms=[device["elder_name"]] if device["elder_name"] else None)
     except speech.SpeechError as error:
-        log.warning("[speech] device=%s failed=%s", device["id"], type(error).__name__)
+        elapsed_ms = int((time.monotonic() - started) * 1000)
+        log.warning("[speech] device=%s failed=%s elapsed_ms=%d", device["id"], type(error).__name__, elapsed_ms)
         raise HTTPException(status_code=503, detail=str(error)) from error
-    log.info("[speech] device=%s bytes=%d chars=%d", device["id"], len(pcm), len(text))
+    elapsed_ms = int((time.monotonic() - started) * 1000)
+    log.info("[speech] device=%s bytes=%d chars=%d elapsed_ms=%d", device["id"], len(pcm), len(text), elapsed_ms)
     return {"text": text}
 
 

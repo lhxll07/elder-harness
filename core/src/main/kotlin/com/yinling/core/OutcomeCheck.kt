@@ -25,7 +25,15 @@ data class ExecutedCall(
  */
 sealed interface OutcomeVerdict {
     object Supported : OutcomeVerdict
-    data class Unsupported(val reason: String) : OutcomeVerdict
+    /**
+     * [judgmentNeeded] marks a refusal the rules cannot decide on their own: the sentence may be a
+     * page fact ("已发货") rather than a claim that the assistant did something. The caller then asks
+     * the reviewer model what the sentence means, instead of a keyword list deciding it.
+     */
+    data class Unsupported(
+        val reason: String,
+        val judgmentNeeded: Boolean = false,
+    ) : OutcomeVerdict
     data class Unverified(
         val reason: String,
         val gap: EvidenceGap = EvidenceGap.WORLD_UNOBSERVED,
@@ -57,6 +65,8 @@ enum class EvidenceGap {
     CONTRADICTED,
     SELF_TYPED,
     REVIEW_FAILED,
+    /** A person performed the action; retrying an agent action cannot verify it. */
+    PERSON_ACTION,
 }
 
 /**
@@ -85,8 +95,15 @@ object OutcomeCheck {
         val successful = actions.filter { it.success }
 
         if (claim.effects.any { !it.locallyVerifiable }) {
+            if (Regex("由您(?:本人)?|您(?:本人|自己)").containsMatchIn(claim.normalized)) {
+                return OutcomeVerdict.Unverified(
+                    "这一步由您本人操作，助手的执行记录不能确认发送、支付或提交结果，请在原页面核对",
+                    EvidenceGap.PERSON_ACTION,
+                )
+            }
             return OutcomeVerdict.Unsupported(
                 "执行记录无法核验发送、支付、提交、删除这类对外或不可逆的效果，输入文字不等于已经完成这些操作",
+                judgmentNeeded = true,
             )
         }
         val typed = successful.filter { it.tool in ManualActionPolicy.textTools }.map { it.argument }

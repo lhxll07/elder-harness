@@ -1,0 +1,8 @@
+银龄智办 · 17页答辩
+
+打开 index.html 或 cover.html 开始演示。
+左右方向键翻页，F 切换全屏。
+保持 HTML、CSS、JS 与 assets 文件夹的相对位置，即可离线使用。
+
+修改页面文案：对应页 HTML。
+统一文字风格：refined.css。

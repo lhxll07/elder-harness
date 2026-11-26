@@ -4,6 +4,7 @@ import re
 import subprocess
 import unicodedata
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
@@ -118,7 +119,7 @@ def main():
         previews.append(preview)
         pdf_previews.append(pdf_preview)
         print(f"{page_name}: {'passed' if report['passed'] else 'FAILED'} (PDF, fonts, text, source image)")
-    aggregate = {"date": "2026-10-24", "pages": reports, "passed": all(report["passed"] for report in reports)}
+    aggregate = {"date": datetime.now().astimezone().date().isoformat(), "pages": reports, "passed": all(report["passed"] for report in reports)}
     report_path = DIRECTORY / "previews/full-deck-artifacts.json"
     report_path.write_text(json.dumps(aggregate, ensure_ascii=False, indent=2) + "\n")
     assert aggregate["passed"], f"Artifact checks failed; see {report_path}"

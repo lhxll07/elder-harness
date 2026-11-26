@@ -117,8 +117,13 @@ class AgentLoopReliabilityTest {
         var early = true
         val tools = object : AgentTools {
             override val catalog = PhoneToolCatalog.available(false)
-            override suspend fun observe() = if (early) page().copy(elements = emptyList(), labels = listOf("字体大小", "中号"))
-                else page().copy(app = "settings", elements = emptyList(), labels = listOf("显示与亮度"))
+            override suspend fun observe() = if (early) page().copy(
+                elements = emptyList(), labels = listOf("字体大小", "中号"),
+                systemValues = mapOf("font_scale" to "1.0"),
+            ) else page().copy(
+                app = "settings", elements = emptyList(), labels = listOf("显示与亮度"),
+                systemValues = mapOf("font_scale" to "1.15"),
+            )
             override suspend fun execute(call: ToolCall): ToolResult { early = false; return ToolResult(true, "ok") }
         }
         val loop = AgentLoop(planner { if (it == 0) AgentStep.Calls(listOf(ToolInvocation("wait", "wait", emptyMap())))

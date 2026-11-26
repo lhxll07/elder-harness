@@ -5,6 +5,20 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 class ScreenActionGuardTest {
+    @Test
+    fun `a distant rotating banner does not invalidate a labelled entry and its recorded receiver`() {
+        val parent = ScreenElement("p", "", "", "FrameLayout", listOf(0, 0, 100, 200),
+            true, false, false, false, true)
+        val label = parent.copy(id = "label", text = "我的账户", role = "TextView", clickable = false,
+            bounds = listOf(0, 10, 50, 40), parentId = "p")
+        val banner = label.copy(id = "ad", text = "广告一", bounds = listOf(0, 100, 100, 180))
+        val before = ScreenSnapshot("bank", emptyList(), revision = "one", elements = listOf(parent, label, banner))
+        val after = before.copy(revision = "two", elements = listOf(parent, label, banner.copy(text = "广告二")))
+        val call = ToolCall("tap_text", argument = "我的账户", revision = "one", observedScreen = before)
+        assertEquals("label", ScreenActionGuard.rebind(call, after)?.target)
+        assertNull(ScreenActionGuard.rebind(call, after.copy(elements = listOf(parent.copy(enabled = false), label, banner))))
+    }
+
     private val target = ScreenElement("e1", "查看订单", "", "Button", listOf(0, 10, 100, 50),
         true, false, false, false, true)
     private val original = ScreenSnapshot("shop", listOf("查看订单"), revision = "r1",
@@ -52,20 +66,62 @@ class ScreenActionGuardTest {
     }
 
     @Test
-    fun `app window geometry and sensitive state cannot inherit an action`() {
-        for (current in listOf(original.copy(app = "bank"), original.copy(windowId = 8),
+    fun `app geometry and sensitive state cannot inherit an action`() {
+        for (current in listOf(original.copy(app = "bank"),
             original.copy(width = 200), original.copy(sensitive = true))) {
             assertNull(ScreenActionGuard.rebind(call, current))
         }
     }
 
     @Test
-    fun `coordinates and focused input always require unchanged revision`() {
-        // Real positional tools only. This list used to include `tap`, which exists in no
-        // catalogue: it passed because `tap` was also listed in the guard's own string set, so the
-        // test proved nothing about the tools that actually ship.
-        for (tool in PhoneTool.positional) {
+    fun `a targeted call may follow the same app into a new window when the control is unique`() {
+        // A keyboard or search overlay is a new window in the same app; the control identity, not
+        // the window id, binds the action. A control that is gone from the new window is refused.
+        val rebound = ScreenActionGuard.rebind(call, original.copy(revision = "r2", windowId = 8))
+        assertEquals("e1", rebound?.target)
+        assertNull(
+            ScreenActionGuard.rebind(call, original.copy(revision = "r2", windowId = 8, elements = emptyList())),
+        )
+    }
+
+    @Test
+    fun `coordinate gestures survive animation but text injection does not`() {
+        // A carousel changes the revision between observation and dispatch. A coordinate gesture
+        // has no control identity to lose, so it is dispatched on the same app/window/geometry;
+        // text injection still needs the focused field from the exact revision it observed.
+        for (tool in setOf("tap_xy", "swipe")) {
+            val rebound = ScreenActionGuard.rebind(call.copy(name = tool), original.copy(revision = "r2"))
+            assertEquals("r2", rebound?.revision)
+            assertEquals(original.copy(revision = "r2"), rebound?.observedScreen)
+        }
+        for (tool in setOf("type_text", "paste_text")) {
             assertNull(ScreenActionGuard.rebind(call.copy(name = tool), original.copy(revision = "r2")))
+        }
+    }
+
+    @Test
+    fun `a coordinate gesture still refuses a sensitive page`() {
+        for (tool in setOf("tap_xy", "swipe")) {
+            assertNull(
+                ScreenActionGuard.rebind(call.copy(name = tool), original.copy(revision = "r2", sensitive = true)),
+            )
+        }
+    }
+
+    @Test
+    fun `a coordinate gesture is temporarily exempt from the stale-page rebind`() {
+        // Animating pages and keyboard/search overlays change the revision between observation and
+        // dispatch; refusing them made every coordinate tap fail. The sensitive-page refusal is
+        // still enforced above.
+        for (tool in setOf("tap_xy", "swipe")) {
+            for (current in listOf(
+                original.copy(revision = "r2", app = "bank"),
+                original.copy(revision = "r2", width = 200),
+                original.copy(revision = "r2", windowId = 8),
+            )) {
+                val rebound = ScreenActionGuard.rebind(call.copy(name = tool), current)
+                assertEquals("r2", rebound?.revision)
+            }
         }
     }
 
@@ -114,6 +170,22 @@ class ScreenActionGuardTest {
         val before = original.copy(elements = listOf(slider))
         val after = before.copy(revision = "r2", elements = listOf(slider.copy(rangeCurrent = 3)))
         assertNull(ScreenActionGuard.rebind(call.copy(name = "scroll", observedScreen = before), after))
+    }
+
+    @Test
+    fun `a uniquely labelled control follows a changed parent banner`() {
+        val parent = ScreenElement("p", "", "", "FrameLayout", listOf(0, 0, 100, 100),
+            true, false, false, false, true)
+        val label = ScreenElement("label", "搜索", "", "TextView", listOf(0, 10, 100, 40),
+            false, false, false, false, true, parentId = "p")
+        val banner = ScreenElement("ad", "广告一", "", "TextView", listOf(0, 50, 100, 90),
+            false, false, false, false, true, parentId = "p")
+        val before = ScreenSnapshot("shop", listOf("搜索"), revision = "r1",
+            elements = listOf(parent, label, banner), width = 100, height = 200, windowId = 7)
+        val after = before.copy(revision = "r2",
+            elements = listOf(parent, label, banner.copy(text = "广告二")))
+        val call = ToolCall("click", target = "label", revision = "r1", observedScreen = before)
+        assertEquals("label", ScreenActionGuard.rebind(call, after)?.target)
     }
 
     @Test

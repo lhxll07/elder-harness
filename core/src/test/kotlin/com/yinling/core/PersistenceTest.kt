@@ -52,6 +52,31 @@ class PersistenceTest {
     }
 
     @Test
+    fun `evidence observations survive a save and load`(): Unit {
+        val store = SessionStore(directory)
+        val observations = listOf(
+            Observation(
+                app = "com.taobao.taobao",
+                revision = "r1",
+                step = 2,
+                texts = listOf("已发货", "快递单号 SF123"),
+            ),
+            Observation(tool = "current_time", step = 3, texts = listOf("2026-11-16 21:04")),
+            Observation(
+                app = "com.android.settings",
+                revision = "r2",
+                step = 4,
+                source = EvidenceSource.SELF_TYPED,
+                texts = listOf("4006"),
+            ),
+        )
+        assertTrue(store.save(session().copy(observations = observations)))
+        val loaded = store.load("run-1")
+        assertNotNull(loaded)
+        assertEquals(observations, loaded.observations)
+    }
+
+    @Test
     fun `failed save preserves a resumable session and reports the error`(): Unit {
         val store = SessionStore(directory)
         assertTrue(store.save(session()))

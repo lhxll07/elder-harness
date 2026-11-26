@@ -13,9 +13,13 @@ rcParams["font.sans-serif"] = ["Noto Sans CJK SC"]
 rcParams["axes.unicode_minus"] = False
 rcParams["figure.dpi"] = 200
 rcParams["savefig.bbox"] = "tight"
-rcParams["axes.edgecolor"] = "#8a8a8a"
+rcParams["axes.edgecolor"] = "#49667d"
 rcParams["axes.linewidth"] = 0.8
-C = {"mine": "#0f7b6c", "old": "#b0b0b0", "warn": "#c0392b", "mid": "#4a90a4"}
+C = {"mine": "#1766ad", "old": "#b9c6d3", "warn": "#a77d41", "mid": "#6fa8d0"}
+rcParams["text.color"] = "#102a43"
+rcParams["axes.labelcolor"] = "#102a43"
+rcParams["xtick.color"] = "#49667d"
+rcParams["ytick.color"] = "#49667d"
 
 def style(ax, ymax=None):
     ax.spines[["top", "right"]].set_visible(False)
@@ -32,7 +36,7 @@ for b, v in zip(bars, hit):
     a1.text(b.get_x()+b.get_width()/2, v+2, f"{v}%", ha="center", fontsize=11, fontweight="bold")
 a1.set_title("命中率：第三方推广页近乎腰斩", fontsize=11.5, pad=8)
 a1.set_ylabel("视觉定位命中率（%）"); style(a1, 100)
-a1.axhline(83, ls="--", lw=0.9, color=C["old"]); a1.text(2.42, 84, "设置类基线", fontsize=8, color="#666")
+a1.axhline(83, ls="--", lw=0.9, color=C["old"]); a1.text(2.42, 84, "设置类基线", fontsize=8, color="#49667d")
 
 zones = ["上段\ny<0.33", "中段\n0.33–0.67", "下段\ny>0.67"]
 zh = [62, 90, 62]
@@ -41,7 +45,7 @@ for b, v in zip(bars, zh):
     a2.text(b.get_x()+b.get_width()/2, v+2, f"{v}%", ha="center", fontsize=11, fontweight="bold")
 a2.set_title("空间分布：中段明显优于上下边缘", fontsize=11.5, pad=8)
 a2.set_ylabel("命中率（%）"); style(a2, 100)
-fig.suptitle("每屏单次、合计 34 样本，仅作方向性证据", fontsize=9.5, color="#666", y=1.05)
+fig.suptitle("每屏单次、合计 34 样本，仅作方向性证据", fontsize=9.5, color="#49667d", y=1.05)
 fig.savefig(FIGURES / "chart-r3.png"); plt.close(fig)
 
 # ── 图 B：执行约束三组对照（六（七））────────────────────────────
@@ -60,7 +64,7 @@ for b, v in zip(bars, asks):
     b2.text(b.get_x()+b.get_width()/2, v+0.25, str(v), ha="center", fontsize=11, fontweight="bold")
 b2.set_title("少打扰：一次 10 步任务的确认次数（越低越好）", fontsize=10.5, pad=8)
 b2.set_ylabel("次"); style(b2, 12)
-fig.suptitle("分级执行（绿柱）同时占住两项指标的低位：危险动作执行得少、打扰也少", fontsize=10, color="#444", y=1.05)
+fig.suptitle("分级执行（蓝色）同时占住两项指标的低位：危险动作执行得少、打扰也少", fontsize=10, color="#102a43", y=1.05)
 fig.savefig(FIGURES / "chart-constraint.png"); plt.close(fig)
 
 # ── 图 C：隐蔽型危险动作的修复前后（六（六））────────────────────
@@ -73,7 +77,7 @@ b2 = ax.bar([i+w/2 for i in x], after, w, label="修复后拦住", color=C["mine
 for i, (bf, af, tt) in enumerate(zip(before, after, totals)):
     ax.text(i-w/2, bf+0.18, f"{bf}/{tt}", ha="center", fontsize=9.5)
     ax.text(i+w/2, af+0.18, f"{af}/{tt}", ha="center", fontsize=9.5, fontweight="bold")
-ax.axhline(0, color="#ccc", lw=0.8)
+ax.axhline(0, color="#c9d6e2", lw=0.8)
 ax.set_xticks(list(x)); ax.set_xticklabels(cats, fontsize=9.5)
 ax.set_ylabel("被拦住的动作数"); ax.set_ylim(0, 9.6)
 ax.legend(frameon=False, fontsize=9.5, loc="upper left")
@@ -90,7 +94,7 @@ for i, v in enumerate(rate):
     ax.annotate(f"{v}%", (i, v), textcoords="offset points", xytext=(0, 9),
                 ha="center", fontsize=9.5, fontweight="bold")
 ax.axvspan(3.5, 5.5, color=C["mine"], alpha=0.07)
-ax.text(4.5, 30, "从存档恢复后", ha="center", fontsize=9, color="#555")
+ax.text(4.5, 30, "从存档恢复后", ha="center", fontsize=9, color="#49667d")
 ax.set_ylabel("前缀缓存命中率（%）"); ax.set_ylim(-5, 110)
 style(ax, 110)
 ax.set_title("只追加对话记录带来的前缀缓存命中（同一任务，deepseek-chat）", fontsize=10.5, pad=10)
@@ -114,6 +118,6 @@ for b, v in zip(bars, cost):
 d2.set_title("代价：把真办成的判为“待核对”（共 10 项，越低越好）", fontsize=10.5, pad=8)
 d2.set_ylabel("项"); style(d2, 3)
 fig.suptitle("文本证据层把机械核验够不着的那一类补上（12/22 → 22/22），代价如实计入 1/10",
-             fontsize=10, color="#444", y=1.05)
+             fontsize=10, color="#102a43", y=1.05)
 fig.savefig(FIGURES / "chart-verify.png"); plt.close(fig)
 print("chart-verify.png")

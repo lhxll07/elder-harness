@@ -13,6 +13,9 @@ sourceSets {
             srcDirs("src/main/kotlin", "../app/src/main/java")
             include("Harness.kt")
             include("com/yinling/hotline/CloudPlanner.kt")
+            // CloudPlanner shares the provider-parameter helper with 家人模式; the harness compiles
+            // app sources file-by-file, so this file has to be listed explicitly.
+            include("com/yinling/hotline/ModelWire.kt")
         }
     }
 }

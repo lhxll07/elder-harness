@@ -1,0 +1,413 @@
+@font-face{font-family:"Yinling Refined";src:url("assets/fonts/YinlingSans-Regular.otf") format("opentype");font-weight:400;font-display:block}
+@font-face{font-family:"Yinling Refined";src:url("assets/fonts/YinlingSans-Medium.otf") format("opentype");font-weight:500 600;font-display:block}
+@font-face{font-family:"Yinling Refined";src:url("assets/fonts/YinlingSans-Bold.otf") format("opentype");font-weight:700;font-display:block}
+
+:root{--navy:#18374f;--blue:#28658d;--muted:#5a7488;--gold:#a68a57}
+.slide{font-family:"Yinling Refined",sans-serif!important;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.slide .chapter{font-size:21px;font-weight:500;letter-spacing:2.8px;color:#42738e}
+.slide .chapter::before{height:18px;width:3px;flex-basis:3px;background:#b49b6c;opacity:.85}
+.slide h1{font-size:58px;font-weight:500;line-height:1.4;letter-spacing:1.6px;color:#18374f}
+.slide h1 span{color:#28658d}
+.slide h2,.slide h3{font-weight:500}
+.slide strong{font-weight:500}
+.slide .brand{font-size:21px;font-weight:400;letter-spacing:3px;color:#6b8396}
+.slide .page-number{font-size:18px;color:#71879a}
+.slide .page-number strong{font-size:22px;font-weight:500;color:#36556d}
+.slide .source,.slide .footer-note{color:#758b9b;font-size:17px;letter-spacing:.5px}
+.slide .ordinal,.slide .stage-index{color:#ac9469;font-weight:500}
+.slide .diagram-label,.slide .diagram-note{letter-spacing:1px}
+.soft-panel{background:linear-gradient(135deg,rgba(255,255,255,.76),rgba(236,247,255,.78));border-color:rgba(133,173,200,.18);box-shadow:0 5px 20px rgba(35,91,133,.035),inset 0 1px 0 rgba(255,255,255,.85)}
+.soft-panel::before{opacity:.65}
+
+/* 封面：同一中轴内形成完整的信息组 */
+.s01 .identity{top:292px}
+.s01 h1{font-size:168px;font-weight:500;line-height:1.15;letter-spacing:12px;color:#f5f6f3}
+.s01 h1 span{color:#dfc58e;-webkit-text-fill-color:#dfc58e}
+.s01 .subtitle{font-size:44px;font-weight:400;letter-spacing:3px;margin-top:23px;color:#e4edf2}
+.s01 .tagline{font-size:30px;font-weight:400;line-height:1.65;letter-spacing:1.6px;margin-top:36px;color:#bfd1de}
+.s01 .capabilities li{font-size:22px;font-weight:500;letter-spacing:1.2px;color:#e1ebf1}
+.s01 .team-name{font-size:26px;font-weight:500;letter-spacing:2px}
+.s01 .event-name{font-size:23px;color:#c8d9e5;letter-spacing:1px}
+.s01 .event-track{font-size:22px;font-weight:500;letter-spacing:2px}
+.s01 .entry{font-size:20px;color:#a9c0d2}
+.s01 .edition{color:#8faac0}
+.s01 .page-number,.s01 .page-number strong{color:#c5d8e6}
+
+/* 需求页：数字与服务路径各归其位 */
+.s02 .population{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(242,249,254,.70));border-color:rgba(146,173,191,.22);box-shadow:0 9px 28px rgba(51,93,122,.035),inset 0 1px 0 rgba(255,255,255,.8)}
+.s02 .population h2{font-size:30px;letter-spacing:1.2px;color:#34556b}
+.s02 .population-year{font-size:21px;letter-spacing:2px;color:#a78d63}
+.s02 .population-total strong{font-weight:500;font-size:132px;letter-spacing:-3px;color:#286e9c}
+.s02 .population-total span{font-size:49px;font-weight:500;color:#ad9265}
+.s02 .share-number strong{font-weight:500;font-size:68px;color:#ad9265}
+.s02 .share-number span{font-size:34px;font-weight:400}
+.s02 .share-label{font-size:21px;color:#728796}
+.s02 .stage-copy h2{font-size:29px;font-weight:500;letter-spacing:2px;color:#274c65}
+.s02 .result-copy h2{font-size:27px;font-weight:500;letter-spacing:1.2px;color:#3a627a}
+.s02 .refined-summary{position:absolute;top:986px;left:675px;width:1260px;text-align:center;font-size:25px;line-height:1.6;font-weight:400;letter-spacing:1.2px;color:#6a8294}
+
+/* 产品全景：标签与图标共用视觉中心 */
+.s03 .capability h2{font-size:29px;font-weight:500;letter-spacing:1.8px;color:#274c65}
+.s03 .deployment-part h2{font-size:25px;font-weight:500;color:#426b88}
+.s03 .deployment{box-shadow:0 7px 22px rgba(35,91,133,.04)}
+.s03 .phone-copy{font-family:"Yinling Refined",sans-serif}
+
+/* 场景：用同一条水平基线串联五个环节 */
+.s04 .request-text{font-size:27px;font-weight:400;letter-spacing:1px;color:#47738f}
+.s04 .story-step h2{font-size:27px;font-weight:500;letter-spacing:1.2px;color:#2d5069}
+.s04 .story-step h2 span{font-weight:500;color:#ad9469}
+.s04 .result-summary{font-weight:500;color:#496c83}
+.s04 .result-primary strong{color:#286e9c;font-weight:500}
+.s04 .evidence h2{font-size:28px;font-weight:500;letter-spacing:1px;color:#345b76}
+
+/* 总体架构：文字附着于已有平面与节点 */
+.s05 .plane-copy h2{font-size:31px;font-weight:500;letter-spacing:2px;color:#284c65}
+.s05 .plane-copy h2 span{font-size:20px;font-weight:500;color:#ac9469;margin-right:15px}
+.s05 .plane-mechanism{font-size:20px;letter-spacing:.6px;font-weight:400;color:#5e7b8e;margin-top:7px}
+.s05 .section-label{font-size:19px;font-weight:400;letter-spacing:2px;color:#a48b61}
+.s05 .execution-node h2{font-size:28px;font-weight:500;letter-spacing:2.5px;color:#31556f}
+.s05 .deployment-part h2{font-size:25px;font-weight:500;letter-spacing:1px;color:#426b88}
+
+/* 绑定：正文留在左侧，图中只保留定位线索 */
+.s06 .chapter span{display:none}
+.s06 .insight h2{font-size:28px;font-weight:500;letter-spacing:1px;color:#284c65}
+.s06 .insight p{font-size:22px;line-height:1.65;color:#5c778b;letter-spacing:.2px;margin-top:12px}
+.s06 .insight-index{font-size:21px;font-weight:500;color:#ac9469}
+.s06 .page-caption h2{font-size:23px;font-weight:500;letter-spacing:1px;color:#416f8b}
+.s06 .target-caption{font-weight:500;color:#416f8b}
+.s06 .identity-callout h2,.s06 .layout-change h2,.s06 .binding-update h2{font-weight:500;color:#31556f}
+.s06 .flow-step h2{font-size:28px;font-weight:500;letter-spacing:1px;color:#31556f}
+.s06 .flow-step p{display:none}
+.s06 .diagram-label{display:none}
+
+/* 授权：保留消息界面的文字秩序 */
+.s07 .stage-caption h2{font-size:28px;font-weight:500;color:#35617f;letter-spacing:1.5px}
+.s07 .ui-label,.s07 .owner-label{font-weight:500}
+.s07 .benchmark h2{font-weight:400;font-size:22px;color:#6a8192;letter-spacing:1px}
+.s07 .metric-column strong{font-size:52px;font-weight:500}
+.s07 .scene-label{display:none}
+.s07 .metric-column span{font-size:20px;color:#6b8294}
+.s07 .footer-note{color:#6a8295}
+
+/* 证据：账本字段保持一致的字重与色阶 */
+.s08 .group-title{font-size:24px;font-weight:500;letter-spacing:1.5px;color:#416f8b}
+.s08 .package-status,.s08 .source-page-title,.s08 .tool-fact,.s08 .ledger-heading,.s08 .result-service{font-weight:500}
+.s08 .review-stage h3{font-weight:500;color:#31556f}
+.s08 .value-copy h2{font-size:30px;font-weight:500;letter-spacing:2px;color:#345b76}
+.s08 .result-primary strong{font-weight:500;color:#286e9c}
+
+/* 感知与经验：信息留在底图预留的说明位置 */
+.s09 .structure-caption,.s09 .vision-caption{font-size:24px;color:#4d7a95;letter-spacing:.7px}
+.s09 .kernel-caption{font-size:23px;color:#617b8e}
+.s09 .perception-label{font-size:28px;font-weight:500;letter-spacing:1.5px;color:#31556f}
+.s10 .experience-stage{font-size:29px;font-weight:500;letter-spacing:1px;color:#31556f}
+.s10 .experience-contract{font-size:27px;color:#5e7c90;letter-spacing:.8px}
+.s10 .experience-retrieval{font-size:24px;color:#5e7c90}
+.s10 .experience-stage .ordinal{font-size:20px}
+
+/* 亲友：标题、任务与回执分别占据稳定的位置 */
+.s11 .diagram-label{font-weight:500;color:#31556f}
+.s11 .family-context{font-size:24px;width:320px;left:645px;letter-spacing:.8px}
+.s11 .family-browser{font-size:21px;letter-spacing:.6px}
+.s11 .family-delivery,.s11 .family-read{font-size:26px}
+
+/* 实证：明确数值，降低网格与装饰的存在感 */
+.s12 .chart-group h2{font-size:33px;font-weight:500;letter-spacing:1.5px;color:#31556f}
+.s12 .chart-unit{font-size:20px;color:#73899b}
+.s12 .chart-grid{border-top-color:rgba(74,115,147,.12)}
+.s12 .grid-zero{border-top-color:rgba(62,101,132,.32)}
+.s12 .chart-value{font-weight:500;font-size:36px;color:#31556f}
+.s12 .chart-value span{font-size:25px;color:#6e8799}
+.s12 .chart-label{font-size:26px;color:#48687f;letter-spacing:.5px}
+.s12 .chart-bar{border-radius:7px 7px 0 0;background:linear-gradient(90deg,#acc5d5,#c9dce8 48%,#a9c3d5);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),3px 0 10px rgba(54,111,159,.045)}
+.s12 .chart-column.improved .chart-bar{background:linear-gradient(90deg,#3e82b8,#67a3cf 50%,#3a7fae);border-color:rgba(53,115,162,.3)}
+.s12 .chart-column.complete .chart-bar{background:linear-gradient(90deg,#28628e,#4d91bf 50%,#2b668f);border-top-color:#baa06d}
+.s12 .chart-conclusion{font-size:25px;font-weight:400;letter-spacing:1.5px;color:#587b95}
+.s12 .chart-conclusion span{margin:0 31px;color:#b39a6c}
+
+/* 工程、价值与路径：标题退后半步，让图像成为主体 */
+.s13 .delivery-component h2{font-size:37px;font-weight:500;letter-spacing:1.2px;color:#3c7195}
+.s13 .delivery-component p{font-size:24px;letter-spacing:.3px;color:#638094;margin-top:12px;white-space:nowrap}
+.s13 .delivery-archive{font-size:24px;font-weight:500;color:#426d8a;letter-spacing:.8px}
+.s14 .product-stage{font-size:29px;font-weight:500;letter-spacing:2px;color:#365c78;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.s14 .product-family{font-size:23px;letter-spacing:1.2px;color:#5c8098}
+.s14 .lead{font-size:25px;letter-spacing:.8px;color:#6a8396;margin-top:12px}
+.s15 .value-stage h2{font-size:30px;font-weight:500;letter-spacing:2px;color:#365c78;text-shadow:0 1px 0 rgba(255,255,255,.75)}
+.s15 .value-family h2{color:#9b8053}
+.s15 .value-stage p{font-size:23px;letter-spacing:.5px;color:#607e93}
+.s16 .lead{font-size:25px;font-weight:400;letter-spacing:1px;color:#6a8396}
+.s16 .roadmap-stage{font-size:31px;font-weight:500;letter-spacing:2px;color:#365c78;top:985px!important}
+.s16 .roadmap-note{position:absolute;top:1046px;width:520px;color:#6a8396;font-size:23px;line-height:1.5;letter-spacing:1px;text-align:center;white-space:nowrap}
+.s16 .roadmap-note.home{left:103px}.s16 .roadmap-note.community{left:764px}.s16 .roadmap-note.ecosystem{left:1454px}
+
+/* 终场与封面呼应 */
+.s17 .closing-heading{font-size:24px;font-weight:400;letter-spacing:4px;color:#cdb987}
+.s17 .closing-title{font-size:110px;font-weight:500;line-height:1.5;letter-spacing:11px;color:#f1f5f4;text-shadow:0 3px 20px rgba(0,22,45,.15)}
+.s17 .closing-claim{font-size:47px;font-weight:400;line-height:1.7;letter-spacing:3px;color:#ddc998}
+.s17 .closing-capabilities{font-size:26px;font-weight:400;letter-spacing:1px;color:#bfd5e5}
+.s17 .closing-team{font-size:26px;font-weight:400;letter-spacing:3px;color:#d8e5ef}
+.s17 .closing-entry{font-size:20px;letter-spacing:2px;color:#9dbbd1}
+.s17 .closing-thanks{position:absolute;top:822px;left:109px;font-size:26px;font-weight:400;letter-spacing:3px;color:#d9e6f0}
+.s17 .page-number,.s17 .page-number strong{color:#c5d8e6}
+
+@media print{.slide{font-family:"Yinling Refined",sans-serif!important}a{color:inherit;text-decoration:none}}
+
+.slide .source>span:only-child{margin:0;color:inherit}
+
+/* 真实截图叠加 P11 */
+.s11 .real-phone { position:absolute; left:305px; top:281px; width:208px; height:478px; object-fit:cover; border-radius:22px; box-shadow:0 8px 22px rgba(20,60,90,.10); transform: perspective(760px) rotateY(17deg) rotateX(1deg) scale(1.04); transform-origin:50% 50%; }
+.s11 .real-web { position:absolute; left:1256px; top:412px; width:570px; height:318px; object-fit:cover; border-radius:12px; box-shadow:0 8px 22px rgba(20,60,90,.12); transform: perspective(1000px) rotateY(-15deg) rotateX(1deg) scale(1.03); transform-origin:50% 50%; }
+/* 真实截图与数据卡叠加 P13 */
+.s13 .real-phone { position:absolute; left:228px; top:277px; width:223px; height:471px; object-fit:cover; border-radius:24px; box-shadow:0 8px 22px rgba(20,60,90,.10); transform: perspective(900px) rotateY(3deg) rotateX(1deg) scale(1.03); transform-origin:50% 50%; }
+.s13 .real-web { position:absolute; left:1350px; top:256px; width:585px; height:294px; object-fit:cover; border-radius:12px; box-shadow:0 8px 22px rgba(20,60,90,.12); }
+.s13 .real-data { position:absolute; left:668px; top:350px; width:519px; height:324px; padding:18px 22px; border-radius:20px; background:rgba(255,255,255,.96); box-shadow:0 10px 30px rgba(20,60,90,.10); text-align:center; color:#2d5b78; }
+.s13 .data-kicker { margin:0 0 10px; font-size:22px; letter-spacing:2px; color:#7a8fa3; }
+.s13 .data-big { margin:0; font-size:50px; white-space:nowrap; font-weight:700; letter-spacing:1px; color:#1767a9; font-variant-numeric:tabular-nums; }
+.s13 .data-sub { margin:10px 0 22px; font-size:20px; color:#4b708d; }
+.s13 .data-line { margin:0; font-size:21px; line-height:1.65; color:#315c7c; }
+
+.s15 .trial-table { position:absolute; left:776px; top:274px; width:1161px; height:552px; object-fit:contain; border-radius:14px; }
+
+/* Cover light background text overrides */
+.s01 h1 { color:#12354d !important; }
+.s01 h1 span { color:#B08A4F !important; }
+.s01 .event-name, .s01 .event-track, .s01 .subtitle, .s01 .tagline,
+.s01 .capabilities li, .s01 .team-name, .s01 .entry, .s01 .edition { color:#173c56 !important; }
+.s01 .capabilities li { border-color:rgba(23,60,86,.35) !important; }
+/* P13 titles above device shots */
+.s13 .delivery-component { top: 186px; }
+.s13 .delivery-component p { display: none; }
+/* P15 value labels left of trial table */
+.s15 .value-personal { top: 330px; left: 36px; width: 300px; text-align:left; }
+.s15 .value-family { top: 540px; left: 36px; width: 300px; text-align:left; }
+.s15 .value-community { top: 750px; left: 36px; width: 300px; text-align:left; }
+.s15 .value-stage h2 { justify-content:flex-start; font-size:26px; }
+.s15 .value-stage p { white-space:normal; font-size:18px; margin-top:6px; }
+
+.s09 .structure-caption{top:500px!important}
+.s09 .vision-caption{top:880px!important}
+
+.s14 .product-understand,.s14 .product-execute,.s14 .product-verify,.s14 .product-deliver{top:1012px!important}
+
+/* new P05 layout */
+.s05 .plane-copy{top:660px!important;height:120px}
+.s05 .plane-binding{left:258px!important}.s05 .plane-authorization{left:803px!important}.s05 .plane-evidence{left:1331px!important}
+.s05 .plane-copy h2{font-size:27px}.s05 .plane-mechanism{font-size:18px;white-space:normal}
+.s05 .execution-node{top:850px!important}.s05 .node-observe{left:110px!important}.s05 .node-plan{left:440px!important}.s05 .node-dispatch{left:780px!important}.s05 .node-execute{left:1120px!important}.s05 .node-finish{left:1460px!important}
+.s05 .execution-label{top:720px!important}.s05 .deployment-label{top:955px!important}
+.s05 .deployment{top:1000px!important;left:160px!important;width:1720px!important;background:none!important;box-shadow:none!important;border:none!important}
+/* new P09 layout */
+.s09 .structure-caption{top:170px!important;left:680px!important;width:470px!important;text-align:left!important}
+.s09 .vision-caption{top:565px!important;left:680px!important;width:520px!important;text-align:left!important}
+.s09 .kernel-caption{display:none!important}
+.s09 .perception-label{top:950px!important}
+.s09 .perception-structure{left:200px!important}.s09 .perception-vision{left:760px!important}.s09 .perception-action{left:1420px!important}
+/* new P12 layout */
+.s12 .chart-group{top:330px!important;width:830px!important;height:520px!important}
+.s12 .risk-chart{left:150px!important}.s12 .evidence-chart{left:1050px!important}
+.s12 .chart-group h2{font-size:31px}.s12 .chart-unit{top:52px;left:55px}
+.s12 .chart-plot{top:115px;left:55px;width:720px;height:340px}
+.s12 .chart-conclusion{top:1000px!important}
+/* new P14 labels */
+.s14 .product-understand{left:260px!important}.s14 .product-execute{left:716px!important}.s14 .product-verify{left:1171px!important}.s14 .product-deliver{left:1626px!important}
+.s14 .product-stage{top:1015px!important}
+.handoff-caption{position:absolute;top:590px;left:1100px;width:220px;color:#2f6d55;font-size:22px;font-weight:700;letter-spacing:1.5px;text-align:center;white-space:nowrap}
+
+.s12 .chart-group h2{position:relative;top:34px}
+.s12 .chart-unit{top:86px!important}
+
+.s12 .chart-conclusion{top:955px!important;color:#203f57!important;font-weight:600!important;font-size:27px!important;text-shadow:0 1px 0 rgba(255,255,255,.85)!important}
+
+/* P02 text alignment */
+.s02 .stage-goal{left:600px!important}.s02 .stage-action{left:1060px!important}.s02 .stage-result{left:1575px!important}
+.s02 .result-copy{top:560px!important;left:1730px!important}
+/* P03 capability labels align with icons */
+.s03 .capability-voice,.s03 .capability-experience{top:222px!important}
+.s03 .capability-execution,.s03 .capability-family{top:422px!important}
+.s03 .capability-evidence,.s03 .capability-care{top:668px!important}
+.s03 .capability h2{font-size:30px!important}
+/* P06 text clarity */
+.s06 .identity-copy{display:none!important}
+.s06 .page-caption h2{font-size:27px!important}
+.s06 .target-caption{font-size:23px!important}
+.s06 .layout-note h2{font-size:29px!important}.s06 .layout-note p{font-size:21px!important}
+.s06 .binding-update h2{font-size:27px!important}.s06 .binding-update p{font-size:19px!important}
+.s06 .flow-step h2{font-size:31px!important}.s06 .flow-step p{font-size:21px!important}
+/* P07 labels */
+.s07 .p07-step{font-size:28px!important}
+.s07 .p07-step1{left:240px!important}.s07 .p07-step2{left:240px!important}.s07 .p07-step3{left:1250px!important}
+
+/* P06 larger text */
+.s06 .page-caption h2{font-size:32px!important}
+.s06 .layout-note h2{font-size:34px!important}.s06 .layout-note p{font-size:23px!important}
+.s06 .binding-update h2{font-size:32px!important}.s06 .binding-update p{font-size:21px!important}
+.s06 .target-caption{font-size:25px!important}
+.s06 .insight h2{font-size:32px!important}.s06 .insight p{font-size:22px!important}
+.s06 .flow-step h2{font-size:32px!important}.s06 .flow-step p{font-size:22px!important}
+/* P07 labels */
+.s07 .p07-step{font-size:29px!important}
+.s07 .p07-step1{left:320px!important}.s07 .p07-step2{left:320px!important}.s07 .p07-step3{left:1300px!important}
+
+/* P06 clean text layout */
+.s06 .caption-planned{left:480px!important;width:380px!important}
+.s06 .caption-current{left:1190px!important;width:350px!important}
+.s06 .target-caption{display:none!important}
+.s06 .layout-note{top:300px!important;left:1240px!important;width:340px!important;text-align:center}
+.s06 .layout-note h2{font-size:33px!important}.s06 .layout-note p{font-size:22px!important;margin-top:5px}
+.s06 .binding-update{top:770px!important;left:1500px!important;width:360px!important;text-align:center}
+.s06 .binding-update h2{font-size:30px!important}.s06 .binding-update p{display:none!important}
+.s06 .flow-step p{display:none!important}
+.s06 .flow-step h2{font-size:32px!important}
+.s06 .insight h2{font-size:31px!important}.s06 .insight p{font-size:21px!important}
+
+/* P06 full text rebuild */
+.s06 .insight-snapshot{top:270px!important}
+.s06 .insight-observe{top:500px!important}
+.s06 .insight-rebind{top:730px!important}
+.s06 .page-caption{top:170px!important;height:44px;padding-top:0}
+.s06 .caption-planned{left:440px!important;width:400px!important}
+.s06 .caption-current{left:1100px!important;width:380px!important;top:140px!important}
+.s06 .page-caption h2{font-size:32px!important}
+.s06 .layout-note{top:230px!important;left:1100px!important;width:380px!important;text-align:center}
+.s06 .layout-note h2{font-size:34px!important}
+.s06 .layout-note p{font-size:23px!important;margin-top:6px}
+.s06 .binding-update{top:800px!important;left:1440px!important;width:360px!important;text-align:center}
+.s06 .binding-update h2{font-size:31px!important}
+.s06 .flow-step{top:1000px!important}
+.s06 .flow-step h2{font-size:32px!important}
+.s06 .target-caption{display:none!important}
+.s06 .identity-copy{display:none!important}
+
+/* P07 benchmark card + step label */
+.s07 .benchmark{top:930px!important;left:520px!important;width:720px!important;height:150px!important;padding:12px 24px!important;border:1px solid rgba(201,169,106,.45)!important;border-radius:22px!important;background:rgba(255,255,255,.62)!important;box-shadow:0 10px 28px rgba(20,60,90,.06)!important}
+.s07 .benchmark h2{font-size:19px!important;line-height:1.4}
+.s07 .metric-line{height:92px!important;gap:30px!important;margin-top:2px!important}
+.s07 .metric-column strong{font-size:44px!important}.s07 .metric-column span{font-size:16px!important}.s07 .metric-arrow{font-size:34px!important}
+.s07 .p07-step3{left:1350px!important;top:90px!important}
+/* P09 bottom label boxes */
+.s09 .perception-label{top:930px!important;width:300px!important;padding:10px 16px!important;background:rgba(255,255,255,.58)!important;border:1px solid rgba(201,169,106,.62)!important;border-radius:20px!important;box-shadow:0 6px 18px rgba(20,60,90,.05),inset 0 1px 0 rgba(255,255,255,.85)!important;font-size:30px!important;line-height:1.35!important}
+.s09 .perception-structure{left:160px!important}.s09 .perception-vision{left:760px!important}.s09 .perception-action{left:1500px!important}
+/* P10 bottom text inside capsules */
+.s10 .experience-contract{top:1028px!important;left:180px!important;width:440px!important;font-size:36px!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important;color:#3f647c!important}
+.s10 .experience-retrieval{top:1028px!important;left:1540px!important;width:400px!important;font-size:36px!important;letter-spacing:0!important;text-align:center!important;white-space:nowrap!important;color:#3f647c!important}
+
+.s10 .experience-contract{left:400px!important;width:auto!important;transform:translateX(-50%)!important;text-align:center!important;font-size:36px!important;letter-spacing:0!important;white-space:nowrap!important}
+.s10 .experience-retrieval{left:1815px!important;width:auto!important;transform:translateX(-50%)!important;text-align:center!important;font-size:36px!important;letter-spacing:0!important;white-space:nowrap!important}
+
+.s10 .experience-contract{left:205px!important;width:390px!important;transform:none!important;text-align:center!important;font-size:34px!important;letter-spacing:0!important}
+.s10 .experience-retrieval{left:1664px!important;width:300px!important;transform:none!important;text-align:center!important;font-size:34px!important;letter-spacing:0!important}
+
+.s10 .experience-contract{left:180px!important;top:1016px!important;width:390px!important;transform:none!important;text-align:center!important;font-size:40px!important;letter-spacing:0!important}
+.s10 .experience-retrieval{left:1606px!important;top:1014px!important;width:320px!important;transform:none!important;text-align:center!important;font-size:36px!important;letter-spacing:0!important}
+
+.s10 .experience-contract{top:1002px!important}
+.s10 .experience-retrieval{top:1000px!important}
+
+.s10 .experience-contract{top:988px!important}
+
+/* P11 clean bottom process row */
+.s11 .family-context{display:none!important}
+.s11 .family-browser{display:none!important}
+.s11 .family-request,.s11 .family-claim,.s11 .family-delivery,.s11 .family-read{top:850px!important;width:300px!important;padding:9px 12px!important;background:rgba(255,255,255,.56)!important;border:1px solid rgba(201,169,106,.62)!important;border-radius:18px!important;box-shadow:0 6px 18px rgba(20,60,90,.05),inset 0 1px 0 rgba(255,255,255,.85)!important;font-size:26px!important;color:#274c65!important;letter-spacing:1px!important}
+.s11 .family-request{left:120px!important}.s11 .family-claim{left:500px!important}.s11 .family-delivery{left:880px!important}.s11 .family-read{left:1260px!important}
+
+.s11 .family-request{left:304px!important}.s11 .family-claim{left:684px!important}.s11 .family-delivery{left:1064px!important}.s11 .family-read{left:1444px!important}
+
+.s11 .family-request{left:260px!important;top:875px!important}
+.s11 .family-claim{left:670px!important;top:875px!important}
+.s11 .family-delivery{left:1080px!important;top:875px!important}
+.s11 .family-read{left:1490px!important;top:875px!important}
+
+/* P13 rebuild */
+.s13 .delivery-component{top:120px!important}
+.s13 .delivery-component h2{font-size:44px!important;letter-spacing:1.8px!important}
+.s13 .delivery-component p{display:block!important;font-size:22px!important;margin-top:4px!important;color:#567b96!important}
+.s13 .real-data{left:652px!important;top:338px!important;width:545px!important;height:342px!important;padding:20px 24px!important}
+.s13 .data-kicker{font-size:24px!important;margin-bottom:8px!important}
+.s13 .data-big{font-size:58px!important;letter-spacing:2px!important}
+.s13 .data-sub{font-size:22px!important;margin:8px 0 18px!important}
+.s13 .data-line{font-size:23px!important;line-height:1.6!important}
+.s13 .delivery-archive{top:990px!important;left:360px!important;width:1328px!important;padding:9px 20px!important;font-size:26px!important;background:rgba(255,255,255,.48)!important;border:1px solid rgba(201,169,106,.55)!important;border-radius:20px!important;box-shadow:0 6px 18px rgba(20,60,90,.04)!important}
+/* P14 label centering */
+.s14 .product-understand,.s14 .product-execute,.s14 .product-verify,.s14 .product-deliver{top:960px!important;font-size:32px!important}
+.s14 .product-understand{left:152px!important}.s14 .product-execute{left:652px!important}.s14 .product-verify{left:1136px!important}.s14 .product-deliver{left:1612px!important}
+.handoff-caption{top:600px!important;left:1180px!important;width:240px!important;font-size:28px!important}
+.s14 .product-family{top:815px!important;left:760px!important;font-size:27px!important}
+
+.s13 .delivery-component{top:188px!important}
+.s14 .product-understand,.s14 .product-execute,.s14 .product-verify,.s14 .product-deliver{top:1002px!important}
+
+.s13 .delivery-phone{top:198px!important;left:130px!important}
+.s13 .delivery-loop{top:268px!important;left:778px!important}
+.s13 .delivery-web{top:152px!important;left:1280px!important}
+.s13 .delivery-component h2{font-size:38px!important;letter-spacing:1.5px!important}
+.s13 .delivery-component p{display:none!important}
+
+.handoff-caption{top:300px!important;left:1067px!important;width:300px!important;font-size:31px!important}
+.s14 .product-family{top:790px!important;left:760px!important;font-size:31px!important}
+
+.s13 .delivery-loop{left:480px!important}
+.s13 .delivery-web{left:1500px!important}
+
+.s13 .delivery-loop{left:680px!important}
+.s13 .delivery-web{left:1370px!important}
+.s14 .product-understand,.s14 .product-execute,.s14 .product-verify,.s14 .product-deliver{top:1015px!important;font-size:36px!important}
+
+/* Cover contrast + shift right */
+.s01 .event{left:141px!important}
+.s01 .event-name{color:#12354d!important}
+.s01 .event-track{color:#8f6528!important}
+.s01 .identity{left:133px!important}
+.s01 h1{color:#0b2a45!important}
+.s01 .subtitle{color:#173c56!important}
+.s01 .tagline{color:#24465f!important}
+.s01 .capabilities li{color:#173c56!important}
+.s01 .capabilities li:nth-child(1){left:138px!important}
+.s01 .capabilities li:nth-child(2){left:367px!important}
+.s01 .capabilities li:nth-child(3){left:595px!important}
+.s01 .capabilities li:nth-child(4){left:824px!important}
+.s01 .latin{color:#9a6f2f!important}
+.s01 .team{left:144px!important}
+.s01 .team-name{color:#f6fafc!important;text-shadow:0 2px 10px rgba(8,30,50,.35)}
+.s01 .entry{color:#e8f2f8!important}
+.s01 .entry-number{color:#f2f7fa!important}
+.s01 .edition{left:144px!important;color:#d7e6ef!important}
+
+/* P15 left value blocks under each icon */
+.s15 .value-personal{top:470px!important;left:26px!important;width:380px!important;text-align:left!important;padding-left:14px!important;border-left:2px solid rgba(201,169,106,.6)!important}
+.s15 .value-family{top:720px!important;left:26px!important;width:380px!important;text-align:left!important;padding-left:14px!important;border-left:2px solid rgba(201,169,106,.6)!important}
+.s15 .value-community{top:940px!important;left:26px!important;width:380px!important;text-align:left!important;padding-left:14px!important;border-left:2px solid rgba(201,169,106,.6)!important}
+.s15 .value-stage h2{font-size:31px!important;color:#284f6b!important;text-shadow:0 2px 8px rgba(255,255,255,.95)!important}
+.s15 .value-stage p{font-size:21px!important;line-height:1.5!important;color:#466a82!important;text-shadow:0 2px 8px rgba(255,255,255,.95)!important;margin-top:4px!important}
+
+.s15 .value-personal{top:430px!important;left:24px!important;width:340px!important;padding:10px 14px!important;background:rgba(255,255,255,.64)!important;border:1px solid rgba(201,169,106,.5)!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(20,60,90,.06)!important}
+.s15 .value-family{top:660px!important;left:24px!important;width:340px!important;padding:10px 14px!important;background:rgba(255,255,255,.64)!important;border:1px solid rgba(201,169,106,.5)!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(20,60,90,.06)!important}
+.s15 .value-community{top:880px!important;left:24px!important;width:340px!important;padding:10px 14px!important;background:rgba(255,255,255,.64)!important;border:1px solid rgba(201,169,106,.5)!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(20,60,90,.06)!important}
+.s15 .value-stage h2{font-size:29px!important}.s15 .value-stage p{font-size:20px!important}
+
+/* P16 labels inside frames */
+.s16 .roadmap-stage{top:925px!important;font-size:28px!important;color:#1f4a66!important;text-shadow:0 2px 8px rgba(255,255,255,.95)!important}
+.s16 .roadmap-note{top:972px!important;font-size:20px!important;color:#3f647c!important;text-shadow:0 2px 8px rgba(255,255,255,.95)!important}
+/* P17 closer to visual */
+.s17 .closing-heading{left:144px!important}
+.s17 .closing-title{left:137px!important}
+.s17 .closing-claim{left:145px!important}
+.s17 .closing-capabilities{left:149px!important;top:690px!important;color:#d6e6f2!important}
+.s17 .closing-team{left:149px!important;top:860px!important;color:#f3f8fb!important;font-size:27px!important}
+.s17 .closing-entry{left:149px!important;top:915px!important;color:#cfe3f2!important}
+.s17 .closing-thanks{left:149px!important;top:790px!important;color:#e8f2f8!important}
+
+.s16 .roadmap-stage{top:962px!important}
+.s16 .roadmap-note{top:1010px!important}
+
+.s17 .closing-heading{left:204px!important}
+.s17 .closing-title{left:197px!important}
+.s17 .closing-claim{left:205px!important}
+.s17 .closing-capabilities{left:209px!important}
+.s17 .closing-thanks{left:209px!important}
+.s17 .closing-team{left:209px!important}
+.s17 .closing-entry{left:209px!important}
+
+.s17 .closing-capabilities{font-size:22px!important;letter-spacing:.5px!important;color:#dbe9f4!important;text-shadow:0 2px 10px rgba(0,20,40,.35)!important}
+.s17 .closing-entry{color:#e7f2fa!important;text-shadow:0 2px 10px rgba(0,20,40,.55)!important}
+.s17 .closing-thanks,.s17 .closing-team{text-shadow:0 2px 10px rgba(0,20,40,.35)!important}

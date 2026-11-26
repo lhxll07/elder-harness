@@ -1,4 +1,4 @@
-%%{init: {"theme":"neutral","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px"}}}%%
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Noto Sans CJK SC, sans-serif","fontSize":"16px","primaryColor":"#ffffff","primaryTextColor":"#102a43","primaryBorderColor":"#1766ad","lineColor":"#49667d","secondaryColor":"#eaf2fa","secondaryBorderColor":"#1766ad","tertiaryColor":"#f5f9fd","tertiaryBorderColor":"#a77d41","clusterBkg":"#f7fbfe","clusterBorder":"#9fc0dd","edgeLabelBackground":"#ffffff","titleColor":"#102a43"}}}%%
 flowchart LR
   C["生成候选技能"] --> T1{"第一层：静态检查"}
   T1 -->|不合规| S1["阻断：丢弃或退回重写"]
@@ -8,7 +8,7 @@ flowchart LR
   T3 -->|报告未通过| S3["保持候选状态"]
   T3 -->|目标提升且回归通过| V["家人采用验证版本"]
   V --> R["出现失效时退休或回退"]
-  classDef stop fill:#fdecea,stroke:#c0392b,stroke-width:1px;
-  classDef pass fill:#eef4f3,stroke:#0f7b6c,stroke-width:1px;
+  classDef stop fill:#fbf0ec,stroke:#a87860,stroke-width:1px;
+  classDef pass fill:#eaf2fa,stroke:#1766ad,stroke-width:1px;
   class S1,S2,S3 stop;
   class C,T1,T2,T3,V pass;

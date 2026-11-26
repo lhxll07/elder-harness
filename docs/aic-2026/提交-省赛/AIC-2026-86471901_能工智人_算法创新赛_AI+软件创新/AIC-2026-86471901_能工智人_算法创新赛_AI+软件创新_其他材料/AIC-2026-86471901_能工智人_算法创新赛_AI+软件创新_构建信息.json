@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-18",
+  "application_id": "com.yinling.hotline",
+  "application_label": "银龄智办",
+  "version_name": "0.1.0",
+  "version_code": 1,
+  "apk_kind": "debug review build",
+  "source_git_head": "e8e7974592dfc2309041e5ef972f4aa0bb605960",
+  "includes_uncommitted_working_tree": true,
+  "apk_sha256": "acca761d1716bdadc247a1852d0ed089dadc09c5662b2420d5f8ae1bd23c1896",
+  "source_archive_sha256": "c00c156356cf38f3c373ff1d458751aa4154fd99abdc3b7c1f9189e78cfaa391",
+  "source_tree_sha256": "b997bb8e5c31d8d0c3d2327329b69ebc2b21df869d06e8144a9473de22522c86",
+  "workspace_build": "JDK17 ./gradlew --offline :app:assembleDebug succeeded (UP-TO-DATE)",
+  "apk_signature": "apksigner verified, APK Signature Scheme v2",
+  "device_validation": "No new phone run was executed for this packaging task",
+  "standalone_source_build": "Extracted refreshed source ZIP built with JDK17 ./gradlew --offline :app:assembleDebug succeeded on 2026-11-18 (no test rerun advertised)",
+  "presentation_kind": "17-page PDF exported from the refined HTML presentation",
+  "final_submission_review": {
+    "review_date": "2026-10-31",
+    "runtime_source_matches_worktree": true,
+    "apk_signature_verified": true,
+    "isolated_server_startup": "GET /api/health 200; family invite page accessible, using an empty isolated database",
+    "phone_and_model_rerun": false,
+    "proposal_unchanged_pending_anonymization_decision": false
+  },
+  "materials_revision": {
+    "date": "2026-11-01",
+    "proposal_pages": 84,
+    "evidence_pages": 14,
+    "presentation_pages": 17,
+    "user_trial": {
+      "participants": 20,
+      "helpful": 17,
+      "neutral": 2,
+      "less_helpful": 1,
+      "helpful_rate": "85%",
+      "demo_mode": 9,
+      "production_mode": 11
+    },
+    "proposal_sha256": "50bbde094db8286527f459b540bf036eaae25a87d28ac1ebfa0e541218534a82",
+    "revision_note": "2026-11-01 修订：技术报告 84 页（补网盘链接、单测250项/27类、tap_xy 表述对齐代码、删 7 处重复图题注、16 张生成图统一为答辩同色板、封面去页码并改为目录页起算 1、落款日期 2026-10-31，对齐官方模板）；佐证材料换用 evidence-editorial 版（250项/27类）。",
+    "evidence_sha256": "3362faee9c319be9166334e72410e10b091dc890380675d1686aa04c29c6c2be",
+    "presentation_sha256": "dc654b9a310ab2d9103448c1b5c49668b64eef039d27e7e3d9ab5c4f889b91b7",
+    "report_filename": "AIC-2026-86471901_能工智人_算法创新赛_AI+软件创新_技术报告.pdf",
+    "guide_pages": 3,
+    "guide_pdf_sha256": "d0dd4b4adf59998c621c3b51e6c07005889a67b1cc57db8cb281bd3523475b5d",
+    "guide_markdown_sha256": "5fcd1633e61d4ad8565a04469e17d8f54c2aab69d47821e1ba844119ecdeec49",
+    "guide_style": "Porcelain white, mist blue and champagne gold, matching the refined HTML presentation; typography (Microsoft YaHei, 23.5pt title, 9.5pt body) aligned with the evidence booklet",
+    "recommended_model": {
+      "provider": "DeepSeek",
+      "api_root": "https://api.deepseek.com",
+      "model": "deepseek-flash"
+    }
+  },
+  "apk_size_bytes": 17248024,
+  "apk_exported_at": "2026-11-18T00:46:43+08:00",
+  "source_archive_files": 242,
+  "source_archive_exported_at": "2026-11-18T00:48:16+08:00"
+}
